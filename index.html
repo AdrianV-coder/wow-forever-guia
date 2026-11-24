@@ -1,0 +1,1475 @@
+<title>Guía de WoW Forever</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: barra lateral fija con índice + columna de lectura; en móvil el índice pasa a un desplegable superior. */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --sunk:#e3e7ec; --ink:#18202b; --muted:#566273; --line:#cfd6df;
+  --gold:#9a6a12; --gold-soft:#f5e8c8; --alli:#1f4f9e; --horde:#a3262a; --ok:#2d6a3e; --warn:#8a5a00; --warn-bg:#fbefd2;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif; --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151b; --surface:#181e26; --sunk:#202834; --ink:#e7ebf0; --muted:#9aa6b6; --line:#2c3644;
+  --gold:#e2b558; --gold-soft:#3a2f17; --alli:#7aa7ec; --horde:#ec7a7e; --ok:#7cc48f; --warn:#f0c060; --warn-bg:#3a2e12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151b; --surface:#181e26; --sunk:#202834; --ink:#e7ebf0; --muted:#9aa6b6; --line:#2c3644;
+  --gold:#e2b558; --gold-soft:#3a2f17; --alli:#7aa7ec; --horde:#ec7a7e; --ok:#7cc48f; --warn:#f0c060; --warn-bg:#3a2e12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;margin:0}
+a{color:var(--alli)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14.5px}
+.toc .brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.04em;color:var(--gold);margin:0 0 4px}
+.toc .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.toc input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.toc a{display:block;padding:5px 10px;border-radius:5px;text-decoration:none;color:var(--ink)}
+.toc a:hover{background:var(--sunk)} .toc a.active{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.toc select{display:none}
+main{min-width:0;max-width:820px}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:12px}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-display);font-size:clamp(34px,5vw,52px);line-height:1.08;margin:8px 0 14px;text-wrap:balance;letter-spacing:.01em}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px}
+.fact b{display:block;font-family:var(--f-mono);font-size:15px;color:var(--ink)}
+.fact span{color:var(--muted)}
+section{padding-top:36px;scroll-margin-top:16px}
+h2{font-family:var(--f-display);font-size:28px;margin:0 0 6px;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:14px;color:var(--gold);font-weight:500}
+h3{font-size:19px;margin:28px 0 6px}
+p,li{max-width:68ch}
+.intro{color:var(--muted);margin-top:0}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;margin:16px 0}
+.note b{color:var(--warn)}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:16px 0}
+.tip b:first-child{color:var(--ok)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:4px;vertical-align:2px;white-space:nowrap}
+.c-new{background:var(--gold-soft);color:var(--gold)}
+.c-unv{background:var(--warn-bg);color:var(--warn)}
+.c-a{color:var(--alli);border:1px solid currentColor} .c-h{color:var(--horde);border:1px solid currentColor} .c-n{color:var(--muted);border:1px solid currentColor}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sunk);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.lv,.mono{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums}
+td.lv{white-space:nowrap}
+.y{color:var(--ok);font-weight:700;text-align:center} .no{color:var(--line);text-align:center} .nw{color:var(--gold);font-weight:700;text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 4px;font-size:17px}
+.card .role{font-size:13px;color:var(--muted);margin-bottom:8px}
+.card p,.card ul{font-size:15px;margin:6px 0}
+.card ul{padding-left:18px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.tabs button{font:inherit;font-weight:600;padding:7px 16px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed="true"].a{background:var(--alli);color:#fff} .tabs button[aria-pressed="true"].h{background:var(--horde);color:#fff}
+pre.mermaid{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.picker button{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.picker button[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:6px;z-index:20}
+.skip:focus{left:max(16px,env(safe-area-inset-left,0px))}
+.lvlbox,.calc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.lvlbox input,.calc input[type=number]{width:96px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.lvlbox label,.calc>label{font-weight:700}
+.lvlmsg{color:var(--muted);font-size:14px}
+.calc fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px;flex-basis:100%}
+.calc legend{font-size:13px;color:var(--muted);margin-bottom:4px}
+.calc fieldset label{display:flex;gap:6px;align-items:center}
+.calcout{flex-basis:100%;margin:4px 0 0;font-weight:600}
+tr.inrange td{background:var(--gold-soft)}
+.copy{margin-left:auto;font:inherit;font-size:13px;font-family:var(--f-body);font-weight:600;color:var(--muted);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px;cursor:pointer;align-self:center}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.check input{margin-top:5px;accent-color:var(--gold);width:17px;height:17px;flex:none}
+.check .lvl{font-family:var(--f-mono);font-size:13px;color:var(--gold);min-width:42px;padding-top:2px}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:12px 0}
+dl.gloss dt{font-weight:700;font-family:var(--f-mono);font-size:14px;padding-top:2px}
+dl.gloss dd{margin:0;color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details.cls{padding:12px 16px}
+details.cls summary{font-size:17px}
+details.cls h4{margin:16px 0 4px;font-size:16px;color:var(--gold)}
+details.cls ol,details.cls ul{margin:6px 0}
+.nomatch{display:none;padding:24px;color:var(--muted)}
+.hidden-by-search{display:none}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.src{columns:2;column-gap:28px;font-size:14px;padding-left:18px}
+.src li{break-inside:avoid}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:12px 64px}
+  nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;max-height:none;overflow:visible;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .toc .brand,.toc .sub,.toc ol{display:none}
+  .toc input{margin:0}
+  .toc select{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+  .src{columns:1}
+  dl.gloss{grid-template-columns:1fr} dl.gloss dd{margin-bottom:8px}
+}
+.top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<a class="skip" href="#content">Saltar al contenido</a>
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <p class="brand">WoW Forever</p>
+  <p class="sub">Guía completa · noviembre 2026</p>
+  <input id="q" type="search" placeholder="Buscar en la guía…" aria-label="Buscar en la guía">
+  <select id="jump" aria-label="Ir a sección"></select>
+  <ol id="tocList"></ol>
+</nav>
+
+<main id="content">
+<header class="hero">
+  <div class="eyebrow">World of Warcraft: Forever</div>
+  <h1>Guía de WoW Forever</h1>
+  <p class="lede">Todo lo necesario para empezar y llegar al 60 en el Azeroth permanente de Blizzard: reglas, razas, clases, zonas, mazmorras, bandas, profesiones, oro, PvP, sistema Legacy y addons.</p>
+  <div class="facts">
+    <div class="fact"><b>4 nov 2026</b><span>Lanzamiento global</span></div>
+    <div class="fact"><b>Nivel 60</b><span>Tope permanente</span></div>
+    <div class="fact"><b>9 dic 2026</b><span>Primeras 3 bandas</span></div>
+    <div class="fact"><b>9 + 1</b><span>Razas (Skyborne nueva)</span></div>
+    <div class="fact"><b>9</b><span>Mazmorras nuevas</span></div>
+    <div class="fact"><b>24 nov 2026</b><span>Última actualización</span></div>
+  </div>
+  <div class="tip"><b>¿Nunca has jugado? Empieza aquí.</b> Lee en este orden: <a href="#que-es">Qué es</a> → <a href="#primeros-pasos">Primeros pasos</a> → <a href="#controles">Controles</a> → <a href="#combate">Combate básico</a> → <a href="#clases">Elige clase</a> → <a href="#subir">Subir del 1 al 60</a>. El resto, cuando lo necesites.</div>
+  <p class="note"><b>Sobre los datos.</b> Forever salió hace semanas. Lo marcado como <span class="chip c-unv">Sin confirmar</span> viene de guías de terceros que no coinciden entre sí o de la beta. Lo marcado como <span class="chip c-n">Original</span> es contenido del mundo base de Forever que aún no tiene guía específica. Comprueba precios y niveles en el juego.</p>
+</header>
+
+<!-- 1 -->
+<section id="que-es" data-title="Qué es WoW Forever">
+<h2><span class="n">01</span>Qué es WoW Forever</h2>
+<p>Es el Azeroth permanente de Blizzard. Se anunció en la BlizzCon 2026 y se lanzó el <span class="mono">4 de noviembre de 2026</span>. Parte del mundo original (Reinos del Este y Kalimdor, niveles 1–60) y le añade contenido nuevo <em>en horizontal</em>: el nivel máximo se queda en 60 para siempre y lo que crece son zonas, misiones, mazmorras y bandas.</p>
+<h3>Claves de Forever</h3>
+<ul>
+<li>Nivel máximo 60, para siempre. El contenido nuevo llega en forma de zonas, misiones, mazmorras y bandas.</li>
+<li>No hay lista de reinos: eliges una de 4 reglas de juego, cada una un mundo compartido.</li>
+<li>Las clases mantienen su esencia, con talentos y mecánicas nuevas.</li>
+<li>Todo el mundo empieza en nivel 1.</li>
+</ul>
+<h3>El camino del jugador</h3>
+<pre class="mermaid">
+flowchart LR
+  A[Crear personaje] --> B[Zona inicial 1-12]
+  B --> C[Misiones y mazmorras 13-59]
+  C --> D[Montura y doble especialización a 40]
+  D --> E[Nivel 60]
+  E --> F[Mazmorras de 60 y equipo]
+  E --> G[Profesiones a 300]
+  E --> H[PvP y honor]
+  F --> I[Acceso a Onyxia]
+  I --> J[Bandas]
+  E --> K[Legacy y segundo personaje]
+</pre>
+<h3>Precio y acceso</h3>
+<ul>
+<li>Viene incluido en cualquier suscripción activa de World of Warcraft (en EE. UU., <span class="mono">14,99 $</span> al mes; más barato en planes largos).</li>
+<li>Hay ediciones opcionales, desde el <b>Heroic Pack</b> (<span class="mono">29,99 $</span>) hasta la <b>Collector's Edition</b> (<span class="mono">150 $</span>).</li>
+<li>La raza <b>Skyborne</b> y su zona inicial necesitan el Heroic Pack o superior.</li>
+<li>Se instala desde la app de Battle.net, eligiendo <em>World of Warcraft</em> y la versión <em>Forever</em> en el selector.</li>
+</ul>
+<h3>Novedades técnicas y de calidad de vida</h3>
+<ul>
+<li>Mejoras visuales: agua con corrientes, niebla volumétrica.</li>
+<li>Todas las funciones principales del juego y de la interfaz se pueden usar con mando.</li>
+<li>Interfaz mejorada con seguimiento de objetivos de misión y zonas de objetivo en el mapa.</li>
+<li>Las misiones hechas a nivel 60 ya no convierten la experiencia en oro. A cambio, las misiones de nivel 48 o más dan oro.</li>
+<li>Doble especialización desde nivel 40 y montura desde nivel 40 (ver <a href="#oro">Oro y economía</a>).</li>
+</ul>
+</section>
+
+<!-- primeros -->
+<section id="primeros-pasos" data-title="Primeros pasos">
+<h2><span class="n">02</span>Primeros pasos</h2>
+<h3>1. Instalar y entrar</h3>
+<ol>
+<li>Crea una cuenta de Battle.net y activa una suscripción de World of Warcraft (o tiempo de juego).</li>
+<li>Instala la app de Battle.net, entra en <em>World of Warcraft</em> y elige <b>Forever</b> en el selector de versión.</li>
+<li>Activa el <b>autenticador de Battle.net</b> para proteger la cuenta.</li>
+<li>Al entrar, elige región y regla de juego (ver <a href="#reglas">Reglas de juego</a>). Si dudas, <b>Normal</b>.</li>
+</ol>
+<h3>2. Crear el personaje</h3>
+<ul>
+<li><b>Facción:</b> Alianza u Horda. Solo puedes agruparte y hablar con tu facción, así que elige la de tus amigos.</li>
+<li><b>Raza y clase:</b> mira la <a href="#razas">tabla de combinaciones</a> y las <a href="#clases">clases</a>. Para empezar sin complicarte: cazador, brujo o paladín.</li>
+<li><b>Nombre:</b> en la regla de Rol, debe encajar con el mundo (nada de números ni nombres de famosos).</li>
+</ul>
+<h3>3. Tu primera hora</h3>
+<div class="tbl"><table>
+<thead><tr><th>Lo que ves</th><th>Qué significa</th></tr></thead>
+<tbody>
+<tr><td><b style="color:var(--gold)">!</b> amarillo sobre un PNJ</td><td>Tiene una misión para ti. Haz clic derecho para hablar.</td></tr>
+<tr><td><b style="color:var(--gold)">?</b> amarillo</td><td>Puedes entregar una misión completada.</td></tr>
+<tr><td><b style="color:var(--muted)">?</b> gris</td><td>Misión aceptada pero sin terminar.</td></tr>
+<tr><td><b style="color:var(--muted)">!</b> gris</td><td>Misión que aún no puedes coger (te falta nivel).</td></tr>
+<tr><td>PNJ con nombre en verde</td><td>Amistoso: puedes hablar con él.</td></tr>
+<tr><td>Amarillo / rojo</td><td>Neutral (no ataca si no le atacas) / hostil (te ataca).</td></tr>
+</tbody></table></div>
+<ol>
+<li>Haz las misiones de la zona inicial. Te enseñan los controles y te dan tu primer equipo.</li>
+<li><b>Visita a tu instructor de clase</b> en los niveles 2, 4, 6… para aprender hechizos nuevos. Es lo más importante para no quedarte atrás.</li>
+<li><b>Vende la basura</b> (objetos grises) a cualquier vendedor y <b>compra bolsas</b> en cuanto puedas.</li>
+<li><b>Aprende dos profesiones</b> y primeros auxilios y cocina (ver <a href="#profesiones">Profesiones</a>).</li>
+<li><b>Vincula la piedra de hogar</b> en la posada (habla con el posadero) y desconéctate siempre en posadas para acumular descanso.</li>
+<li>Cuando la zona inicial se acabe (nivel 10–12), las misiones te mandan a la siguiente. Sigue la <a href="#subir">ruta del 1 al 60</a>.</li>
+</ol>
+</section>
+
+<!-- controles -->
+<section id="controles" data-title="Controles e interfaz">
+<h2><span class="n">03</span>Controles e interfaz</h2>
+<p class="intro">Teclas por defecto. Todas se cambian en Menú (Esc) → Atajos de teclado.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tecla</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td class="mono">W A S D</td><td>Moverse (A/D giran; Q/E se desplazan de lado)</td></tr>
+<tr><td class="mono">Clic dcho. + ratón</td><td>Girar la cámara y al personaje. Mejor que girar con A/D</td></tr>
+<tr><td class="mono">Espacio</td><td>Saltar</td></tr>
+<tr><td class="mono">Tab</td><td>Seleccionar el enemigo más cercano</td></tr>
+<tr><td class="mono">1 – 0, - , =</td><td>Barra de acción principal</td></tr>
+<tr><td class="mono">Mayús + 1–6</td><td>Cambiar de barra de acción</td></tr>
+<tr><td class="mono">Clic dcho. en enemigo</td><td>Ataque automático; en un PNJ, hablar; en un cadáver, saquear</td></tr>
+<tr><td class="mono">M</td><td>Mapa</td></tr>
+<tr><td class="mono">L</td><td>Registro de misiones</td></tr>
+<tr><td class="mono">B / F12</td><td>Bolsas</td></tr>
+<tr><td class="mono">C</td><td>Personaje y equipo</td></tr>
+<tr><td class="mono">P</td><td>Libro de hechizos</td></tr>
+<tr><td class="mono">N</td><td>Talentos</td></tr>
+<tr><td class="mono">K</td><td>Profesiones y habilidades</td></tr>
+<tr><td class="mono">O</td><td>Social: amigos, hermandad, quién está conectado</td></tr>
+<tr><td class="mono">Intro</td><td>Abrir el chat</td></tr>
+<tr><td class="mono">Mayús + clic</td><td>Enlazar un objeto o misión en el chat</td></tr>
+<tr><td class="mono">Num Lock</td><td>Correr automáticamente</td></tr>
+<tr><td class="mono">Esc</td><td>Cerrar ventanas, quitar objetivo, menú</td></tr>
+</tbody></table></div>
+<h3>Interfaz</h3>
+<ul>
+<li><b>Seguimiento de misiones:</b> la interfaz de Forever marca los objetivos y las zonas de objetivo en el mapa. Con eso puedes jugar sin addons.</li>
+<li><b>Mando:</b> todas las funciones principales del juego y de la interfaz se pueden usar con mando.</li>
+<li><b>Barras de acción:</b> activa las barras extra en Opciones → Barras de acción. Coloca lo que más usas en 1–5.</li>
+<li><b>Addons:</b> opcionales. Ver <a href="#addons">Addons e interfaz</a>.</li>
+</ul>
+<h3>Ritmo de juego</h3>
+<p>No hay multiplicador de experiencia: subir es lento a propósito. Los jugadores más rápidos llegaron al 60 en unas <span class="mono">52 horas</span> de juego; un jugador normal tarda bastante más. No tengas prisa.</p>
+</section>
+
+<!-- combate -->
+<section id="combate" data-title="Combate básico">
+<h2><span class="n">04</span>Combate básico</h2>
+<h3>Recursos de cada clase</h3>
+<div class="tbl"><table>
+<thead><tr><th>Recurso</th><th>Clases</th><th>Cómo funciona</th></tr></thead>
+<tbody>
+<tr><td><b>Maná</b></td><td>Paladín, cazador, sacerdote, chamán, mago, brujo, druida</td><td>Se gasta al lanzar hechizos. Se recupera bebiendo o 5 segundos después de dejar de lanzar.</td></tr>
+<tr><td><b>Ira</b></td><td>Guerrero, druida en forma de oso</td><td>Empieza vacía. Sube al golpear y al recibir golpes; baja fuera de combate.</td></tr>
+<tr><td><b>Energía</b></td><td>Pícaro, druida en forma de gato</td><td>Se recarga sola y rápido. Se combina con puntos de combo.</td></tr>
+</tbody></table></div>
+<h3>Color del nivel del enemigo</h3>
+<div class="tbl"><table>
+<thead><tr><th>Color</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td style="color:var(--muted)"><b>Gris</b></td><td>Demasiado fácil: no da experiencia</td></tr>
+<tr><td style="color:var(--ok)"><b>Verde</b></td><td>Fácil: poca experiencia, poco riesgo</td></tr>
+<tr><td style="color:var(--warn)"><b>Amarillo</b></td><td>Tu nivel: lo ideal para subir</td></tr>
+<tr><td style="color:#d9822b"><b>Naranja</b></td><td>Difícil: 2–4 niveles por encima</td></tr>
+<tr><td style="color:var(--horde)"><b>Rojo / calavera</b></td><td>Muy peligroso. Evítalo solo</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Élites</b> (retrato con dragón dorado): mucho más fuertes. Ve en grupo.</li>
+<li><b>Amenaza:</b> el enemigo ataca a quien le genera más amenaza (daño y sanación). En grupo, el tanque debe tenerla; si haces demasiado daño muy pronto, irá a por ti.</li>
+<li><b>De uno en uno:</b> lucha contra uno o dos enemigos a la vez. Los grupos grandes matan rápido.</li>
+<li><b>Comer y beber</b> entre combates para recuperar vida y maná. Compra comida y agua de tu nivel en las posadas.</li>
+<li><b>Varitas</b> (sacerdote, mago, brujo): atacan sin gastar maná; úsalas para rematar.</li>
+</ul>
+<h3>Si mueres</h3>
+<ol>
+<li>Sueltas el espíritu y apareces en el cementerio más cercano como fantasma.</li>
+<li><b>Opción buena:</b> corre hasta tu cadáver y resucita gratis.</li>
+<li><b>Opción mala:</b> resucitar con el Ángel del cementerio. Pierdes durabilidad del equipo y, desde el nivel 10, sufres una debilidad que baja tus atributos durante un rato.</li>
+<li>Repara el equipo en un vendedor con el icono del yunque. Con el equipo roto pierdes sus estadísticas.</li>
+</ol>
+<p class="note"><b>Hardcore.</b> Allí no hay segunda vida: si mueres, el personaje sale de Hardcore.</p>
+</section>
+
+<!-- roles -->
+<section id="roles" data-title="Roles">
+<h2><span class="n">05</span>Roles: tanque, sanador y daño</h2>
+<p class="intro">En grupo, cada jugador tiene un rol. Saber hacer el tuyo (y entender los de los demás) es lo que más se nota en una mazmorra.</p>
+<div class="grid2">
+<div class="card"><h4>Tanque</h4><div class="role">Guerrero, paladín, druida (oso)</div>
+<p><b>Tu trabajo:</b> que todos los enemigos te ataquen a ti.</p>
+<ul><li>Marca los objetivos y tira tú de los grupos.</li><li>Gira a los enemigos para que no miren al grupo.</li><li>Usa la provocación si un enemigo se va a por otro.</li><li>Espera a que el sanador tenga maná antes del siguiente tirón.</li></ul>
+<p><b>Error típico:</b> ir demasiado rápido y dejar al sanador sin maná.</p></div>
+<div class="card"><h4>Sanador</h4><div class="role">Sacerdote, paladín, chamán, druida</div>
+<p><b>Tu trabajo:</b> mantener vivo al grupo, sobre todo al tanque.</p>
+<ul><li>Usa sanaciones de rango bajo para ahorrar maná.</li><li>No sanes de más al principio del combate: los enemigos irán a por ti.</li><li>Colócate donde veas a todos (línea de visión).</li><li>Avisa cuando te quedes sin maná.</li></ul>
+<p><b>Error típico:</b> gastar todo el maná en los primeros segundos.</p></div>
+<div class="card"><h4>Daño (DPS)</h4><div class="role">Todas las clases</div>
+<p><b>Tu trabajo:</b> matar rápido sin quitarle los enemigos al tanque.</p>
+<ul><li>Ataca el objetivo marcado (calavera primero).</li><li>Espera 2–3 segundos a que el tanque genere amenaza.</li><li>Usa tu control de masas (oveja, trampa, aturdir) cuando te lo pidan.</li><li>No te pongas delante de los enemigos.</li></ul>
+<p><b>Error típico:</b> atacar a otro objetivo y llevarse los enemigos.</p></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="reglas" data-title="Reglas de juego y regiones">
+<h2><span class="n">06</span>Reglas de juego y regiones</h2>
+<p class="intro">No eliges un reino de una lista. Eliges una de cuatro reglas, y cada una es un único mundo compartido por región (Américas, Europa, etc.). El juego reparte la carga internamente.</p>
+<div class="tbl"><table>
+<thead><tr><th>Regla</th><th>Qué significa</th><th>Para quién</th></tr></thead>
+<tbody>
+<tr><td><b>Normal</b></td><td>PvE. Solo luchas contra otros jugadores si activas el modo JcJ.</td><td>Quien empieza, quien quiere subir tranquilo o se centra en mazmorras y bandas.</td></tr>
+<tr><td><b>PvP</b></td><td>En zonas en disputa te pueden atacar jugadores de la facción contraria.</td><td>Quien disfruta del PvP en el mundo abierto (emboscadas, defensas de pueblos). Sube más lento.</td></tr>
+<tr><td><b>Rol</b></td><td>Normas de comportamiento para interpretar al personaje (nombres, chat).</td><td>Comunidades de rol y quien busca un ambiente más inmersivo.</td></tr>
+<tr><td><b>Hardcore</b> <span class="chip c-new">Más adelante</span></td><td>Una sola vida por personaje. Aparece en el selector como «Arriving later».</td><td>Jugadores con experiencia que buscan tensión máxima.</td></tr>
+</tbody></table></div>
+<h3>Hardcore en detalle</h3>
+<ul>
+<li><b>Fecha:</b> «en algún momento después del lanzamiento». La hoja de ruta lo sitúa en invierno 2026–27, sin día exacto.</li>
+<li><b>Muerte:</b> si mueres, el personaje deja de existir en Hardcore. Puedes trasladarlo a otra regla y seguir jugándolo allí.</li>
+<li><b>Sentido único:</b> el progreso de otras reglas nunca entra en Hardcore.</li>
+<li><b>Legacy:</b> tendrá 12 desafíos exclusivos de Hardcore.</li>
+</ul>
+<h3>Cómo sobrevivir en Hardcore <span class="chip c-n">Original</span></h3>
+<ul>
+<li><b>Nunca luches contra enemigos de 3 o más niveles por encima.</b> Fallas más golpes y ellos aciertan más.</li>
+<li><b>Lleva siempre una vía de escape:</b> pociones de sanación, vendas, y la habilidad de huida de tu clase (Desvanecerse, Bloque de hielo, Fingir muerte, Desaparecer, Escudo divino).</li>
+<li><b>Cuidado con los enemigos que huyen:</b> a poca vida corren y traen a sus compañeros. Ralentízalos o remátalos rápido.</li>
+<li><b>Mira el mapa antes de tirar:</b> los enemigos que reaparecen y las patrullas son la causa de muerte más común.</li>
+<li><b>Caídas, ahogamiento y élites:</b> mira la barra de respiración y no saltes desde alturas sin saber el daño.</li>
+<li><b>Mazmorras:</b> entra solo con gente de confianza y con el nivel de sobra.</li>
+<li><b>No juegues cansado</b> ni con prisa. La mayoría de muertes son por un descuido.</li>
+</ul>
+<div class="tip"><b>Consejo.</b> Si es tu primera vez en WoW Forever, empieza en <b>Normal</b>. Al llegar Hardcore sube allí un segundo personaje con lo aprendido.</div>
+</section>
+
+<!-- 3 -->
+<section id="razas" data-title="Razas y combinaciones">
+<h2><span class="n">07</span>Razas y combinaciones</h2>
+<p class="intro">Hay 8 razas originales más la nueva Skyborne. En Forever <b>casi todas las raciales han cambiado</b>: cada raza tiene 2 habilidades activas y 2 pasivas, y desaparecen las raciales de habilidad con armas y de resistencias.</p>
+<h3>Combinaciones nuevas</h3>
+<p>Blizzard confirmó seis en su artículo <em>Create the Hero</em>: <b>Paladín no-muerto</b>, <b>Chamán enano</b>, <b>Cazador humano</b>, <b>Sacerdote gnomo</b>, <b>Mago orco</b> y <b>Brujo trol</b>. Con eso, por primera vez <b>las dos facciones tienen paladín y chamán</b>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Raza</th><th>Fac.</th><th>Gue</th><th>Pal</th><th>Caz</th><th>Píc</th><th>Sac</th><th>Cha</th><th>Mag</th><th>Bru</th><th>Dru</th></tr></thead>
+<tbody>
+<tr><td>Humano</td><td><span class="chip c-a">A</span></td><td class="y">●</td><td class="y">●</td><td class="nw">★</td><td class="y">●</td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="no">·</td></tr>
+<tr><td>Enano</td><td><span class="chip c-a">A</span></td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="nw">★</td><td class="no">·</td><td class="no">·</td><td class="no">·</td></tr>
+<tr><td>Elfo de la noche</td><td><span class="chip c-a">A</span></td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="no">·</td><td class="no">·</td><td class="no">·</td><td class="y">●</td></tr>
+<tr><td>Gnomo</td><td><span class="chip c-a">A</span></td><td class="y">●</td><td class="no">·</td><td class="no">·</td><td class="y">●</td><td class="nw">★</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="no">·</td></tr>
+<tr><td>Orco</td><td><span class="chip c-h">H</span></td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="nw">★</td><td class="y">●</td><td class="no">·</td></tr>
+<tr><td>No-muerto</td><td><span class="chip c-h">H</span></td><td class="y">●</td><td class="nw">★</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="no">·</td></tr>
+<tr><td>Tauren</td><td><span class="chip c-h">H</span></td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="no">·</td><td class="no">·</td><td class="y">●</td><td class="no">·</td><td class="no">·</td><td class="y">●</td></tr>
+<tr><td>Skyborne <span class="chip c-new">Nueva</span></td><td><span class="chip c-a">A</span> <span class="chip c-h">H</span></td><td class="nw">★</td><td class="no">·</td><td class="nw">★</td><td class="nw">★</td><td class="no">·</td><td class="nw">H</td><td class="nw">A</td><td class="no">·</td><td class="nw">★</td></tr>
+<tr><td>Trol</td><td><span class="chip c-h">H</span></td><td class="y">●</td><td class="no">·</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="nw">★</td><td class="no">·</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">● disponible · ★ combinación nueva · A / H solo en Alianza / Horda · Gue guerrero, Pal paladín, Caz cazador, Píc pícaro, Sac sacerdote, Cha chamán, Mag mago, Bru brujo, Dru druida.</p>
+
+<h3>Skyborne, la raza nueva <span class="chip c-new">Nueva</span></h3>
+<ul>
+<li><b>Zona inicial:</b> la Isla de Zephras (<em>Zephras Isle</em>), una isla flotante para niveles <span class="mono">1–12</span>.</li>
+<li><b>Facción:</b> eliges Alianza o Horda al crear el personaje. Hay dos versiones: <b>High Order</b> (Alianza) y <b>Windshaper</b> (Horda), con raciales distintas.</li>
+<li><b>Clases</b> (confirmado por Blizzard): guerrero, cazador, pícaro y druida en ambas facciones; <b>chamán</b> solo Windshaper (Horda) y <b>mago</b> solo High Order (Alianza). No pueden ser paladín, sacerdote ni brujo.</li>
+<li><b>Raciales</b> <span class="chip c-unv">Sin confirmar</span>: se citan <em>Walk on Air</em> (activa compartida) y <em>Wind Blessed</em> (pasiva), más una activa propia de cada facción.</li>
+<li><b>Requisito:</b> Heroic Pack o edición superior.</li>
+</ul>
+<div class="tip"><b>Elegir raza.</b> Las diferencias de rendimiento entre raciales son pequeñas. Elige por estética, facción de tus amigos y zona inicial. Como referencia de las guías: el <b>enano</b> sale como mejor paladín tanque (Forma de piedra y +1 % de golpe), el <b>humano</b> como paladín de daño o sanación, y el <b>no-muerto</b> como el paladín que sube más rápido.</div>
+</section>
+
+<!-- 4 -->
+<section id="clases" data-title="Clases">
+<h2><span class="n">08</span>Clases</h2>
+<p class="intro">Blizzard no ha «modernizado» las clases, pero ha añadido mecánicas para dar más profundidad a las que eran demasiado simples. Cambios generales:</p>
+<ul>
+<li>Los talentos empiezan en el nivel <span class="mono">10</span>. Cada árbol tiene un escalón nuevo de <span class="mono">16</span> puntos, además de los de 11, 21 y 31.</li>
+<li>Doble especialización a nivel <span class="mono">40</span>, en el instructor de clase. Cambiar entre las dos guardadas es gratis.</li>
+<li>Las bonificaciones pasivas de estadística ahora vienen por talentos.</li>
+<li>Más apoyo a los roles híbridos: el paladín puede tanquear de verdad, y el druida tiene Omen of Clarity de base desde nivel 20.</li>
+</ul>
+<p class="note"><b>Cuenta de talentos.</b> Las guías cifran los talentos nuevos entre 107 y 119 y no se ponen de acuerdo en qué clase cambia más (paladín, druida o brujo). Los detalles concretos de abajo están sacados de varias guías <span class="chip c-unv">Sin confirmar</span>.</p>
+<h3>Cómo funcionan los talentos</h3>
+<ul>
+<li>Ganas el primer punto en el nivel <span class="mono">10</span> y llegas a <span class="mono">51</span> en el 60.</li>
+<li>Cada árbol tiene talentos «de medalla» de 1 punto a los <span class="mono">11, 16, 21 y 31</span> puntos invertidos. El de 16 es nuevo en Forever.</li>
+<li>Reiniciar talentos cuesta 1 o la primera vez y luego sube (5 o, 10 o…). La doble especialización (nivel 40, 50 o) te deja tener una build para subir y otra para grupo.</li>
+</ul>
+<h3>Talentos clave por árbol <span class="chip c-unv">Sin confirmar</span></h3>
+<p style="font-size:14px;color:var(--muted)">Según las listas más citadas tras los arreglos del 10–11 de noviembre. Donde las fuentes difieren, aparecen las dos opciones.</p>
+<div class="tbl"><table>
+<thead><tr><th>Clase</th><th>Árbol</th><th>Talento de 16</th><th>Talento de 31</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><b>Guerrero</b></td><td>Armas</td><td>Spearing Strike</td><td>Golpe mortal</td></tr>
+<tr><td>Furia</td><td>Raging Blows</td><td>Sed de sangre</td></tr>
+<tr><td>Protección</td><td>Vanguard</td><td>Embate con escudo</td></tr>
+<tr><td rowspan="3"><b>Paladín</b></td><td>Sagrado</td><td>Divine Favor / Oath of Light</td><td>Light's Vigil</td></tr>
+<tr><td>Protección</td><td>Swift Judgement</td><td>Escudo sagrado / Shieldsworn</td></tr>
+<tr><td>Reprensión</td><td>Sacred Arbiter</td><td>Twist of Light</td></tr>
+<tr><td rowspan="3"><b>Cazador</b></td><td>Bestias</td><td>Summon Hawk</td><td>Cólera bestial</td></tr>
+<tr><td>Puntería</td><td>Aura de disparo certero</td><td>Sniper Shot</td></tr>
+<tr><td>Supervivencia</td><td>Contraataque</td><td>Lacerating Strikes</td></tr>
+<tr><td rowspan="3"><b>Pícaro</b></td><td>Asesinato</td><td>Sangre fría</td><td>Mutilar / Death Mark</td></tr>
+<tr><td>Combate</td><td>Flawless Execution</td><td>Subidón de adrenalina</td></tr>
+<tr><td>Sutileza</td><td>Premeditación</td><td>Thousand Cuts</td></tr>
+<tr><td rowspan="3"><b>Sacerdote</b></td><td>Disciplina</td><td>Soul Warding</td><td>Infusión de poder</td></tr>
+<tr><td>Sagrado</td><td>Holy Binding</td><td>Rezo de alivio (Prayer of Mending)</td></tr>
+<tr><td>Sombra</td><td>Abrazo vampírico</td><td>Forma de las Sombras</td></tr>
+<tr><td rowspan="3"><b>Chamán</b></td><td>Elemental</td><td>Earthbound</td><td>Maestría del relámpago</td></tr>
+<tr><td>Mejora</td><td>Golpe de tormenta</td><td>Rage of the Farseer</td></tr>
+<tr><td>Restauración</td><td>Tótem de marea de maná</td><td>Riptide</td></tr>
+<tr><td rowspan="3"><b>Mago</b></td><td>Arcano</td><td>Arcane Wrath</td><td>Poder arcano</td></tr>
+<tr><td>Fuego</td><td>Heating Up</td><td>Combustión</td></tr>
+<tr><td>Escarcha</td><td>Bloque de hielo</td><td>Barrera de hielo</td></tr>
+<tr><td rowspan="3"><b>Brujo</b></td><td>Aflicción</td><td>Maldición de agotamiento</td><td>Wrack</td></tr>
+<tr><td>Demonología</td><td>Dominación vil</td><td>Demonic Pact</td></tr>
+<tr><td>Destrucción</td><td>Conflagrar</td><td>Incinerar</td></tr>
+<tr><td rowspan="3"><b>Druida</b></td><td>Equilibrio</td><td>Enjambre de insectos</td><td>Forma de lechúcico lunar</td></tr>
+<tr><td>Combate feral</td><td>Predatory Discipline / Lacerar</td><td>Primal Bite (oso) / Shifting Power (gato)</td></tr>
+<tr><td>Restauración</td><td>Alivio presto (Swiftmend)</td><td>Crecimiento salvaje</td></tr>
+</tbody></table></div>
+
+<h3>Guías por clase</h3>
+<div class="picker" id="picker" role="group" aria-label="Mi clase"></div>
+<p style="font-size:14px;color:var(--muted)">Abre cada clase para ver la build para subir, el orden de talentos y las rotaciones. Las rotaciones marcadas como <span class="chip c-n">Original</span> aún no tienen guía específica de Forever.</p>
+
+<details class="cls"><summary>Guerrero · Tanque / Daño cuerpo a cuerpo</summary>
+<h4>Build para subir</h4>
+<ul>
+<li><b>Armas con arma a dos manos</b> (la mejor en grupo): Desgarrar mejorado → Maestría táctica → Heridas profundas → <b>Golpe mortal</b> (31) → resto en Furia hasta <em>Ira desatada</em>. Mobalytics propone un reparto tipo <span class="mono">32/19/0</span>.</li>
+<li><b>Protección para subir solo y farmear:</b> empieza por Especialización con escudo, que da ira al bloquear.</li>
+</ul>
+<h4>Rotación al subir <span class="chip c-n">Original</span></h4>
+<ol>
+<li><b>Cargar</b> para abrir y generar ira.</li>
+<li><b>Desgarrar</b> si el enemigo va a durar.</li>
+<li><b>Golpe mortal</b> en cuanto esté disponible.</li>
+<li><b>Golpe heroico</b> solo con ira de sobra.</li>
+<li><b>Ejecutar</b> por debajo del 20 % de vida.</li>
+<li>Con 2 o más enemigos: <b>Grito desmoralizador</b> y <b>Atronar</b> (Thunder Clap).</li>
+</ol>
+<h4>Tanque <span class="chip c-n">Original</span></h4>
+<p>Embate con escudo en cuanto esté disponible → Revancha cuando se active → Hender armadura (Sunder) para mantener amenaza → Bloqueo con escudo contra golpes fuertes → Provocar si pierdes al objetivo.</p>
+<div class="tip"><b>Consejo.</b> El guerrero depende mucho del arma. Busca siempre el mejor arma de dos manos de tu nivel y combina con un sanador si puedes.</div>
+</details>
+
+<details class="cls"><summary>Paladín · Tanque / Sanador / Daño</summary>
+<h4>Build para subir: Reprensión</h4>
+<div class="tbl"><table>
+<thead><tr><th>Niveles</th><th>Talentos</th></tr></thead>
+<tbody>
+<tr><td class="lv">10–14</td><td>Benediction</td></tr>
+<tr><td class="lv">15–19</td><td>Sentencia santificada · Sentencia mejorada</td></tr>
+<tr><td class="lv">20–30</td><td>Pursuit of Justice · Sello de orden · Sacred Arbiter (16)</td></tr>
+<tr><td class="lv">30–60</td><td>Bajar hasta Twist of Light (31). Build final: <span class="mono">12/8/31</span> (Sagrado/Protección/Reprensión)</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Orden según RPGStash. Otras guías (mmoexp) cambian el orden; el destino final es parecido.</p>
+<h4>Rotación de Reprensión</h4>
+<ol>
+<li>Antes del combate, <b>Sello del cruzado</b> y <b>juzgarlo</b> en el primer golpe.</li>
+<li>Mantén <b>Sello de orden</b> activo.</li>
+<li><b>Sentencia</b> siempre que esté lista: en Forever los sellos <b>ya no se consumen</b> al juzgar.</li>
+<li><b>Martillo de cólera</b> con el enemigo por debajo del 20 %.</li>
+<li><b>Consagración</b> contra varios enemigos si tienes maná.</li>
+</ol>
+<h4>Tanque</h4>
+<p>Sello de tanque nuevo + Escudo sagrado (o Shieldsworn) + Consagración. Tu provocación va por Sellos y Sentencia, y <b>no tienes interrupción ni ralentización</b>: pide a otro que interrumpa. Para tanque, la raza recomendada es enano.</p>
+<h4>Sanador</h4>
+<p>Destello de luz para la sanación constante, Luz sagrada para golpes fuertes y Divine Favor o Light's Vigil para emergencias. Juzga Sello de sabiduría para recuperar maná.</p>
+</details>
+
+<details class="cls"><summary>Cazador · Daño a distancia</summary>
+<h4>Build para subir: Bestias <span class="mono">31/20/0</span></h4>
+<div class="tbl"><table>
+<thead><tr><th>Niveles</th><th>Talentos</th></tr></thead>
+<tbody>
+<tr><td class="lv">10–14</td><td>Deadly Aspects (5/5)</td></tr>
+<tr><td class="lv">15–16</td><td>Focused Fire</td></tr>
+<tr><td class="lv">17–18</td><td>Resurrección de mascota mejorada</td></tr>
+<tr><td class="lv">19+</td><td>Entrenamiento de resistencia → Summon Hawk (16) → Cólera bestial (31) → 20 puntos en Puntería</td></tr>
+</tbody></table></div>
+<h4>Rotación <span class="chip c-new">Forever</span></h4>
+<ol>
+<li>Envía a la mascota y espera a que coja amenaza.</li>
+<li><b>Marca del cazador</b> en objetivos que duran.</li>
+<li><b>Picadura de serpiente</b> y renuévala.</li>
+<li><b>Disparo apuntado</b>: ya no es talento, todos los cazadores lo tienen.</li>
+<li><b>Disparo arcano</b>. Con Summon Hawk, úsalo solo una de cada tres rotaciones.</li>
+<li>Si te alcanzan: Golpe de raptor, Mordedura de mangosta, <b>Trampa de escarcha</b> y aléjate.</li>
+</ol>
+<p>Wowhead lo resume así: usa lo que esté disponible y renueva los efectos que se acaban.</p>
+<div class="tip"><b>Consejo.</b> Alimenta a la mascota para mantenerla feliz (más daño) y lleva siempre flechas o balas de sobra. Aspecto del halcón en combate; Aspecto del guepardo para viajar.</div>
+</details>
+
+<details class="cls"><summary>Pícaro · Daño cuerpo a cuerpo</summary>
+<h4>Build para subir</h4>
+<ul>
+<li><b>Combate</b> si subes solo: Golpe siniestro mejorado, Precisión, Flawless Execution (16: Evisceración cuesta 15 de energía menos) y Subidón de adrenalina.</li>
+<li><b>Sutileza</b> si subes en grupo, o desde el nivel 30 si consigues una buena daga.</li>
+<li>Mutilar pasa a Asesinato; desaparecen los talentos de especialización de armas.</li>
+</ul>
+<h4>Rotación <span class="chip c-n">Original</span></h4>
+<ol>
+<li>Acércate en <b>Sigilo</b>.</li>
+<li>Abre con <b>Emboscada</b> (con daga), <b>Golpe bajo</b> (aturde) o <b>Garrote</b>.</li>
+<li>Genera puntos de combo con <b>Golpe siniestro</b> o <b>Apuñalar</b> (desde la espalda y con daga).</li>
+<li><b>Hacer picadillo</b> (Slice and Dice) con 1–2 puntos.</li>
+<li><b>Eviscerar</b> con 5 puntos.</li>
+<li><b>Patada</b> para interrumpir hechizos; <b>Evasión</b> o <b>Desaparecer</b> si va mal.</li>
+</ol>
+<div class="tip"><b>Consejo.</b> Haz la misión de venenos a nivel 20. Aplica veneno instantáneo en ambas armas para subir, y Ganzúa para abrir cofres y cajas que se venden bien.</div>
+</details>
+
+<details class="cls"><summary>Sacerdote · Sanador / Daño (Sombra)</summary>
+<h4>Build para subir</h4>
+<ul>
+<li><b>Sombra/Disciplina</b>, tipo <span class="mono">37/0/14</span>: Abrazo vampírico (16) y <b>Forma de las Sombras</b> (31) en Sombra, más Espíritu interior y Meditación en Disciplina.</li>
+<li><b>Disciplina para sanar en grupo:</b> <span class="mono">31/20/0</span> con Infusión de poder y Penitencia (Rankedboost).</li>
+<li>Sanación vinculante desaparece; en el hueco de 16 de Sagrado ahora está <em>Holy Binding</em>.</li>
+</ul>
+<h4>Rotación al subir</h4>
+<ol>
+<li><b>Palabra de poder: Escudo</b> si el maná lo permite.</li>
+<li><b>Castigo</b> (Smite) al abrir; desde el 20, <b>Palabra de las Sombras: Dolor</b> y <b>Tortura mental</b> (Mind Flay) hasta que el enemigo esté cerca.</li>
+<li>Remata con <b>varita</b> para ahorrar maná.</li>
+<li>Desde el 40, <b>Forma de las Sombras</b> es el gran salto de poder.</li>
+</ol>
+<p class="note"><b>Cuidado.</b> En Forever, Palabra de las Sombras: Muerte te hace más daño a ti mismo. Úsala solo con la vida alta.</p>
+<h4>Sanador <span class="chip c-n">Original</span></h4>
+<p>Renovar en el tanque → Sanación (rango bajo) para la sanación constante → Sanación relámpago en emergencias → Rezo de sanación si cae vida a todo el grupo. Usa Infusión de poder en el mago o brujo durante los jefes.</p>
+</details>
+
+<details class="cls"><summary>Chamán · Sanador / Daño</summary>
+<h4>Builds</h4>
+<ul>
+<li><b>Mejora para subir:</b> Golpe de tormenta es el talento de 16, así que lo tienes hacia el nivel 25 y la rotación cambia mucho. Build final de daño: <span class="mono">33/10/8</span> según Rankedboost (otras ponen más puntos en Mejora). Termina en <em>Rage of the Farseer</em>.</li>
+<li><b>Elemental:</b> <span class="mono">35/11/5</span>, con Maestría del relámpago (31).</li>
+<li><b>Restauración:</b> Tótem de marea de maná (16) y Riptide (31).</li>
+</ul>
+<h4>Rotación de Mejora <span class="chip c-n">Original</span></h4>
+<ol>
+<li>Arma con <b>Viento furioso</b> (o Muerdepiedras antes de tenerlo).</li>
+<li>Tótems: Fuerza de la tierra / Piel de piedra y, en grupo, Viento furioso.</li>
+<li><b>Golpe de tormenta</b> en cuanto esté disponible.</li>
+<li><b>Choque de tierra</b> (o de llamas para el daño en el tiempo); úsalo también para interrumpir.</li>
+<li>Ataques automáticos el resto del tiempo.</li>
+</ol>
+<h4>Rotación Elemental</h4>
+<p>En Forever, Elemental se centra en <b>Descarga de relámpagos</b> y <b>Cadena de relámpagos</b>. Ráfaga de lava se eliminó en las notas del 2 de noviembre. Usa Cadena cuando esté disponible, Choque de llamas para el daño en el tiempo y Descarga de relámpagos como relleno.</p>
+<div class="tip"><b>Consejo.</b> Los chamanes enanos (Alianza) son nuevos: ahora puedes jugar chamán en ambas facciones.</div>
+</details>
+
+<details class="cls"><summary>Mago · Daño a distancia</summary>
+<h4>Builds para subir</h4>
+<ul>
+<li><b>Arcano</b> (Method): los últimos 18 puntos van a Arcano para eficiencia de maná y daño. 1–2 puntos en Ventisca mejorada si haces mucho AoE.</li>
+<li><b>Fuego</b> con Heating Up (16) y Combustión (31), o <b>Escarcha</b> con Bloque de hielo (16) y Barrera de hielo (31). Ambas tienen guía en Wowhead.</li>
+</ul>
+<h4>Rotación de Arcano</h4>
+<ol>
+<li><b>Proyectiles arcanos</b> cuando salte <em>Missile Barrage</em>.</li>
+<li><b>Arcane Wrath</b> cuando sea seguro.</li>
+<li><b>Explosión arcana</b> (Arcane Blast) como relleno.</li>
+<li><b>Presencia mental</b> sobre Arcane Wrath o para lanzar en movimiento.</li>
+</ol>
+<h4>Rotación de Fuego</h4>
+<ol>
+<li><b>Piroexplosión</b> con 3 cargas de Heating Up.</li>
+<li><b>Lanzamiento de fuego</b> en cuanto esté disponible (o al moverte).</li>
+<li><b>Proyectiles arcanos</b> con Missile Barrage.</li>
+<li><b>Bola de fuego</b> como relleno.</li>
+</ol>
+<h4>Rotación de Escarcha</h4>
+<ol>
+<li><b>Lanza de hielo</b> si el objetivo está congelado o con <em>Fingers of Frost</em>.</li>
+<li><b>Nova de escarcha</b> para ganar distancia.</li>
+<li><b>Descarga de escarcha</b> como relleno.</li>
+<li><b>Varita</b> si te quedas sin maná.</li>
+</ol>
+<div class="tip"><b>AoE.</b> Para subir, Wowhead dice que repetir <b>Deflagración arcana</b> (Arcane Explosion) es casi siempre lo mejor en grupos de enemigos. Agrupa con Nova de escarcha y usa Ventisca si tienes los talentos.</div>
+</details>
+
+<details class="cls"><summary>Brujo · Daño a distancia</summary>
+<h4>Build para subir: Aflicción → Demonología</h4>
+<ul>
+<li>Primero <b>Supresión</b> (4 puntos, para no fallar contra enemigos de tu nivel), luego <b>Corrupción mejorada</b> y <b>Transfusión de vida mejorada</b> (Life Tap).</li>
+<li>Baja por Aflicción hasta <b>Wrack</b> (31). Los arreglos del 10–11 de noviembre lo rehicieron y bajaron su daño un 30 %, pero sigue siendo el remate del árbol. Hacia el nivel 46, pasa a Demonología por <em>Unholy Power</em> y <em>Demonic Energies</em>.</li>
+<li>La súcubo ahora se llama <b>Sayaad</b>, y las maldiciones ganan efectos <em>Bane</em>.</li>
+</ul>
+<h4>Rotación (Aflicción)</h4>
+<ol>
+<li><b>Corrupción</b> y <b>Maldición de agonía</b>.</li>
+<li><b>Inmolar</b> solo hasta el nivel 30; luego no compensa.</li>
+<li><b>Wrack</b> cuando lo tengas.</li>
+<li><b>Drenar alma</b> al final para conseguir fragmentos, o <b>varita</b>.</li>
+<li><b>Transfusión de vida</b> para recuperar maná y <b>Drenar vida</b> para recuperar vida.</li>
+</ol>
+<p>Wowhead dice que la rotación de Aflicción apenas cambia del 1 al 60.</p>
+<div class="tip"><b>Consejo.</b> El abisario (Voidwalker) tanquea por ti mientras subes. Guarda 3–5 fragmentos de alma para piedras de salud y de alma.</div>
+</details>
+
+<details class="cls"><summary>Druida · Tanque / Sanador / Daño</summary>
+<h4>Builds</h4>
+<ul>
+<li><b>Feral para subir</b> (Method): Ferocidad → Líder de la manada → Golpes depredadores. Termina en Primal Bite (oso) o Shifting Power (gato).</li>
+<li><b>Equilibrio:</b> Method recomienda pasarse después del nivel 30. Build de 51 puntos: <span class="mono">36/0/15</span> con Forma de lechúcico lunar.</li>
+<li><b>Restauración:</b> Alivio presto (16) y Crecimiento salvaje (31).</li>
+<li><b>Omen of Clarity</b> pasa a ser de base desde el nivel 20 para todos los druidas.</li>
+</ul>
+<h4>Rotación en forma de gato <span class="chip c-n">Original</span></h4>
+<ol>
+<li><b>Acechar</b> y abre con <b>Abalanzarse</b> (aturde) o <b>Devastar</b> (Ravage, desde la espalda).</li>
+<li><b>Arañazo</b> (Claw) y <b>Arañar</b> (Rake) para generar puntos de combo.</li>
+<li>Con 5 puntos: <b>Destripar</b> (Rip) en objetivos largos o <b>Mordedura feroz</b> para rematar.</li>
+<li>Aprovecha los procs de Omen of Clarity (habilidad gratis).</li>
+</ol>
+<h4>Forma de oso</h4>
+<p>Gruñido para provocar → Vapulear (Maul) con ira de sobra → Rugido desmoralizador → Golpe (Swipe) contra varios enemigos.</p>
+<h4>Equilibrio</h4>
+<p>Fuego lunar y Enjambre de insectos → Cólera o Fuego estelar como relleno. Vigila el maná: sal de la forma para sanarte entre combates.</p>
+</details>
+<h3>¿Qué clase elijo?</h3>
+<div class="tbl"><table>
+<thead><tr><th>Si quieres…</th><th>Recomendación</th></tr></thead>
+<tbody>
+<tr><td>Subir rápido y solo, con poca dificultad</td><td><b>Cazador</b>, y después brujo</td></tr>
+<tr><td>Un todoterreno que haga de todo</td><td><b>Paladín</b> o <b>druida</b></td></tr>
+<tr><td>Encontrar grupo siempre</td><td><b>Tanque</b> (guerrero, paladín, druida) o <b>sanador</b></td></tr>
+<tr><td>Ganar oro</td><td><b>Mago</b> en grupo, <b>cazador</b> con Desollar, <b>paladín</b> en solitario</td></tr>
+<tr><td>PvP</td><td>Pícaro, guerrero con sanador, mago, sacerdote</td></tr>
+</tbody></table></div>
+<p class="note"><b>Las listas no coinciden.</b> El cazador aparece arriba en casi todas. El guerrero va desde la categoría C (para subir) hasta la S (a nivel 60). Elige la clase que te divierta: llegar al 60 lleva muchas horas.</p>
+</section>
+
+<!-- 5 -->
+<section id="estadisticas" data-title="Estadísticas y equipo">
+<h2><span class="n">09</span>Estadísticas y equipo</h2>
+<ul>
+<li><b>Golpe unificado:</b> el golpe con hechizos, cuerpo a cuerpo y a distancia es una sola estadística. Afecta también a provocaciones, venenos y trampas.</li>
+<li><b>Crítico unificado:</b> lo mismo con el crítico.</li>
+<li><b>Índices:</b> el equipo antiguo se convirtió así: <span class="mono">1 % crítico → 14 de índice</span> y <span class="mono">1 % golpe → 10 de índice</span>. Poder de ataque y daño con hechizos se quedan igual (1:1).</li>
+<li><b>Equipo de sanación</b> ahora también lleva daño con hechizos, así que los híbridos pueden hacer daño al subir sin cambiar de ropa.</li>
+<li>Una fuente habla de <span class="mono">3.916</span> objetos nuevos y <span class="mono">2.055</span> revisados <span class="chip c-unv">Sin confirmar</span>. Las recompensas de misiones y mazmorras se han rehecho.</li>
+</ul>
+<h3>Prioridad de estadísticas por clase</h3>
+<p style="font-size:14px;color:var(--muted)">Mezcla de guías de subida (Mobalytics) y de nivel 60 (Conquest Capped). Las de Forever están <span class="chip c-unv">Sin confirmar</span>; las marcadas <span class="chip c-n">Original</span> no tienen guía de Forever todavía.</p>
+<div class="tbl"><table>
+<thead><tr><th>Clase / rol</th><th>Prioridad</th><th>Notas</th></tr></thead>
+<tbody>
+<tr><td>Guerrero (subir)</td><td>Espíritu &gt; Fuerza &gt; Agilidad &gt; Aguante</td><td>En Forever el guerrero regenera mucha vida con Espíritu.</td></tr>
+<tr><td>Paladín Reprensión <span class="chip c-n">Original</span></td><td>Fuerza &gt; Golpe &gt; Crítico &gt; Agilidad</td><td>Arma a dos manos lenta.</td></tr>
+<tr><td>Cazador <span class="chip c-n">Original</span></td><td>Agilidad &gt; Golpe &gt; Poder de ataque &gt; Crítico</td><td>El arma a distancia es lo más importante.</td></tr>
+<tr><td>Pícaro (subir)</td><td>Agilidad &gt; Fuerza &gt; Poder de ataque &gt; Aguante</td><td>La Agilidad es con diferencia la mejor.</td></tr>
+<tr><td>Pícaro Combate (60)</td><td>Daño del arma principal &gt; Golpe (hasta 8 %) &gt; Pericia (hasta 6,5 %) &gt; Agilidad</td><td>Según Conquest Capped tras los arreglos del 13 nov.</td></tr>
+<tr><td>Sacerdote Sagrado</td><td>Espíritu &gt; Sanación &gt; Intelecto &gt; Mp5</td><td></td></tr>
+<tr><td>Sacerdote Disciplina</td><td>Sanación &gt; Intelecto &gt; Espíritu &gt; Mp5</td><td></td></tr>
+<tr><td>Chamán Mejora</td><td>Fuerza / Poder de ataque &gt; Crítico &gt; Intelecto &gt; Agilidad</td><td>El crítico alimenta Ráfaga (Flurry). Hay más equipo con poder con hechizos.</td></tr>
+<tr><td>Mago</td><td>Golpe (hasta 17 %) &gt; Poder con hechizos &gt; Crítico</td><td>Datos de la beta; pueden cambiar a nivel 60.</td></tr>
+<tr><td>Brujo</td><td>Poder con hechizos &gt; Golpe &gt; Intelecto ≈ Aguante</td><td>La celeridad es lo último al subir.</td></tr>
+<tr><td>Druida feral <span class="chip c-n">Original</span></td><td>Agilidad (gato) / Aguante y armadura (oso) &gt; Fuerza &gt; Golpe</td><td></td></tr>
+<tr><td>Tanques <span class="chip c-n">Original</span></td><td>Aguante &gt; Defensa &gt; Armadura &gt; Golpe</td><td>Golpe para mantener amenaza.</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Qué significa para ti.</b> Usa listas de equipo («BiS») hechas para Forever, como las de Wowhead Forever, y fíjate en las recompensas de las mazmorras nuevas.</div>
+</section>
+
+<!-- misiones -->
+<section id="misiones-clase" data-title="Misiones de clase">
+<h2><span class="n">10</span>Misiones de clase</h2>
+<p class="intro">Misiones que dan habilidades, mascotas u objetos importantes. Sin guía específica de Forever todavía <span class="chip c-n">Original</span>: comprueba en tu instructor de clase, que te avisará cuando haya una disponible.</p>
+<div class="tbl"><table>
+<thead><tr><th>Clase</th><th>Nivel</th><th>Misión / recompensa</th></tr></thead>
+<tbody>
+<tr><td>Guerrero</td><td class="lv">10</td><td>Actitud defensiva</td></tr>
+<tr><td>Guerrero</td><td class="lv">30</td><td>Actitud rabiosa y cadena del arma de Torbellino (Cyclonian)</td></tr>
+<tr><td>Paladín</td><td class="lv">12</td><td>Redención (resucitar)</td></tr>
+<tr><td>Paladín</td><td class="lv">20</td><td>Cadena de Verigan (maza de dos manos)</td></tr>
+<tr><td>Paladín</td><td class="lv">60</td><td>Montura épica (Destrero) y The Darkreaver Menace</td></tr>
+<tr><td>Cazador</td><td class="lv">10</td><td>Domesticar bestias: tu primera mascota. Los Skyborne la hacen en la Isla de Zephras.</td></tr>
+<tr><td>Pícaro</td><td class="lv">16–20</td><td>Ganzúa y misión de venenos</td></tr>
+<tr><td>Sacerdote</td><td class="lv">10–20</td><td>Misiones de los hechizos raciales nuevos de Forever</td></tr>
+<tr><td>Chamán</td><td class="lv">4 · 10 · 20 · 30</td><td>Tótems de Tierra, Fuego, Agua y Aire. Enanos y Skyborne tienen sus propias versiones.</td></tr>
+<tr><td>Chamán</td><td class="lv">60</td><td>The Darkreaver Menace</td></tr>
+<tr><td>Mago</td><td class="lv">20 · 40</td><td>Teletransportes y portales: se compran en el instructor (necesitan componentes)</td></tr>
+<tr><td>Brujo</td><td class="lv">10 · 20 · 30</td><td>Abisario, Sayaad (antes súcubo) y Manáfago</td></tr>
+<tr><td>Brujo</td><td class="lv">50 · 60</td><td>Infernal y Ritual de condena (Ritual of Doom); montura épica (Corcel nefasto) en La Masacre</td></tr>
+<tr><td>Druida</td><td class="lv">10 · 14 · 16</td><td>Forma de oso, Curar envenenamiento y Forma acuática</td></tr>
+<tr><td>Todas</td><td class="lv">60</td><td>Libros de clase de La Masacre (Dire Maul): dan objetos para cada clase</td></tr>
+</tbody></table></div>
+<p class="note"><b>Novedades de Forever.</b> Según los datos de la beta hay misiones nuevas: tótems para chamanes enanos y Skyborne, domesticación en Zephras y misiones con el nombre de los hechizos raciales nuevos del sacerdote. Los detalles exactos están <span class="chip c-unv">Sin confirmar</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="subir" data-title="Subir del 1 al 60">
+<h2><span class="n">11</span>Subir del 1 al 60</h2>
+<p class="intro">Ruta de zonas por facción. Escribe tu nivel para resaltar lo que te toca, aquí y en Mazmorras.</p>
+<div class="lvlbox"><label for="mylvl">Mi nivel</label><input id="mylvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"><span class="lvlmsg" aria-live="polite"></span></div>
+<p style="font-size:14px;color:var(--muted)"> Los rangos de las zonas <span class="chip c-n">Original</span> pueden variar, y las fuentes no siempre coinciden.</p>
+<div class="tabs" role="group" aria-label="Facción">
+  <button type="button" class="a" aria-pressed="true" data-fac="a">Alianza</button>
+  <button type="button" class="h" aria-pressed="false" data-fac="h">Horda</button>
+</div>
+<div class="tbl" data-route="a"><table>
+<thead><tr><th>Niveles</th><th>Zona</th><th>Notas</th></tr></thead>
+<tbody>
+<tr><td class="lv">1–10</td><td>Bosque de Elwynn · Dun Morogh · Teldrassil · Isla de Zephras (1–12)</td><td>Según raza. Zephras es exclusiva de Skyborne.</td></tr>
+<tr><td class="lv">10–20</td><td>Páramos de Poniente (Westfall) · Loch Modan · Costa Oscura (Darkshore)</td><td>Westfall da muy buen equipo.</td></tr>
+<tr><td class="lv">15–25</td><td>Montañas Crestagrana (Redridge) · Sierra Espolón (Stonetalon)</td><td></td></tr>
+<tr><td class="lv">18–30</td><td>Bosque del Ocaso (Duskwood) · Vallefresno (Ashenvale)</td><td></td></tr>
+<tr><td class="lv">20–30</td><td>Los Humedales (Wetlands) <span class="chip c-new">Ampliada</span></td><td>Nuevas misiones y la mazmorra Excavation Site.</td></tr>
+<tr><td class="lv">25–35</td><td>Las Mil Agujas · Laderas de Trabalomas (Hillsbrad)</td><td></td></tr>
+<tr><td class="lv">30–40</td><td>Tierras Altas de Arathi · Desolace <span class="chip c-new">Ampliada</span> · Vega de Tuercespina (STV)</td><td>Desolace abre el camino a Shen'dralas.</td></tr>
+<tr><td class="lv">36–44</td><td>Riverglades <span class="chip c-new">Nueva</span></td><td>Otras fuentes dicen 35–45. Mazmorra Krol'dok Stronghold.</td></tr>
+<tr><td class="lv">38–53</td><td>Shen'dralas <span class="chip c-new">Nueva</span> <span class="chip c-unv">Sin confirmar</span></td><td>Acceso por Desolace. Las fuentes dan 38–45 o 45–53.</td></tr>
+<tr><td class="lv">35–45</td><td>Marjal Revolcafango (Dustwallow) · Tierras Inhóspitas (Badlands) · Pantano de las Penas</td><td></td></tr>
+<tr><td class="lv">40–50</td><td>Feralas · Tierras del Interior (Hinterlands) · Tanaris</td><td></td></tr>
+<tr><td class="lv">45–55</td><td>Azshara <span class="chip c-new">Ampliada</span> · Las Tierras Devastadas · La Garganta de Fuego</td><td>Azshara: misiones nuevas y entrada a Blackmaw Hold.</td></tr>
+<tr><td class="lv">48–55</td><td>Cráter de Un'Goro · Frondavil (Felwood)</td><td>Shaper's Terrace en el norte de Un'Goro.</td></tr>
+<tr><td class="lv">50–58</td><td>Estepas Ardientes · Tierras de la Peste del Oeste</td><td></td></tr>
+<tr><td class="lv">53–60</td><td>Tierras de la Peste del Este · Cuna del Invierno · Silithus</td><td></td></tr>
+<tr><td class="lv">55–60</td><td>Monte Hyjal <span class="chip c-new">Nueva</span></td><td>Wowhead: 55–60. Sede de la banda Hyjal Summit. Primera vez a pie desde el sur de Cuna del Invierno.</td></tr>
+</tbody></table></div>
+<div class="tbl" data-route="h" hidden><table>
+<thead><tr><th>Niveles</th><th>Zona</th><th>Notas</th></tr></thead>
+<tbody>
+<tr><td class="lv">1–10</td><td>Durotar · Mulgore · Claros de Tirisfal · Isla de Zephras (1–12)</td><td>Según raza. Zephras es exclusiva de Skyborne.</td></tr>
+<tr><td class="lv">10–25</td><td>Los Baldíos (The Barrens) · Bosque de Argénteos (Silverpine)</td><td>Los Baldíos es enorme: puedes quedarte hasta el 20 o más.</td></tr>
+<tr><td class="lv">15–27</td><td>Sierra Espolón (Stonetalon)</td><td></td></tr>
+<tr><td class="lv">18–30</td><td>Vallefresno (Ashenvale) · Laderas de Trabalomas (Hillsbrad)</td><td>Hillsbrad en reglas PvP: mucho combate.</td></tr>
+<tr><td class="lv">20–30</td><td>Los Humedales (Wetlands) <span class="chip c-new">Ampliada</span></td><td>Zona de Alianza; ve en grupo o salta a Las Mil Agujas.</td></tr>
+<tr><td class="lv">25–35</td><td>Las Mil Agujas</td><td></td></tr>
+<tr><td class="lv">30–40</td><td>Desolace <span class="chip c-new">Ampliada</span> · Tierras Altas de Arathi · Vega de Tuercespina (STV)</td><td></td></tr>
+<tr><td class="lv">36–44</td><td>Riverglades <span class="chip c-new">Nueva</span></td><td>Mazmorra Krol'dok Stronghold. Barco desde Steamwheedle Port.</td></tr>
+<tr><td class="lv">38–53</td><td>Shen'dralas <span class="chip c-new">Nueva</span> <span class="chip c-unv">Sin confirmar</span></td><td>Acceso por Desolace. Las fuentes dan 38–45 o 45–53.</td></tr>
+<tr><td class="lv">35–45</td><td>Marjal Revolcafango · Tierras Inhóspitas · Pantano de las Penas</td><td></td></tr>
+<tr><td class="lv">40–50</td><td>Feralas · Tierras del Interior · Tanaris</td><td></td></tr>
+<tr><td class="lv">45–55</td><td>Azshara <span class="chip c-new">Ampliada</span> · Las Tierras Devastadas · La Garganta de Fuego</td><td>Entrada a Blackmaw Hold.</td></tr>
+<tr><td class="lv">48–55</td><td>Cráter de Un'Goro · Frondavil</td><td></td></tr>
+<tr><td class="lv">50–58</td><td>Estepas Ardientes · Tierras de la Peste del Oeste</td><td></td></tr>
+<tr><td class="lv">53–60</td><td>Tierras de la Peste del Este · Cuna del Invierno · Silithus</td><td></td></tr>
+<tr><td class="lv">55–60</td><td>Monte Hyjal <span class="chip c-new">Nueva</span></td><td>Sede de la banda Hyjal Summit. Primera vez a pie desde el sur de Cuna del Invierno.</td></tr>
+</tbody></table></div>
+<h3>Consejos para subir</h3>
+<ul>
+<li><b>Agrupa misiones:</b> acepta todas las de una zona y hazlas en un circuito. No vuelvas al pueblo por cada una.</li>
+<li><b>Descanso:</b> desconecta en una posada o ciudad para acumular experiencia de descanso (hasta un 50 % extra en muertes).</li>
+<li><b>Mazmorras al subir:</b> llévate sus misiones antes de entrar; dan mucha experiencia y equipo.</li>
+<li><b>Actualiza el equipo de arma:</b> el arma es lo que más pesa para subir rápido.</li>
+<li><b>Entrena siempre</b> cada nivel par. Sin hechizos nuevos se sube mucho más lento.</li>
+<li><b>Primeros auxilios y cocina</b> reducen el tiempo muerto entre combates.</li>
+<li><b>Piedra de hogar:</b> vincúlala en la posada de la zona donde estás subiendo.</li>
+<li>En reglas PvP, evita los cruces de caminos de Los Baldíos, Tuercespina y Trabalomas en horas punta.</li>
+</ul>
+<h3>Lista de hitos <span style="font-size:14px;color:var(--muted);font-weight:400">(se guarda en este navegador)</span></h3>
+<ul class="check" id="hitos">
+<li><input type="checkbox" id="h10"><span class="lvl">10</span><label for="h10">Elegir árbol de talentos. Misión de clase si la hay (p. ej., mascota del cazador o del brujo).</label></li>
+<li><input type="checkbox" id="h13"><span class="lvl">13+</span><label for="h13">Primera mazmorra (Hall of Thanes, Sima Ígnea, Minas de la Muerte…).</label></li>
+<li><input type="checkbox" id="h20"><span class="lvl">20</span><label for="h20">Tener ~20 de oro ahorrado y las profesiones a ~75.</label></li>
+<li><input type="checkbox" id="h30"><span class="lvl">30</span><label for="h30">Empezar a guardar oro para la montura.</label></li>
+<li><input type="checkbox" id="h40"><span class="lvl">40</span><label for="h40">Montura (~100 de oro) y doble especialización (50 de oro).</label></li>
+<li><input type="checkbox" id="h45"><span class="lvl">45</span><label for="h45">Profesiones de recolección a 225–300.</label></li>
+<li><input type="checkbox" id="h50"><span class="lvl">50</span><label for="h50">Empezar la cadena del Amuleto de Fuego de Draco (acceso a Onyxia).</label></li>
+<li><input type="checkbox" id="h55"><span class="lvl">55</span><label for="h55">Blackmaw Hold, Monte Hyjal y mazmorras de 55+.</label></li>
+<li><input type="checkbox" id="h60"><span class="lvl">60</span><label for="h60">Equipo pre-banda, reputaciones, Legacy y bandas.</label></li>
+</ul>
+</section>
+
+<!-- viajes -->
+<section id="viajes" data-title="Viajes y transporte">
+<h2><span class="n">12</span>Viajes y transporte</h2>
+<p class="intro">En Forever no se vuela: te mueves a pie, en montura (desde el nivel 40), con puntos de vuelo, barcos, zepelines y el tranvía de Ventormenta a Forjaz.</p>
+<ul>
+<li><b>Puntos de vuelo:</b> solo puedes usar los que hayas descubierto. Habla con cada maestro de vuelo al pasar por una zona.</li>
+<li><b>Alianza:</b> barcos desde Menethil (Humedales) a Theramore y Auberdine; tranvía subterráneo Ventormenta–Forjaz.</li>
+<li><b>Horda:</b> zepelines desde Orgrimmar a Entrañas y a Grom'gol (Tuercespina).</li>
+<li><b>Neutral:</b> barco entre Bahía del Botín y Trinquete.</li>
+<li><b>Magos:</b> teletransportes y portales a las capitales.</li>
+<li><b>Piedra de hogar:</b> 1 hora de espera. Vincúlala donde vayas a pasar más tiempo.</li>
+</ul>
+<h3>Cómo llegar a las zonas nuevas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Zona</th><th>Acceso</th></tr></thead>
+<tbody>
+<tr><td>Isla de Zephras</td><td>Zona inicial de los Skyborne. Al terminarla te envían a tu facción.</td></tr>
+<tr><td>Riverglades</td><td>En los Reinos del Este. La Horda suele llegar en el barco nuevo desde Steamwheedle Port.</td></tr>
+<tr><td>Shen'dralas</td><td>Por una ruta nueva desde Desolace <span class="chip c-unv">Sin confirmar</span></td></tr>
+<tr><td>Monte Hyjal</td><td>La primera vez, a pie por el Barranco Susurro Oscuro (Darkwhisper Gorge), al sur de Cuna del Invierno. Usa Everlook como última parada. Luego coge el punto de vuelo de las faldas y el de la cima.</td></tr>
+</tbody></table></div>
+<p class="note"><b>Rutas nuevas.</b> Forever añade rutas de barco nuevas, pero varias guías se basan en datos de la beta. Comprueba horarios y puntos de vuelo en el juego.</p>
+</section>
+
+<!-- ciudades -->
+<section id="ciudades" data-title="Ciudades">
+<h2><span class="n">13</span>Ciudades</h2>
+<p class="intro">Las capitales tienen todos los servicios. Pasarás mucho tiempo en ellas entre zona y zona.</p>
+<div class="tbl"><table>
+<thead><tr><th>Ciudad</th><th>Facción</th><th>Dónde</th></tr></thead>
+<tbody>
+<tr><td>Ventormenta</td><td><span class="chip c-a">A</span></td><td>Bosque de Elwynn. La capital humana, la más concurrida de la Alianza</td></tr>
+<tr><td>Forjaz</td><td><span class="chip c-a">A</span></td><td>Dun Morogh. Enanos y gnomos; tranvía a Ventormenta</td></tr>
+<tr><td>Darnassus</td><td><span class="chip c-a">A</span></td><td>Teldrassil. Elfos de la noche; barco desde Auberdine</td></tr>
+<tr><td>Orgrimmar</td><td><span class="chip c-h">H</span></td><td>Durotar. La capital más concurrida de la Horda</td></tr>
+<tr><td>Entrañas</td><td><span class="chip c-h">H</span></td><td>Claros de Tirisfal. No-muertos; zepelín a Orgrimmar</td></tr>
+<tr><td>Cima del Trueno</td><td><span class="chip c-h">H</span></td><td>Mulgore. Tauren</td></tr>
+<tr><td>Bahía del Botín, Gadgetzan, Trinquete, Everlook</td><td><span class="chip c-n">Neutral</span></td><td>Pueblos goblin con subasta neutral (comercio entre facciones)</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Los Skyborne no tienen capital propia confirmada; tras Zephras van a las ciudades de su facción <span class="chip c-unv">Sin confirmar</span>.</p>
+<h3>Servicios</h3>
+<div class="tbl"><table>
+<thead><tr><th>Servicio</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td>Banco</td><td>Guarda objetos. Compra más huecos con oro</td></tr>
+<tr><td>Casa de subastas</td><td>Compra y vende con otros jugadores de tu facción</td></tr>
+<tr><td>Buzón</td><td>Envía y recibe objetos y oro, y cobra las subastas</td></tr>
+<tr><td>Instructores</td><td>De clase, de profesiones y de equitación (nivel 40)</td></tr>
+<tr><td>Maestro de vuelo</td><td>Viajes a los puntos de vuelo que hayas descubierto</td></tr>
+<tr><td>Posadero</td><td>Vincula la piedra de hogar y vende comida y bebida</td></tr>
+<tr><td>Guardias</td><td>Pregúntales por cualquier servicio y te lo marcan en el mapa</td></tr>
+<tr><td>Maestros de batalla</td><td>Apúntate a los campos de batalla</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 7 -->
+<section id="mazmorras" data-title="Mazmorras">
+<h2><span class="n">14</span>Mazmorras</h2>
+<p class="intro">Forever salió con unas 35 mazmorras y alas entre los niveles 13 y 60, de las que 9 son nuevas.</p>
+<p style="font-size:14px;color:var(--muted)">Las filas resaltadas son las de tu nivel (se fija en <a href="#subir">Subir del 1 al 60</a>).</p>
+<h3>Mazmorras nuevas <span class="chip c-new">Nueva</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>Niveles</th><th>Mazmorra</th><th>Ubicación</th></tr></thead>
+<tbody>
+<tr><td class="lv">13–18</td><td>Hall of Thanes</td><td>Bajo Forjaz, Dun Morogh</td></tr>
+<tr><td class="lv">15–20</td><td>Ruins of Lordaeron</td><td>Ciudad en ruinas sobre Entrañas, Claros de Tirisfal</td></tr>
+<tr><td class="lv">24–31</td><td>Excavation Site: Wetlands</td><td>Los Humedales. Las fuentes dan 24–29 o 26–31.</td></tr>
+<tr><td class="lv">28–33</td><td>City of Dalaran</td><td>Montañas de Alterac</td></tr>
+<tr><td class="lv">35–40</td><td>The Drowned City</td><td>Costa de Tuercespina</td></tr>
+<tr><td class="lv">40–45</td><td>Krol'dok Stronghold</td><td>Riverglades (40–47 en el buscador de grupo, según algunas guías)</td></tr>
+<tr><td class="lv">48–53</td><td>Alcaz Prison <span class="chip c-unv">Sin confirmar</span></td><td>Falta en algunas listas</td></tr>
+<tr><td class="lv">55–60</td><td>Blackmaw Hold</td><td>Azshara: ciudad furbolg tras una puerta antes sellada</td></tr>
+<tr><td class="lv">58–60</td><td>Shaper's Terrace</td><td>Colinas del norte de Un'Goro, cerca de Refugio de Marshal</td></tr>
+</tbody></table></div>
+<h3>Mazmorras originales <span class="chip c-n">Original</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>Niveles</th><th>Mazmorra</th><th>Zona</th></tr></thead>
+<tbody>
+<tr><td class="lv">13–18</td><td>Sima Ígnea (Ragefire Chasm)</td><td>Orgrimmar</td></tr>
+<tr><td class="lv">17–24</td><td>Cuevas de los Lamentos (Wailing Caverns)</td><td>Los Baldíos</td></tr>
+<tr><td class="lv">17–26</td><td>Minas de la Muerte (Deadmines)</td><td>Páramos de Poniente</td></tr>
+<tr><td class="lv">22–30</td><td>Castillo de Colmillo Oscuro (Shadowfang Keep)</td><td>Bosque de Argénteos</td></tr>
+<tr><td class="lv">24–32</td><td>Cavernas de Brazanegra (Blackfathom Deeps)</td><td>Vallefresno</td></tr>
+<tr><td class="lv">24–32</td><td>Las Mazmorras (The Stockade)</td><td>Ventormenta</td></tr>
+<tr><td class="lv">29–38</td><td>Gnomeregan</td><td>Dun Morogh</td></tr>
+<tr><td class="lv">29–38</td><td>Horado Rajacieno (Razorfen Kraul)</td><td>Los Baldíos</td></tr>
+<tr><td class="lv">34–45</td><td>Monasterio Escarlata (4 alas)</td><td>Claros de Tirisfal</td></tr>
+<tr><td class="lv">37–46</td><td>Zahúrda Rajacieno (Razorfen Downs)</td><td>Los Baldíos</td></tr>
+<tr><td class="lv">41–51</td><td>Uldaman</td><td>Tierras Inhóspitas</td></tr>
+<tr><td class="lv">44–54</td><td>Zul'Farrak</td><td>Tanaris</td></tr>
+<tr><td class="lv">46–55</td><td>Maraudon</td><td>Desolace</td></tr>
+<tr><td class="lv">50–60</td><td>Templo de Atal'Hakkar (Sunken Temple)</td><td>Pantano de las Penas</td></tr>
+<tr><td class="lv">52–60</td><td>Profundidades de Roca Negra (BRD)</td><td>Montaña Roca Negra</td></tr>
+<tr><td class="lv">55–60</td><td>Cumbre de Roca Negra Inferior (LBRS)</td><td>Montaña Roca Negra</td></tr>
+<tr><td class="lv">55–60</td><td>La Masacre (Dire Maul, 3 alas)</td><td>Feralas</td></tr>
+<tr><td class="lv">58–60</td><td>Scholomance</td><td>Tierras de la Peste del Oeste</td></tr>
+<tr><td class="lv">58–60</td><td>Stratholme</td><td>Tierras de la Peste del Este</td></tr>
+<tr><td class="lv">58–60</td><td>Cumbre de Roca Negra Superior (UBRS)</td><td>Montaña Roca Negra</td></tr>
+</tbody></table></div>
+<h3>Antes de entrar</h3>
+<ul class="check" id="prep">
+<li><input type="checkbox" id="p1"><label for="p1">Equipo reparado</label></li>
+<li><input type="checkbox" id="p2"><label for="p2">Comida y bebida para 1–2 horas</label></li>
+<li><input type="checkbox" id="p3"><label for="p3">Pociones de sanación (y de maná si lo usas)</label></li>
+<li><input type="checkbox" id="p4"><label for="p4">Componentes de tu clase (flechas o balas, fragmentos de alma, venenos, componentes de resurrección)</label></li>
+<li><input type="checkbox" id="p5"><label for="p5">Hueco libre en las bolsas para el botín</label></li>
+<li><input type="checkbox" id="p6"><label for="p6">Misiones de la mazmorra aceptadas (pregunta en el grupo y comparte)</label></li>
+<li><input type="checkbox" id="p7"><label for="p7">Tiempo suficiente: no te vayas a mitad</label></li>
+</ul>
+<div class="tip"><b>Composición de grupo.</b> 5 jugadores: 1 tanque, 1 sanador y 3 de daño. Usa control de masas (oveja, trampa de hielo, aturdir) en los grupos grandes y marca los objetivos (calavera = primero, cruz = segundo).</div>
+</section>
+
+<!-- 8 -->
+<section id="bandas" data-title="Bandas y hoja de ruta">
+<h2><span class="n">15</span>Bandas y hoja de ruta</h2>
+<h3>Primeras bandas · 9 de diciembre de 2026</h3>
+<div class="tbl"><table>
+<thead><tr><th>Banda</th><th>Jugadores</th><th>Jefes</th><th>Ubicación</th></tr></thead>
+<tbody>
+<tr><td><b>Barrow Deeps</b> <span class="chip c-new">Nueva</span></td><td class="lv">10</td><td class="lv">8</td><td>Entradas conectadas por Monte Hyjal, Cuna del Invierno y Blackmaw Hold <span class="chip c-unv">Sin confirmar</span></td></tr>
+<tr><td><b>Hyjal Summit</b> <span class="chip c-new">Nueva</span></td><td class="lv">20</td><td class="lv">13</td><td>Cerca de Nordrassil, en la cima del Monte Hyjal</td></tr>
+<tr><td><b>Guarida de Onyxia</b></td><td class="lv">40</td><td class="lv">1</td><td>Marjal Revolcafango. Necesita el Amuleto de Fuego de Draco.</td></tr>
+</tbody></table></div>
+<h3>Acceso a la Guarida de Onyxia (Amuleto de Fuego de Draco)</h3>
+<p>Cada jugador de la banda necesita el <b>Amuleto de Fuego de Draco</b> (Drakefire Amulet) en las bolsas. Se consigue con una cadena de misiones de facción que termina matando al General Drakkisath en <b>Cumbre de Roca Negra Superior</b> (UBRS).</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Alianza</th><th>Horda</th></tr></thead>
+<tbody>
+<tr><td><b>Empieza</b></td><td><em>Dragonkin Menace</em>, con Helendis Riverhorn en las Estepas Ardientes</td><td><em>Blood and Thunder</em>, con el Señor de la Guerra Goretooth en Kargath (Tierras Inhóspitas)</td></tr>
+<tr><td><b>Recorrido</b></td><td>Vigilia de Morgan → Villa del Lago → Ventormenta → Profundidades de Roca Negra → Cuna del Invierno → UBRS</td><td>Cumbre de Roca Negra Inferior (dos veces) → UBRS</td></tr>
+<tr><td><b>Pasos</b></td><td>~16</td><td>14–15</td></tr>
+</tbody></table></div>
+<p class="note"><b>Nivel para empezar.</b> Las guías dicen desde el 48, el 50 o el 54. La banda es de nivel 60 y para 40 jugadores.</p>
+<div class="tip"><b>Consejo.</b> Empieza la cadena mientras subes por las Estepas Ardientes o Kargath. Para UBRS necesitas además el Sello de ascensión, que se consigue en LBRS.</div>
+<h3>Hoja de ruta</h3>
+<div class="tbl"><table>
+<thead><tr><th>Cuándo</th><th>Qué llega</th></tr></thead>
+<tbody>
+<tr><td class="lv">Oct 2026</td><td>Beta (terminó el 22 o 23 de octubre, según la fuente)</td></tr>
+<tr><td class="lv">4 nov 2026</td><td>Lanzamiento: niveles 1–60, zonas, 9 mazmorras nuevas, Skyborne, sistema Legacy, Darkspear Islands</td></tr>
+<tr><td class="lv">9 dic 2026</td><td>Barrow Deeps, Hyjal Summit y Guarida de Onyxia</td></tr>
+<tr><td class="lv">Invierno 26–27</td><td>Regla Hardcore</td></tr>
+<tr><td class="lv">Primavera 2027</td><td>2 bandas, 2 mazmorras, zona jugable nueva con misiones, cadena de misiones legendaria y renovación del PvP</td></tr>
+<tr><td class="lv">Verano 2027</td><td>Banda icónica renovada, banda nueva, 2 mazmorras y novedades en profesiones y Legacy</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Prepárate para el 9 de diciembre.</b> Sube a 60, consigue equipo de Blackmaw Hold y Shaper's Terrace, sube tus profesiones para tener pociones y comida, y únete a una hermandad. Barrow Deeps (10 jugadores) es la primera banda más accesible.</div>
+</section>
+
+<!-- parches -->
+<section id="parches" data-title="Últimos parches">
+<h2><span class="n">16</span>Últimos parches</h2>
+<p class="intro">Resumen de los arreglos (hotfixes) de noviembre de 2026. Las fechas de algunas fuentes no coinciden; lo oficial está en las noticias de Blizzard.</p>
+<div class="tbl"><table>
+<thead><tr><th>Fecha</th><th>Cambios destacados</th></tr></thead>
+<tbody>
+<tr><td class="lv">2 nov</td><td>Se elimina Ráfaga de lava del chamán. Holy Binding sustituye a Sanación vinculante en el árbol Sagrado del sacerdote.</td></tr>
+<tr><td class="lv">5 nov</td><td><em>Plainsrunning</em> ya no se acumula y se cancela al llevar una bandera.</td></tr>
+<tr><td class="lv">10–11 nov</td><td>Wrack del brujo rehecho, con un 30 % menos de daño. Cambios en los requisitos y huecos de las bolsas de sastrería. Ajustes de talentos en varias clases.</td></tr>
+<tr><td class="lv">13 nov</td><td>Se desactiva la restauración de objetos mientras se investiga un fallo grave. Menos daño de varios enemigos de Riverglades. Arreglo de las barras de acción con la doble especialización.</td></tr>
+<tr><td class="lv">16–20 nov</td><td>Arreglos del Tótem de Viento furioso, los Guantes del batidor (<em>Outrider's Gloves</em>) y el Violet Tragan, que ya no rompe el control de masas. Ajustes de efectos que se activan al azar en chamán y guerrero.</td></tr>
+<tr><td class="lv">23 nov</td><td>Las monturas raciales de los vendedores pasan a ligarse al recogerlas. La Varita Sparklance hace daño arcano. El set Feralheart se corrige. Ya no se puede usar Golpe mortal sin tener el talento.</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Consulta los cambios completos en las <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026" target="_blank" rel="noopener">noticias de Blizzard</a>.</p>
+</section>
+
+<!-- 9 -->
+<section id="profesiones" data-title="Profesiones">
+<h2><span class="n">17</span>Profesiones</h2>
+<p class="intro">Puedes tener 2 profesiones principales más las secundarias (cocina, primeros auxilios y pesca). El tope sigue en <span class="mono">300</span>. Legacy tiene 18 desafíos de profesiones y un árbol de ventajas «Professions». La tabla de abajo es <span class="chip c-n">Original</span>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Profesión</th><th>Tipo</th><th>Para qué sirve</th><th>Pareja natural</th></tr></thead>
+<tbody>
+<tr><td>Herboristería</td><td>Recolección</td><td>Plantas para alquimia. Muy rentable en la subasta.</td><td>Alquimia</td></tr>
+<tr><td>Minería</td><td>Recolección</td><td>Mineral y piedras.</td><td>Herrería, Ingeniería</td></tr>
+<tr><td>Desollar</td><td>Recolección</td><td>Cueros de bestias. Ideal para cazadores.</td><td>Peletería</td></tr>
+<tr><td>Alquimia</td><td>Fabricación</td><td>Pociones, elixires y frascos. Imprescindible en bandas.</td><td>Herboristería</td></tr>
+<tr><td>Herrería</td><td>Fabricación</td><td>Armas y armaduras de placas y mallas.</td><td>Minería</td></tr>
+<tr><td>Ingeniería</td><td>Fabricación</td><td>Bombas, gadgets, cascos. La mejor para PvP.</td><td>Minería</td></tr>
+<tr><td>Peletería</td><td>Fabricación</td><td>Cuero y malla, kits de armadura.</td><td>Desollar</td></tr>
+<tr><td>Sastrería</td><td>Fabricación</td><td>Tela y bolsas. Las bolsas siempre se venden.</td><td>Encantamiento</td></tr>
+<tr><td>Encantamiento</td><td>Fabricación</td><td>Mejora el equipo. Desencanta objetos verdes y azules.</td><td>Sastrería</td></tr>
+</tbody></table></div>
+<h3>Rangos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Rango</th><th>Tope</th><th>Requisito</th></tr></thead>
+<tbody>
+<tr><td>Aprendiz</td><td class="lv">75</td><td>Nivel 5</td></tr>
+<tr><td>Oficial</td><td class="lv">150</td><td>Nivel 10, habilidad 50</td></tr>
+<tr><td>Experto</td><td class="lv">225</td><td>Nivel 20, habilidad 125</td></tr>
+<tr><td>Artesano</td><td class="lv">300</td><td>Nivel 35, habilidad 200 (algunas guías dicen 225)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Secundarias</b> (cocina, primeros auxilios, pesca): el rango Artesano sale de una misión con habilidad 225 y nivel 35.</li>
+<li><b>Legacy:</b> la primera vez que llegas a 150, 225 y 300 en una profesión ganas puntos Legacy.</li>
+<li><b>Certificación:</b> a 300, alquimistas, herreros, encantadores, ingenieros, peleteros y sastres pueden sacar una certificación que da un <b>título para toda la cuenta</b>.</li>
+</ul>
+<h3>Cómo subir del 1 al 300</h3>
+<ol>
+<li><b>Recolección mientras subes de nivel:</b> va sola si recoges todo lo que ves. Lleva la habilidad por encima del nivel de tu zona.</li>
+<li><b>Fabricación:</b> haz siempre la receta naranja o amarilla más barata (naranja = punto seguro; amarilla = probable; verde = poco probable; gris = nada).</li>
+<li><b>Compra al por mayor</b> en la subasta los materiales de cada tramo antes de empezar.</li>
+<li><b>Fabrica lo que se vende</b> (bolsas, pociones, kits) para recuperar oro.</li>
+<li>Para rutas receta a receta usa una calculadora como la de <a href="https://metabot.gg/en/wow-forever/profession-leveling-calculator" target="_blank" rel="noopener">Metabot</a> o las guías de <a href="https://classicwowforever.com/professions/" target="_blank" rel="noopener">Classic WoW Forever</a>.</li>
+</ol>
+<h3>Profesiones por clase <span class="chip c-n">Original</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>Clase</th><th>Para subir y ganar oro</th><th>A nivel 60</th></tr></thead>
+<tbody>
+<tr><td>Guerrero</td><td>Minería + Herrería</td><td>Ingeniería o Herrería</td></tr>
+<tr><td>Paladín</td><td>Minería + Herrería</td><td>Herrería o Alquimia</td></tr>
+<tr><td>Cazador</td><td>Desollar + Peletería</td><td>Peletería o Ingeniería</td></tr>
+<tr><td>Pícaro</td><td>Desollar + Peletería</td><td>Ingeniería (PvP) o Peletería</td></tr>
+<tr><td>Sacerdote</td><td>Herboristería + Alquimia</td><td>Sastrería + Encantamiento</td></tr>
+<tr><td>Chamán</td><td>Desollar + Peletería</td><td>Peletería o Alquimia</td></tr>
+<tr><td>Mago</td><td>Sastrería + Encantamiento</td><td>Sastrería o Alquimia</td></tr>
+<tr><td>Brujo</td><td>Sastrería + Encantamiento</td><td>Sastrería o Ingeniería (PvP)</td></tr>
+<tr><td>Druida</td><td>Herboristería + Alquimia</td><td>Peletería o Alquimia</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Wowhead recomienda Peletería para subir con cualquier especialización. Si solo quieres oro, dos de recolección rinden más.</p>
+<h3>Parejas recomendadas</h3>
+<ul>
+<li><b>Para subir de nivel:</b> Wowhead recomienda Peletería para todas las especializaciones.</li>
+<li><b>Para ganar oro al subir:</b> Herboristería + Minería, o Desollar + Minería. Vende todo en la subasta.</li>
+<li><b>Para bandas:</b> Alquimia + Herboristería (consumibles baratos).</li>
+<li><b>Para PvP:</b> Ingeniería + Minería.</li>
+<li><b>Para tela (mago, sacerdote, brujo):</b> Sastrería + Encantamiento.</li>
+<li><b>Siempre:</b> Primeros auxilios (vendas gratis con la tela que encuentras) y Cocina (bufos de comida).</li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section id="oro" data-title="Oro y economía">
+<h2><span class="n">18</span>Oro y economía</h2>
+<h3>Calculadora de oro</h3>
+<div class="calc">
+<label for="gold">Oro que tienes</label>
+<input id="gold" type="number" min="0" inputmode="numeric" value="0">
+<fieldset><legend>Quiero pagar</legend>
+<label><input type="checkbox" data-cost="100" checked> Equitación del 40 (~100 o)</label>
+<label><input type="checkbox" data-cost="50" checked> Doble especialización (50 o)</label>
+<label><input type="checkbox" data-cost="5"> Un reinicio de talentos (~5 o)</label>
+</fieldset>
+<p class="calcout" id="goldout" aria-live="polite"></p>
+</div>
+<h3>Gastos principales</h3>
+<div class="tbl"><table>
+<thead><tr><th>Concepto</th><th>Nivel</th><th>Coste aproximado</th></tr></thead>
+<tbody>
+<tr><td>Hechizos de clase, del 1 al 60 en total</td><td class="lv">1–60</td><td class="lv">~206 o</td></tr>
+<tr><td>Equitación de aprendiz (paladín y brujo consiguen la suya por su clase)</td><td class="lv">40</td><td class="lv">100 o</td></tr>
+<tr><td>Doble especialización</td><td class="lv">40</td><td class="lv">50 o</td></tr>
+<tr><td>Reinicio de talentos</td><td class="lv">10+</td><td class="lv">1 o → 5 o → 10 o…</td></tr>
+<tr><td>Montura rápida</td><td class="lv">60</td><td class="lv">Más cara que la del 40; sin precio publicado</td></tr>
+</tbody></table></div>
+<p class="note"><b>Montura a nivel 40.</b> Casi todas las guías dan 100 o (90 o con reputación Honorable con tu facción). No está claro si la primera montura racial va incluida o cuesta unos 20 o más <span class="chip c-unv">Sin confirmar</span>. <b>Paladines y brujos</b> no necesitan pagar la equitación: obtienen su montura por su clase. Con la doble especialización, calcula unos 150–170 o a nivel 40.</p>
+<h3>Cómo ganar oro</h3>
+<ul>
+<li><b>Profesiones de recolección</b> desde el nivel 1. Las guías coinciden en que importan más que la clase.</li>
+<li><b>No vendas al vendedor</b> lo que tenga valor en la subasta: tela, mineral, hierbas, cuero, objetos verdes.</li>
+<li><b>Misiones de nivel 48 o más</b> dan oro en Forever. Las de nivel 60 ya no convierten la experiencia en oro.</li>
+<li><b>Farmeo de mazmorras</b> (mago en AoE) y <b>farmeo de bestias</b> (cazador con Desollar).</li>
+<li><b>Bolsas, pociones y comida</b> siempre se venden, sobre todo en semanas de banda.</li>
+<li><b>No compres oro</b> a terceros: va contra las normas de Blizzard y puede costarte la cuenta.</li>
+</ul>
+</section>
+
+<!-- 11 -->
+<section id="pvp" data-title="PvP">
+<h2><span class="n">19</span>PvP</h2>
+<h3>Campos de batalla</h3>
+<ul>
+<li><b>Darkspear Islands</b> <span class="chip c-new">Nueva</span>: 15 contra 15, frente a la costa de Kalimdor. Mezcla captura de bandera y defensa (estilo Arathi) con puntos de control.</li>
+<li><b>Valle de Alterac</b>, <b>Garganta Grito de Guerra</b> y <b>Cuenca de Arathi</b> <span class="chip c-n">Original</span>.</li>
+</ul>
+<h3>Honor</h3>
+<ul>
+<li>Coste del equipo y fichas de PvP: alrededor de <b>+50 %</b> (notas de la beta del 1 de octubre).</li>
+<li>Tope de honor: de 15.000 a <b>25.000</b>.</li>
+<li>Menos honor en Valle de Alterac y más en los demás campos: AV ya no es la única opción eficiente.</li>
+<li>Las Marcas de Honor se acumulan hasta 30 (antes 20).</li>
+<li>Arreglos tras el lanzamiento: <em>Plainsrunning</em> ya no se acumula y se cancela al llevar una bandera.</li>
+<li>Rangos de honor del 1 al 14, con equipo de rango. Blizzard no ha publicado la lista de precios final.</li>
+</ul>
+<p>En primavera de 2027 está prevista una renovación del PvP.</p>
+<h3>Consejos para nuevos</h3>
+<ul>
+<li><b>En la regla PvP</b>, viaja por caminos poco transitados y mira a tu alrededor a menudo.</li>
+<li>Si te atacan muy por encima de tu nivel, no luches: resucita lejos o espera a que se vaya.</li>
+<li>En los campos de batalla, <b>juega el objetivo</b> (bandera, puntos de control), no solo las peleas.</li>
+<li><b>Las interrupciones y el control</b> ganan peleas: guarda Patada, Contrahechizo o Choque de tierra para los sanadores.</li>
+<li>Ve con un sanador o en grupo. Solo, cualquier clase es presa fácil.</li>
+<li>Aprende las habilidades de escape de tu clase y cuándo usarlas.</li>
+</ul>
+</section>
+
+<!-- 12 -->
+<section id="legacy" data-title="Sistema Legacy">
+<h2><span class="n">20</span>Sistema Legacy</h2>
+<p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
+<ul>
+<li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
+<li><b>Ventajas:</b> cada personaje gasta hasta <span class="mono">16</span> puntos en tres árboles: <em>Professions</em>, <em>Adventure</em> y <em>Resourcefulness</em>. Dos personajes pueden tener ventajas distintas.</li>
+<li><b>Recompensas:</b> cuentan todos los puntos ganados, no los gastados. Hitos a los 15, 25, 40 y 55 puntos (p. ej., mascota Spectral Bear Cub y tabardo Spectral Bear). Se recogen con el posadero <b>Wiley</b>, en Trinquete (Ratchet).</li>
+<li><b>No se pueden comprar</b>: los puntos solo salen de los desafíos.</li>
+<li>Hardcore traerá 12 desafíos propios, y verano de 2027 traerá más novedades.</li>
+</ul>
+<div class="tip"><b>Por qué subir más de un personaje.</b> Los 27 desafíos de clase solo se hacen con varias clases. Con un único personaje no llegas a los hitos altos.</div>
+</section>
+
+<!-- 13 -->
+<section id="reputaciones" data-title="Reputaciones">
+<h2><span class="n">21</span>Reputaciones útiles</h2>
+<p class="intro">Facciones del mundo original que dan recompensas a nivel 60 <span class="chip c-n">Original</span>. Forever puede añadir facciones nuevas en las zonas nuevas.</p>
+<div class="tbl"><table>
+<thead><tr><th>Facción</th><th>Dónde</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>El Alba Argenta</td><td>Tierras de la Peste</td><td>Recetas, encantamientos de cabeza y hombros contra no-muertos</td></tr>
+<tr><td>Fauces de Madera (Timbermaw)</td><td>Frondavil, Cuna del Invierno</td><td>Paso seguro entre zonas. Encaja con los furbolgs de Blackmaw Hold.</td></tr>
+<tr><td>Círculo Cenarion</td><td>Silithus, Claro de la Luna</td><td>Recetas y equipo de naturaleza</td></tr>
+<tr><td>Hermandad del Torio</td><td>Garganta de Fuego, BRD</td><td>Recetas de herrería, peletería y sastrería de fuego</td></tr>
+<tr><td>Ciudades de tu facción</td><td>Capitales</td><td>Monturas de otras razas al llegar a Exaltado</td></tr>
+<tr><td>Cártel Bonvapor</td><td>Bahía del Botín, Gadgetzan, Trinquete, Everlook</td><td>Subastas neutrales y misiones</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 14 -->
+<section id="addons" data-title="Addons e interfaz">
+<h2><span class="n">22</span>Addons e interfaz</h2>
+<p class="intro">Instálalos con CurseForge o WowUp y elige la versión de Forever. Las versiones para Forever aún se están actualizando, así que comprueba la compatibilidad.</p>
+<div class="tbl"><table>
+<thead><tr><th>Addon</th><th>Para qué</th><th>¿Necesario?</th></tr></thead>
+<tbody>
+<tr><td><b>Questie</b></td><td>Objetivos, PNJ y misiones disponibles en el mapa</td><td>Útil, ya no obligatorio: la interfaz mejorada incluye objetivos</td></tr>
+<tr><td><b>Leatrix Plus</b></td><td>Calidad de vida general sin recargar la interfaz</td><td>Sí</td></tr>
+<tr><td><b>Baganator</b> / Bagnon</td><td>Bolsas unificadas y ordenadas</td><td>Sí</td></tr>
+<tr><td><b>Leatrix Maps</b></td><td>Mapa del mundo mejorado</td><td>Recomendado</td></tr>
+<tr><td><b>TomTom</b></td><td>Coordenadas y flecha de navegación</td><td>Recomendado</td></tr>
+<tr><td><b>What's Training?</b></td><td>Qué hechizos y recetas te faltan</td><td>Recomendado</td></tr>
+<tr><td><b>Details!</b></td><td>Medidor de daño y sanación</td><td>Para mazmorras y bandas</td></tr>
+<tr><td><b>EllesmereUI</b> / MelloUI</td><td>Interfaz completa</td><td>Opcional (elige solo una)</td></tr>
+<tr><td><b>RestedXP</b></td><td>Rutas guiadas de subida</td><td>Opcional; no todo es gratis</td></tr>
+</tbody></table></div>
+<p><b>Pack mínimo:</b> Questie + Leatrix Plus + Baganator. Añade Details! al entrar en mazmorras.</p>
+<h3>Macros útiles</h3>
+<div class="tbl"><table>
+<thead><tr><th>Macro</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td class="mono">/cast [@mouseover,help][] Sanar</td><td>Sana a quien tengas bajo el ratón sin cambiar de objetivo</td></tr>
+<tr><td class="mono">/startattack<br>/cast Golpe heroico</td><td>Asegura el ataque automático al usar la habilidad</td></tr>
+<tr><td class="mono">/petattack</td><td>Manda a la mascota a atacar</td></tr>
+<tr><td class="mono">/script SetRaidTarget("target",8)</td><td>Pone la calavera a tu objetivo</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Escribe los nombres de los hechizos tal y como aparecen en tu cliente (en español si juegas en español).</p>
+</section>
+
+<!-- grupos -->
+<section id="grupos" data-title="Grupos y comunidad">
+<h2><span class="n">23</span>Grupos y comunidad</h2>
+<h3>Cómo buscar grupo</h3>
+<ul>
+<li><b>No hay buscador automático</b> ni teletransporte a las mazmorras: tienes que ir andando.</li>
+<li>Usa el <b>tablón de búsqueda de grupo</b> del juego para anunciarte o buscar grupos, o escribe en el chat. Las guías no coinciden en qué hace exactamente el tablón <span class="chip c-unv">Sin confirmar</span>.</li>
+<li>Escribe claro: <span class="mono">LFG Minas de la Muerte, sacerdote sanador 20</span> o <span class="mono">LFM Blackmaw Hold, falta tanque</span>.</li>
+<li>Para entrar en la mazmorra, el grupo se reúne en la entrada. Los brujos pueden invocar con el Ritual de invocación.</li>
+</ul>
+<h3>Reparto de botín</h3>
+<ul>
+<li><b>Necesidad:</b> solo si el objeto es para tu clase y lo vas a usar ahora.</li>
+<li><b>Codicia:</b> para venderlo o desencantarlo.</li>
+<li><b>Pasar:</b> si no lo quieres.</li>
+<li>Pedir «necesidad» en todo se considera de muy mala educación y se recuerda.</li>
+<li>En bandas suele haber un <b>maestro despojador</b> que reparte el botín según las normas de la hermandad.</li>
+</ul>
+<h3>Etiqueta en grupo</h3>
+<ul>
+<li>Deja que el tanque tire de los enemigos y ataca su objetivo (calavera primero, cruz después).</li>
+<li>Avisa si tienes que irte o quedarte sin maná (<span class="mono">oom</span>, «out of mana»).</li>
+<li>No saquees objetos de misión de los demás sin preguntar.</li>
+<li>Un «gracias» al final se agradece y te hace amigos para próximos grupos.</li>
+</ul>
+<h3>Hermandades</h3>
+<p>Una hermandad te da compañía, ayuda, banco compartido y la forma más fácil de entrar en bandas. Búscala en el canal de reclutamiento, en Discord o preguntando a gente con la que agrupes. Únete antes del nivel 40.</p>
+<h3>Comandos de chat</h3>
+<div class="tbl"><table>
+<thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td class="mono">/s · /y</td><td>Decir (cerca) · gritar (zona)</td></tr>
+<tr><td class="mono">/p · /g · /ra</td><td>Hablar al grupo · hermandad · banda</td></tr>
+<tr><td class="mono">/w Nombre</td><td>Susurrar a un jugador</td></tr>
+<tr><td class="mono">/1 · /2</td><td>Canal General · Comercio (en ciudades)</td></tr>
+<tr><td class="mono">/invite Nombre</td><td>Invitar al grupo</td></tr>
+<tr><td class="mono">/who texto</td><td>Buscar jugadores conectados</td></tr>
+<tr><td class="mono">/roll</td><td>Tirar dados del 1 al 100</td></tr>
+<tr><td class="mono">/afk · /dnd</td><td>Ausente · no molestar</td></tr>
+<tr><td class="mono">/reload</td><td>Recargar la interfaz (útil tras instalar addons)</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- nivel60 -->
+<section id="nivel-60" data-title="Qué hacer a nivel 60">
+<h2><span class="n">24</span>Qué hacer a nivel 60</h2>
+<p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
+<ul class="check" id="rutina">
+<li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
+<li><input type="checkbox" id="r2"><label for="r2"><b>Acceso a Onyxia:</b> la cadena del Amuleto de Fuego de Draco (ver <a href="#bandas">Bandas</a>).</label></li>
+<li><input type="checkbox" id="r3"><label for="r3"><b>Profesiones a 300</b> y la certificación con título.</label></li>
+<li><input type="checkbox" id="r4"><label for="r4"><b>Montura rápida</b> cuando tengas el oro.</label></li>
+<li><input type="checkbox" id="r5"><label for="r5"><b>Reputaciones</b> útiles (ver <a href="#reputaciones">Reputaciones</a>).</label></li>
+<li><input type="checkbox" id="r6"><label for="r6"><b>Legacy:</b> completa desafíos de mazmorras, bandas, PvP y profesiones.</label></li>
+<li><input type="checkbox" id="r7"><label for="r7"><b>PvP:</b> campos de batalla para honor y equipo de rango.</label></li>
+<li><input type="checkbox" id="r8"><label for="r8"><b>Bandas</b> con tu hermandad desde el 9 de diciembre.</label></li>
+<li><input type="checkbox" id="r9"><label for="r9"><b>Un segundo personaje:</b> los desafíos de clase de Legacy solo se completan con varias clases.</label></li>
+</ul>
+<div class="tip"><b>Ahorra para consumibles.</b> En bandas necesitarás pociones, elixires y comida. Ten oro de reserva o una profesión que los fabrique.</div>
+</section>
+
+<!-- 15 -->
+<section id="consejos" data-title="Consejos para nuevos">
+<h2><span class="n">25</span>Consejos para nuevos jugadores</h2>
+<ol>
+<li><b>No corras.</b> Forever es lento a propósito; disfruta las zonas.</li>
+<li><b>Lee las misiones</b> o usa Questie: los objetivos no siempre están marcados.</li>
+<li><b>Agrúpate</b> para misiones de élite y mazmorras. Mucha gente se hace amiga así.</li>
+<li><b>No ataques a todo:</b> los grupos de enemigos te pueden matar. Lucha con uno o dos a la vez.</li>
+<li><b>Huye a tiempo:</b> si el combate va mal, corre hacia donde vienes, que ya está limpio.</li>
+<li><b>Repara el equipo</b> en los vendedores con el icono del yunque.</li>
+<li><b>Compra bolsas</b> en cuanto puedas. Es la mejor inversión temprana.</li>
+<li><b>Únete a una hermandad</b> antes del 40: ayuda, bandas y consejos.</li>
+<li><b>Haz las misiones de clase</b> (armas, mascotas, habilidades especiales).</li>
+<li><b>Protege la cuenta:</b> activa el autenticador de Battle.net y no hagas clic en enlaces de «oro gratis».</li>
+</ol>
+<h3>Errores comunes de jugadores nuevos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Error</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>No visitar al instructor de clase</td><td>Ve cada 2 niveles. Sin hechizos nuevos, todo se vuelve más difícil.</td></tr>
+<tr><td>Vender todo al vendedor</td><td>Tela, mineral, hierbas y cuero valen más en la subasta.</td></tr>
+<tr><td>Gastar el oro antes del 40</td><td>Ahorra para la montura y la doble especialización (~150 o).</td></tr>
+<tr><td>Ignorar el equipo verde</td><td>Compara siempre: un objeto mejor de tu nivel se nota mucho.</td></tr>
+<tr><td>Luchar contra enemigos naranjas o rojos</td><td>Sube en enemigos amarillos y verdes.</td></tr>
+<tr><td>Resucitar siempre con el Ángel</td><td>Corre hasta tu cadáver: es gratis y sin debilidad.</td></tr>
+<tr><td>Atacar antes que el tanque</td><td>Espera 2–3 segundos y ataca la calavera.</td></tr>
+<tr><td>Pedir «necesidad» en todo</td><td>Solo en lo que tu clase va a usar ahora.</td></tr>
+<tr><td>Llenar las barras de habilidades sin orden</td><td>Pon lo que más usas en las teclas 1–5.</td></tr>
+<tr><td>Jugar solo todo el tiempo</td><td>Agrúpate y únete a una hermandad: se aprende y se sube más rápido.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- seguridad -->
+<section id="seguridad" data-title="Seguridad">
+<h2><span class="n">26</span>Seguridad de la cuenta</h2>
+<h3>Protégete</h3>
+<ul>
+<li>Activa el <b>autenticador de Battle.net</b> en la app móvil.</li>
+<li>Usa una contraseña única que no uses en otro sitio.</li>
+<li>Blizzard <b>nunca</b> te pedirá la contraseña por susurro, correo del juego ni Discord.</li>
+<li>Descarga los addons solo de CurseForge, WowUp o GitHub del autor.</li>
+</ul>
+<h3>Estafas típicas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Estafa</th><th>Cómo reconocerla</th></tr></thead>
+<tbody>
+<tr><td>Falso «Game Master»</td><td>Te susurra diciendo que tu cuenta está en riesgo y te manda a un enlace. Los GM reales no hacen eso.</td></tr>
+<tr><td>Montura o regalo gratis</td><td>Enlace a una web que imita la de Battle.net para robarte la cuenta.</td></tr>
+<tr><td>Cambio de objetos en el comercio</td><td>Mira siempre la ventana de comercio antes de aceptar: cambian el objeto o la cantidad de oro en el último momento.</td></tr>
+<tr><td>Venta de oro o subida de nivel</td><td>Va contra las normas y suele acabar en robo de cuenta o suspensión.</td></tr>
+<tr><td>«Te pago luego»</td><td>Pide el pago o la mitad por adelantado, o usa la ventana de comercio.</td></tr>
+</tbody></table></div>
+<h3>Ignorar y denunciar</h3>
+<ul>
+<li><span class="mono">/ignore Nombre</span>: dejas de ver sus mensajes.</li>
+<li>Clic derecho en el nombre o en el mensaje del chat → <b>Denunciar</b> (spam, lenguaje ofensivo, trampas).</li>
+</ul>
+</section>
+
+<!-- 16 -->
+<section id="glosario" data-title="Glosario">
+<h2><span class="n">27</span>Glosario</h2>
+<dl class="gloss">
+<dt>Aggro</dt><dd>Amenaza: a quién está atacando el enemigo.</dd>
+<dt>Tanque</dt><dd>Quien recibe los golpes y mantiene el aggro.</dd>
+<dt>DPS</dt><dd>Daño por segundo; por extensión, quien hace daño.</dd>
+<dt>Healer</dt><dd>Sanador.</dd>
+<dt>Pull</dt><dd>Atraer a un grupo de enemigos para luchar.</dd>
+<dt>CC</dt><dd>Control de masas: oveja, aturdir, miedo, trampa…</dd>
+<dt>AoE</dt><dd>Daño en área.</dd>
+<dt>BiS</dt><dd>«Best in slot»: el mejor objeto para cada hueco.</dd>
+<dt>LFG / LFM</dt><dd>Busco grupo / buscamos más jugadores.</dd>
+<dt>AH</dt><dd>Casa de subastas.</dd>
+<dt>Wipe</dt><dd>Muere todo el grupo.</dd>
+<dt>Farmear</dt><dd>Repetir una actividad para conseguir objetos u oro.</dd>
+<dt>Ganker</dt><dd>Quien mata a jugadores de nivel mucho más bajo en PvP.</dd>
+<dt>Layering</dt><dd>Copias de una misma zona para repartir la población.</dd>
+<dt>Ruleset</dt><dd>Regla de juego: Normal, PvP, Rol o Hardcore.</dd>
+<dt>Legacy</dt><dd>Sistema de progresión de cuenta de Forever.</dd>
+<dt>Mob</dt><dd>Cualquier enemigo controlado por el juego.</dd>
+<dt>Add</dt><dd>Enemigo que se une a un combate sin que lo esperes.</dd>
+<dt>Pat</dt><dd>Patrulla: enemigo que camina por una ruta.</dd>
+<dt>CD</dt><dd>Tiempo de reutilización de una habilidad («está en CD»).</dd>
+<dt>Buff / debuff</dt><dd>Efecto positivo / negativo sobre un personaje.</dd>
+<dt>Proc</dt><dd>Efecto que se activa al azar (p. ej., Omen of Clarity).</dd>
+<dt>DoT / HoT</dt><dd>Daño / sanación en el tiempo.</dd>
+<dt>Kitear</dt><dd>Atacar mientras te alejas de un enemigo ralentizado.</dd>
+<dt>LoS</dt><dd>Línea de visión: sin ella no puedes lanzar hechizos al objetivo.</dd>
+<dt>OOM</dt><dd>Sin maná («out of mana»).</dd>
+<dt>Res</dt><dd>Resucitar a alguien.</dd>
+<dt>Mats</dt><dd>Materiales de profesión.</dd>
+<dt>Inc</dt><dd>«Incoming»: vienen enemigos.</dd>
+<dt>Alt</dt><dd>Personaje secundario.</dd>
+<dt>Main</dt><dd>Tu personaje principal.</dd>
+</dl>
+</section>
+
+<!-- 17 -->
+<section id="faq" data-title="Preguntas frecuentes">
+<h2><span class="n">28</span>Preguntas frecuentes</h2>
+<details><summary>¿Necesito comprar algo aparte de la suscripción?</summary><p>No. Forever está incluido. Solo la raza Skyborne necesita el Heroic Pack o una edición superior.</p></details>
+<details><summary>¿Puedo traer un personaje que ya tengo?</summary><p>No hay traspasos anunciados. Todo el mundo empieza en nivel 1.</p></details>
+<details><summary>¿Subirá el nivel máximo algún día?</summary><p>Blizzard dice que no: el contenido crecerá en horizontal a nivel 60.</p></details>
+<details><summary>¿Puedo cambiar de regla de juego?</summary><p>No hay traslados anunciados entre reglas. La excepción es Hardcore: un personaje que muere allí puede pasar a otra regla.</p></details>
+<details><summary>¿Cuándo llega Hardcore?</summary><p>«Después del lanzamiento», en invierno de 2026–27, sin fecha exacta.</p></details>
+<details><summary>¿Qué clase es la mejor?</summary><p>Ninguna de forma absoluta. Para empezar, el cazador es la apuesta más segura. Para encontrar grupo siempre, tanque o sanador.</p></details>
+<details><summary>¿Qué versión de los addons descargo?</summary><p>Siempre la de Forever. No todos los addons tienen versión todavía.</p></details>
+</section>
+
+<p class="nomatch" id="nomatch">No hay resultados para esa búsqueda.</p>
+
+<footer>
+<details><summary>Historial de la guía</summary>
+<ul>
+<li><b>v8–v9:</b> clases de Skyborne confirmadas, Onyxia de 40, montura del 40, últimos parches y herramientas: «Mi nivel», calculadora de oro, rutina de nivel 60 y enlaces por sección.</li>
+<li><b>v7:</b> «Empieza aquí», selector de clase, diagrama del camino, errores comunes, seguridad y profesiones por clase.</li>
+<li><b>v6:</b> roles, ciudades, preparación de mazmorra, PvP para nuevos y glosario ampliado.</li>
+<li><b>v5:</b> primeros pasos, controles, combate básico, grupos y nivel 60.</li>
+<li><b>v3–v4:</b> profesiones, acceso a Onyxia, misiones de clase, estadísticas, viajes y Hardcore. Solo contenido de Forever.</li>
+<li><b>v1–v2:</b> primera versión y clases con talentos y rotaciones.</li>
+</ul>
+</details>
+<p><b>Fuentes.</b> Esta guía se ha hecho a partir de búsquedas web del 24 de noviembre de 2026. La mayoría son guías de fans y de servicios de boosting. Para datos oficiales, consulta las notas de parche de Blizzard.</p>
+<ul class="src">
+<li><a href="https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever" target="_blank" rel="noopener">Warcraft Wiki: WoW Forever</a></li>
+<li><a href="https://us.forums.blizzard.com/en/wow/c/wow-forever/346" target="_blank" rel="noopener">Foros oficiales de Blizzard</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/zones-maps-locations-rewards" target="_blank" rel="noopener">Wowhead: zonas</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/dungeons-overview-locations-details" target="_blank" rel="noopener">Wowhead: mazmorras</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/legacy-system-overview-rewards" target="_blank" rel="noopener">Wowhead: sistema Legacy</a></li>
+<li><a href="https://www.wowhead.com/forever/news/blizzard-to-lower-alterac-valley-honor-and-increase-all-other-battlegrounds-383433" target="_blank" rel="noopener">Wowhead: cambios de honor</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/roadmap" target="_blank" rel="noopener">Icy Veins: hoja de ruta</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/news/wow-forever-is-completely-reworking-classic-itemization/" target="_blank" rel="noopener">Icy Veins: nueva itemización</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/race-guide" target="_blank" rel="noopener">Icy Veins: razas</a></li>
+<li><a href="https://www.method.gg/wow-forever/all-class-and-race-combinations-in-world-of-warcraft-forever" target="_blank" rel="noopener">Method: combinaciones raza/clase</a></li>
+<li><a href="https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents" target="_blank" rel="noopener">Method: paladín</a></li>
+<li><a href="https://www.method.gg/wow-forever/wow-forever-warlock-leveling-guide-and-talents" target="_blank" rel="noopener">Method: brujo</a></li>
+<li><a href="https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents" target="_blank" rel="noopener">Method: druida</a></li>
+<li><a href="https://mobalytics.gg/wow-forever/classes/hunter-leveling-guide" target="_blank" rel="noopener">Mobalytics: cazador</a></li>
+<li><a href="https://mobalytics.gg/wow-forever/classes/mage-leveling-guide" target="_blank" rel="noopener">Mobalytics: mago</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/classes/mage/fire/dps-leveling-tips" target="_blank" rel="noopener">Wowhead: mago de fuego</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-leveling-tips" target="_blank" rel="noopener">Wowhead: paladín reprensión</a></li>
+<li><a href="https://timesaver.gg/blog/wow-forever-talents-every-class" target="_blank" rel="noopener">Timesaver: talentos de 31</a></li>
+<li><a href="https://outputlag.com/guides/wow-forever-talent-changes/" target="_blank" rel="noopener">OutputLag: talentos de 16</a></li>
+<li><a href="https://rankedboost.com/world-of-warcraft/forever/build/" target="_blank" rel="noopener">Rankedboost: builds</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/professions-overview" target="_blank" rel="noopener">Icy Veins: profesiones</a></li>
+<li><a href="https://www.wowhead.com/forever/guide/wow-forever-profession-pairings-by-class-35082" target="_blank" rel="noopener">Wowhead: parejas de profesiones</a></li>
+<li><a href="https://games.gg/world-of-warcraft/guides/wow-forever-professions-guide-every-profession-and-whats-changed/" target="_blank" rel="noopener">Games.gg: profesiones</a></li>
+<li><a href="https://wow.gg/guides/onyxias-lair-attunement-alliance" target="_blank" rel="noopener">wow.gg: acceso a Onyxia</a></li>
+<li><a href="https://mmonerds.com/guides/wow-forever-onyxia-attunement-guide/" target="_blank" rel="noopener">MMONerds: acceso a Onyxia</a></li>
+<li><a href="https://senseos.gg/guides/wow-forever/class-quests/" target="_blank" rel="noopener">Senseos: misiones de clase</a></li>
+<li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-combat-rogue-stat-priority/" target="_blank" rel="noopener">Conquest Capped: estadísticas</a></li>
+<li><a href="https://mobalytics.gg/wow-forever/classes/shaman-leveling-guide" target="_blank" rel="noopener">Mobalytics: chamán</a></li>
+<li><a href="https://www.method.gg/wow-forever/all-travel-routes-in-wow-forever-boats-zeppelins" target="_blank" rel="noopener">Method: rutas de viaje</a></li>
+<li><a href="https://www.warcrafttavern.com/forever/guides/how-to-get-to-the-riverglades/" target="_blank" rel="noopener">Warcraft Tavern: llegar a Riverglades</a></li>
+<li><a href="https://timesaver.gg/blog/wow-forever-leveling-explained-beta" target="_blank" rel="noopener">Timesaver: ritmo de subida</a></li>
+<li><a href="https://wowhandbook.com/zones/dungeons/" target="_blank" rel="noopener">WoW Handbook: mazmorras por nivel</a></li>
+<li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-dungeon-leveling/" target="_blank" rel="noopener">Conquest Capped: mazmorras al subir</a></li>
+<li><a href="https://news.blizzard.com/en-us/article/24302071/wow-forever-meet-the-new-skyborne" target="_blank" rel="noopener">Blizzard: Meet the New Skyborne</a></li>
+<li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 23 de noviembre</a></li>
+<li><a href="https://space4games.com/en/games-en/wow-forever-patch-notes/" target="_blank" rel="noopener">Space4Games: notas de parche</a></li>
+<li><a href="https://rankedboost.com/world-of-warcraft/forever/raids/" target="_blank" rel="noopener">Rankedboost: bandas</a></li>
+<li><a href="https://www.method.gg/wow-forever/how-to-get-a-mount-in-wow-forever-cost-requirement-and-mount-options" target="_blank" rel="noopener">Method: monturas</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/news/two-wow-forever-classes-can-skip-the-100-gold-riding-cost/" target="_blank" rel="noopener">Icy Veins: paladín y brujo sin pagar equitación</a></li>
+<li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
+<li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
+<li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
+<li><a href="https://www.gamespot.com/articles/wow-forever-will-add-all-new-content-to-classic-azeroth-this-november/" target="_blank" rel="noopener">GameSpot: contenido nuevo</a></li>
+<li><a href="https://www.techradar.com/gaming/wow-forevers-classes-wont-be-modernized-but-blizzard-has-added-some-new-mechanics-for-engaging-depth-as-some-classes-in-world-of-warcraft-classic-were-too-simple" target="_blank" rel="noopener">TechRadar: clases</a></li>
+<li><a href="https://lfcarry.com/guides/wow-forever-hardcore" target="_blank" rel="noopener">LFCarry: Hardcore</a></li>
+<li><a href="https://lfcarry.com/guides/wow-forever-price" target="_blank" rel="noopener">LFCarry: precios</a></li>
+<li><a href="https://wowstats.io/guides/best-wow-forever-addons" target="_blank" rel="noopener">WoWStats: addons</a></li>
+<li><a href="https://timesaver.gg/blog/wow-forever-dual-spec-respec-cost" target="_blank" rel="noopener">Timesaver: doble especialización</a></li>
+<li><a href="https://theforeverguides.com/tier-list/leveling/" target="_blank" rel="noopener">The Forever Guides: tier list</a></li>
+<li><a href="https://outputlag.com/guides/wow-forever-new-zones-by-level/" target="_blank" rel="noopener">OutputLag: zonas por nivel</a></li>
+<li><a href="https://gamingroute.com/wow-forever-pvp/" target="_blank" rel="noopener">Gaming Route: PvP</a></li>
+</ul>
+<p>Guía no oficial, sin relación con Blizzard Entertainment. World of Warcraft es una marca de Blizzard.</p>
+</footer>
+</main>
+<a href="#content" class="top" aria-label="Volver arriba">↑</a>
+</div>
+
+<script>
+(function(){
+  var sections=[].slice.call(document.querySelectorAll('main section'));
+  var list=document.getElementById('tocList'), jump=document.getElementById('jump');
+  sections.forEach(function(s,i){
+    var t=s.dataset.title;
+    var li=document.createElement('li'), a=document.createElement('a');
+    a.href='#'+s.id; a.textContent=t; li.appendChild(a); list.appendChild(li);
+    var o=document.createElement('option'); o.value=s.id; o.textContent=(i+1)+'. '+t; jump.appendChild(o);
+  });
+  jump.addEventListener('change',function(){document.getElementById(jump.value).scrollIntoView();});
+  var links=[].slice.call(list.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)});
+      jump.value=e.target.id;}})},{rootMargin:'-20% 0px -70% 0px'});
+    sections.forEach(function(s){io.observe(s)});
+  }
+  // Búsqueda: oculta secciones sin coincidencias y, dentro de las tablas, las filas que no coinciden.
+  var q=document.getElementById('q'), nomatch=document.getElementById('nomatch');
+  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+  q.addEventListener('input',function(){
+    var term=norm(q.value.trim()), any=false;
+    sections.forEach(function(s){
+      var rows=[].filter.call(s.querySelectorAll('tbody tr'),function(r){return !r.closest('table').querySelector('[rowspan]')}); // filas con rowspan se desalinean si se ocultan sueltas
+      rows.forEach(function(r){r.classList.toggle('hidden-by-search',!!term&&norm(r.textContent).indexOf(term)<0)});
+      var hit=!term||norm(s.textContent).indexOf(term)>=0;
+      if(term&&hit&&rows.length&&norm(s.querySelector('h2').textContent+' '+[].map.call(s.querySelectorAll('p,li,dt,dd,summary,h3,h4'),function(e){return e.textContent}).join(' ')).indexOf(term)>=0){
+        rows.forEach(function(r){r.classList.remove('hidden-by-search')});
+      }
+      if(term&&hit){s.querySelectorAll('details').forEach(function(d){if(norm(d.textContent).indexOf(term)>=0)d.open=true});}
+      s.classList.toggle('hidden-by-search',!hit); if(hit)any=true;
+    });
+    nomatch.style.display=any?'none':'block';
+  });
+  // Pestañas de facción
+  var btns=document.querySelectorAll('.tabs button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))}); if(lvl)mark();
+    document.querySelectorAll('[data-route]').forEach(function(t){t.hidden=t.dataset.route!==b.dataset.fac});
+    try{localStorage.setItem('wf-fac',b.dataset.fac)}catch(e){}
+  })});
+  try{var f=localStorage.getItem('wf-fac'); if(f==='h')document.querySelector('.tabs button.h').click();}catch(e){}
+  // Selector de clase: abre solo la ficha elegida y la recuerda
+  var cls=[].slice.call(document.querySelectorAll('details.cls')), picker=document.getElementById('picker');
+  function pick(i,scroll){
+    cls.forEach(function(d,j){d.open=(j===i)});
+    [].forEach.call(picker.children,function(b,j){b.setAttribute('aria-pressed',String(j===i))});
+    if(scroll)cls[i].scrollIntoView();
+    try{localStorage.setItem('wf-cls',i)}catch(e){}
+  }
+  cls.forEach(function(d,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false');
+    b.textContent=d.querySelector('summary').textContent.split(' ·')[0];
+    b.addEventListener('click',function(){pick(i,true)}); picker.appendChild(b);
+  });
+  try{var c=parseInt(localStorage.getItem('wf-cls'),10); if(c>=0&&c<cls.length)pick(c,false);}catch(e){}
+  // Mi nivel: resalta filas cuyo rango "a–b" incluye el nivel
+  var lvl=document.getElementById('mylvl'), lmsg=document.querySelector('.lvlmsg');
+  var lvRows=[].slice.call(document.querySelectorAll('#subir tbody tr, #mazmorras tbody tr')).filter(function(r){return r.querySelector('td.lv')});
+  function mark(){
+    var n=parseInt(lvl.value,10), c=0;
+    lvRows.forEach(function(r){
+      var m=r.querySelector('td.lv').textContent.match(/(\d+)\D+(\d+)/);
+      var on=n>=1&&n<=60&&m&&n>=+m[1]&&n<=+m[2]; r.classList.toggle('inrange',!!on); if(on&&!r.closest('[hidden]'))c++;
+    });
+    lmsg.textContent=(n>=1&&n<=60)?c+' zonas y mazmorras para tu nivel':'';
+    try{localStorage.setItem('wf-lvl',lvl.value)}catch(e){}
+  }
+  lvl.addEventListener('input',mark);
+  try{lvl.value=localStorage.getItem('wf-lvl')||''}catch(e){} mark();
+  // Calculadora de oro
+  var gold=document.getElementById('gold'), gout=document.getElementById('goldout'), costs=[].slice.call(document.querySelectorAll('.calc [data-cost]'));
+  function calc(){
+    var total=costs.reduce(function(t,c){return t+(c.checked?+c.dataset.cost:0)},0), have=Math.max(0,+gold.value||0), left=total-have;
+    gout.textContent='Total: '+total+' o · '+(left>0?'Te faltan '+left+' o':'Te sobran '+(-left)+' o');
+  }
+  [gold].concat(costs).forEach(function(e){e.addEventListener('input',calc)}); calc();
+  // Copiar enlace directo a cada sección
+  var BASE='https://claude.ai/artifact/UgGHFCmNTKBcu3ci7c3G7s';
+  sections.forEach(function(sec){
+    var b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copiar enlace';
+    b.setAttribute('aria-label','Copiar enlace a '+sec.dataset.title);
+    b.addEventListener('click',function(){
+      var url=BASE+'#'+sec.id, done=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar enlace'},1500)};
+      var fail=function(){b.textContent=url;b.style.userSelect='all'};
+      try{navigator.clipboard.writeText(url).then(done,fail)}catch(e){fail()}
+    });
+    sec.querySelector('h2').appendChild(b);
+  });
+  // Hitos guardados por navegador
+  document.querySelectorAll('#hitos input, #prep input, #rutina input').forEach(function(c){
+    try{c.checked=localStorage.getItem('wf-'+c.id)==='1'}catch(e){}
+    c.addEventListener('change',function(){try{localStorage.setItem('wf-'+c.id,c.checked?'1':'0')}catch(e){}});
+  });
+})();
+</script>
