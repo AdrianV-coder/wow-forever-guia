@@ -6,6 +6,15 @@ https://claude.ai/artifact/UgGHFCmNTKBcu3ci7c3G7s
 - `index.html`: la página entera (HTML + CSS + JS en línea, sin dependencias salvo Google Fonts).
 - Para actualizarla: editar `index.html` y volver a publicar el mismo archivo.
 
+## Web pública (GitHub Pages)
+
+URL: https://adrianv-coder.github.io/wow-forever-guia/
+
+- `index.html` es la única fuente: sirve tanto para el artifact como para la web.
+- En cada push a `main`, `.github/workflows/pages.yml` ejecuta `scripts/build-pages.sh`, que genera `_site/index.html` añadiendo doctype, charset, viewport y la librería de diagramas (Mermaid), y lo publica.
+- Probar en local: `./scripts/build-pages.sh` y abrir `_site/index.html`.
+- Requisitos (una vez): repositorio público y Settings → Pages → Source: **GitHub Actions**.
+
 ## Pendiente (respecto al plan inicial)
 
 | # | Qué falta | Dónde va | Estado |

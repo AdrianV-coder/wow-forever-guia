@@ -1455,7 +1455,8 @@ flowchart LR
   }
   [gold].concat(costs).forEach(function(e){e.addEventListener('input',calc)}); calc();
   // Copiar enlace directo a cada sección
-  var BASE='https://claude.ai/artifact/UgGHFCmNTKBcu3ci7c3G7s';
+  // En GitHub Pages enlaza a la propia web; en el visor de artifacts, al artifact
+  var BASE=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/UgGHFCmNTKBcu3ci7c3G7s';
   sections.forEach(function(sec){
     var b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copiar enlace';
     b.setAttribute('aria-label','Copiar enlace a '+sec.dataset.title);
