@@ -23,6 +23,7 @@ mermaid.initialize({startOnLoad:true,theme:matchMedia('(prefers-color-scheme: da
 </html>
 TAIL
 } > _site/index.html
+cp talents.json _site/
 touch _site/.nojekyll
 grep -q '<meta charset="utf-8">' _site/index.html  # comprobación mínima del resultado
 echo "OK: _site/index.html ($(wc -c < _site/index.html) bytes)"

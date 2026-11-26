@@ -98,9 +98,18 @@ Ideas vistas en el vídeo y adaptadas a una guía general de Forever.
 | 43 | Instructor: qué rangos de hechizo comprar y cuáles saltarse para ahorrar oro | Oro y economía | Hecho |
 
 Descartado del vídeo:
-- Calculadora de talentos: necesita los árboles completos de las 27 especializaciones y no hay datos fiables publicados.
-- Mapa de mascotas con coordenadas y tabla de las 18 familias: son datos propios del cazador, ya cubiertos a fondo por guiahunterbm.com (enlazada).
 - Pantalla «Elige tu versión»: la guía es solo de Forever.
+
+## Fase 8: las ideas del vídeo que faltaban
+
+| # | Mejora | Dónde va | Estado |
+|---|--------|----------|--------|
+| 44 | Calculadora de talentos de las 9 clases (27 árboles): reglas de filas y flechas, 51 puntos, nivel requerido, quitar con clic derecho o «Modo quitar», copiar la build, se guarda por clase | Sección nueva «Calculadora de talentos» | Hecho |
+| 45 | Mejores mascotas del cazador con coordenadas, las 18 familias con su habilidad propia y cómo enseñar habilidades | Sección nueva «Mascotas del cazador» | Hecho |
+
+Datos de talentos: `talents.json`, generado con `scripts/update-talents.py` desde https://talentsforever.com/data.json (CC BY 4.0, hay que citar la fuente). Para actualizarlo: descargar ese JSON y ejecutar `python3 scripts/update-talents.py data.json`.
+Datos de mascotas: guiahunterbm.com (citado en la página).
+El artifact se publica con `talents.json` como archivo adjunto; GitHub Pages lo copia en `scripts/build-pages.sh`.
 
 ## Fuera de alcance
 

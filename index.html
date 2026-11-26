@@ -97,6 +97,23 @@ tr.inrange td{background:var(--gold-soft)}
 .gcd{height:4px;background:var(--sunk);border-radius:2px;overflow:hidden;margin:4px 0 8px;max-width:420px}
 .gcd i{display:block;height:100%;width:0;background:var(--gold)}
 li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gold);outline-offset:2px}
+.tcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tcsum{font-weight:700;margin-right:auto}
+#tcMode[aria-pressed="true"]{background:var(--horde);color:#fff}
+.tctrees{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tctree{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}
+.tctree h4{display:flex;justify-content:space-between;margin:0 0 8px;font-size:15px}
+.tctree h4 button{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.tcgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(7,auto);gap:5px}
+.tal{font:inherit;font-size:10.5px;line-height:1.15;min-height:52px;padding:4px 3px;border-radius:5px;border:1px solid var(--line);background:var(--sunk);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
+.tal span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.tal b{font-family:var(--f-mono);font-size:11px;font-weight:500}
+.tal.avail{color:var(--ink);border-color:var(--ok)}
+.tal.part{color:var(--ink);border-color:var(--ok);background:var(--surface)}
+.tal.full{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.tal.q::before{content:"↓";font-size:10px;line-height:1}
+.tcinfo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:15px;min-height:64px}
+.tcinfo p{margin:4px 0}
 .check{list-style:none;padding:0}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .check input{margin-top:5px;accent-color:var(--gold);width:17px;height:17px;flex:none}
@@ -521,7 +538,7 @@ flowchart LR
 <li><b>Familias:</b> cada familia tiene un papel. Felinos y raptores para daño; jabalíes (con Carga) y osos o gorilas para aguantar golpes. Las guías hablan de <span class="mono">18</span> familias en Forever <span class="chip c-unv">Sin confirmar</span>.</li>
 <li><b>Habilidades:</b> la mascota aprende habilidades (Mordedura, Zarpa, Gruñido…) domesticando una bestia que ya las conozca y enseñándoselas con Adiestramiento de bestias. Elige siempre el rango más alto de su nivel.</li>
 <li><b>Felicidad:</b> dale de comer lo que le gusta para que haga más daño.</li>
-<li><b>A fondo:</b> mascotas con mapa y coordenadas, las 18 familias y qué bestia enseña cada habilidad en <a href="https://guiahunterbm.com" target="_blank" rel="noopener">guiahunterbm.com</a> (guía especializada en el cazador de Bestias).</li>
+<li><b>A fondo:</b> las mejores mascotas con coordenadas y las 18 familias en <a href="#mascotas">Mascotas del cazador</a>.</li>
 </ul>
 <div class="tip"><b>Consejo.</b> Alimenta a la mascota para mantenerla feliz (más daño) y lleva siempre flechas o balas de sobra. Aspecto del halcón en combate; Aspecto del guepardo para viajar.</div>
 </details>
@@ -666,9 +683,82 @@ flowchart LR
 <p class="note"><b>Las listas no coinciden.</b> El cazador aparece arriba en casi todas. El guerrero va desde la categoría C (para subir) hasta la S (a nivel 60). Elige la clase que te divierta: llegar al 60 lleva muchas horas.</p>
 </section>
 
+<!-- calculadora -->
+<section id="calculadora" data-title="Calculadora de talentos">
+<h2><span class="n">09</span>Calculadora de talentos</h2>
+<p class="intro">Monta tu build y guárdala. <b>Clic</b> en un talento suma un punto; <b>clic derecho</b> (o el modo «Quitar» en el móvil) lo quita. Reglas del juego: 51 puntos a nivel 60, 5 puntos en un árbol por cada fila que bajas, y los talentos con flecha necesitan el anterior al máximo.</p>
+<div class="picker" id="tcClass" role="group" aria-label="Clase de la calculadora"></div>
+<div class="tcbar">
+  <span id="tcSum" class="tcsum" aria-live="polite">Cargando talentos…</span>
+  <button type="button" class="live" id="tcMode" aria-pressed="false">Modo quitar</button>
+  <button type="button" class="live" id="tcCopy">Copiar build</button>
+  <button type="button" class="live" id="tcReset">Vaciar todo</button>
+</div>
+<div id="tcTrees" class="tctrees"></div>
+<div id="tcInfo" class="tcinfo" aria-live="polite"><b>Pasa el ratón o pulsa un talento</b> para ver qué hace.</div>
+<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con los arreglos hasta noviembre de 2026; los nombres y textos de los talentos se muestran en inglés, como en la fuente. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
+</section>
+
+<!-- mascotas -->
+<section id="mascotas" data-title="Mascotas del cazador">
+<h2><span class="n">10</span>Mascotas del cazador</h2>
+<p class="intro">La mascota hace buena parte del daño del cazador. Lo que cuenta: su <b>familia</b> (cada una tiene una habilidad propia), su <b>velocidad de ataque</b> (más rápida = más críticos y Frenesí más tiempo) y las habilidades que le enseñes. Puede llevar 4 habilidades activas a la vez.</p>
+<h3>Las mejores mascotas para Bestias</h3>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Mascota</th><th>Familia · nivel</th><th>Dónde</th><th>Vel.</th><th>Para</th></tr></thead>
+<tbody>
+<tr><td class="lv">0</td><td><b>Ta'shkal</b> <span class="chip c-new">Secreta</span></td><td>Felino · 58</td><td>Monte Hyjal. Aparece al usar un farol con una figurilla en <span class="mono">26.5, 65.0</span></td><td class="lv">1.0 s</td><td>Todo, desde el 58</td></tr>
+<tr><td class="lv">1</td><td><b>Diente partido</b></td><td>Felino · 37</td><td>Tierras Inhóspitas: <span class="mono">43.4, 37.2</span> · <span class="mono">54.0, 15.8</span> · <span class="mono">62.2, 31.6</span> (se mueve; reaparece cada 6–8 h)</td><td class="lv">1.0 s</td><td>PvP, mazmorras, subir</td></tr>
+<tr><td class="lv">2</td><td><b>El Rastrillo</b></td><td>Felino · 10</td><td>Norte de Mulgore, al este de Cima del Trueno: <span class="mono">48.4, 17.0</span> a <span class="mono">51.8, 30.8</span> (1–2 h)</td><td class="lv">1.2 s</td><td>Subir desde el 10</td></tr>
+<tr><td class="lv">3</td><td><b>Lupo esclavizante</b></td><td>Lobo · 18–19 (élite)</td><td>Dentro del Castillo de Colmillo Oscuro</td><td class="lv">1.2 s</td><td>Mazmorras (Aullido furioso)</td></tr>
+<tr><td class="lv">4</td><td><b>Escupetripas</b></td><td>Carroñero · 52</td><td>Este de Las Tierras Devastadas, de <span class="mono">59.4, 36.0</span> a <span class="mono">59.4, 46.6</span> (6–8 h)</td><td class="lv">1.2 s</td><td>Tanquear varios enemigos</td></tr>
+<tr><td class="lv">5</td><td><b>Melenaniebla</b> <span class="chip c-new">Solo Forever</span></td><td>Oso · 13</td><td>Isla de Zephras, bajo las Ruinas de Ban'Aethal: <span class="mono">60.0, 33.3</span> (15 min–1 h)</td><td class="lv">1.6 s</td><td>Subir en área (Flagelo)</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Truco para raros.</b> Crea la macro <span class="mono">/tar Nombre</span> (por ejemplo <span class="mono">/tar Diente partido</span>) y púlsala mientras recorres los puntos: te avisa en cuanto está cerca.</div>
+<h3>Las 18 familias y su habilidad propia</h3>
+<p>La habilidad propia es exclusiva: solo la tiene esa familia. Si quieres, por ejemplo, Aullido furioso, necesitas un lobo.</p>
+<div class="tbl"><table>
+<thead><tr><th>Familia</th><th>Habilidad propia</th><th>Qué hace</th><th>Come</th></tr></thead>
+<tbody>
+<tr><td>Felino</td><td>Acechar</td><td>Sigilo; el primer golpe hace un 20 % más de daño</td><td>Pescado, carne</td></tr>
+<tr><td>Lobo</td><td>Aullido furioso</td><td>Más poder de ataque cuerpo a cuerpo para el grupo cercano (1 min)</td><td>Carne</td></tr>
+<tr><td>Jabalí</td><td>Embestir</td><td>Carga, inmoviliza 1 s y el siguiente golpe pega más</td><td>Casi todo</td></tr>
+<tr><td>Araña</td><td>Telaraña</td><td>Inmoviliza 4 s y hace daño de Naturaleza</td><td>Carne</td></tr>
+<tr><td>Escórpido</td><td>Veneno de escórpido</td><td>Daño de Naturaleza en el tiempo, se acumula hasta 5 veces</td><td>Carne</td></tr>
+<tr><td>Tortuga</td><td>Escudo de caparazón</td><td>50 % menos de daño recibido durante 12 s</td><td>Pan, pescado, fruta, hongos</td></tr>
+<tr><td>Gorila</td><td>Pisotón de trueno</td><td>Daño de Naturaleza a todos los enemigos a 8 m</td><td>Pan, fruta, hongos</td></tr>
+<tr><td>Serpiente alada</td><td>Aliento de relámpagos</td><td>Daño de Naturaleza a distancia que ignora la armadura</td><td>Pan, queso, pescado</td></tr>
+<tr><td>Oso <span class="chip c-new">Nueva</span></td><td>Flagelo</td><td>Golpea a la vez a hasta 3 enemigos</td><td>Casi todo</td></tr>
+<tr><td>Raptor <span class="chip c-new">Nueva</span></td><td>Desgarro salvaje</td><td>Sangrado durante 18 s</td><td>Carne</td></tr>
+<tr><td>Hiena <span class="chip c-new">Nueva</span></td><td>Desgarre de tendón</td><td>Daño y ralentiza un 50 %</td><td>Carne</td></tr>
+<tr><td>Cangrejo <span class="chip c-new">Nueva</span></td><td>Pellizco</td><td>Daño instantáneo y ralentiza un 50 %</td><td>Pan, pescado, fruta, hongos</td></tr>
+<tr><td>Crocolisco <span class="chip c-new">Nueva</span></td><td>Desmembramiento</td><td>Daño y reduce la sanación recibida (no se acumula con Golpe mortal)</td><td>Pescado, carne</td></tr>
+<tr><td>Zancudo <span class="chip c-new">Nueva</span></td><td>Nube de polvo</td><td>Reduce la armadura del enemigo 30 s</td><td>Pan, queso, fruta, hongos</td></tr>
+<tr><td>Ave rapaz <span class="chip c-new">Nueva</span></td><td>¡Mío!</td><td>Daño y desarma unos segundos</td><td>Pescado, carne</td></tr>
+<tr><td>Carroñero <span class="chip c-new">Nueva</span></td><td>Chirrido desmoralizador</td><td>Reduce el poder de ataque de los enemigos cercanos 30 s</td><td>Pescado, carne</td></tr>
+<tr><td>Murciélago <span class="chip c-new">Nueva</span></td><td>Explosión sónica</td><td>Daño de Naturaleza y hechizos enemigos un 30 % más lentos</td><td>Fruta, hongos</td></tr>
+<tr><td>Zorro <span class="chip c-new">Familia nueva</span></td><td>Baile de timador</td><td>50 % más de esquiva y ataca más rápido durante 12 s</td><td>Fruta, carne</td></tr>
+</tbody></table></div>
+<h3>Habilidades comunes y cómo enseñarlas</h3>
+<ul>
+<li><b>Para pegar:</b> Mordedura (15 familias, 8 rangos) o Zarpa (7 familias, 8 rangos).</li>
+<li><b>Para correr:</b> Carrerilla (14 familias) o Lanzada (4 familias).</li>
+<li><b>Para quitarse amenaza:</b> Pavor (todas las familias).</li>
+<li><b>Del instructor de mascotas</b>, sin domesticar nada: Bramido, Gran aguante, Armadura natural y resistencias.</li>
+</ul>
+<ol>
+<li>Deja tu mascota en el establo.</li>
+<li>Domestica una bestia que ya tenga la habilidad (no puede ser de más nivel que tú).</li>
+<li>Úsala en combate hasta que el chat diga que la has aprendido.</li>
+<li>Recupera tu mascota y enséñasela con <b>Doma de bestias</b>, gastando puntos de instrucción (suben con su nivel y su lealtad).</li>
+</ol>
+<p>Las bestias de más nivel enseñan rangos más altos. Cada 8–10 niveles merece la pena buscar el siguiente rango de Mordedura o Zarpa.</p>
+<p style="font-size:14px;color:var(--muted)">Datos de mascotas: <a href="https://guiahunterbm.com/forever/mascotas/" target="_blank" rel="noopener">guiahunterbm.com</a> (@mishuko.wow), revisados el 19 nov 2026. Allí tienes cada mascota con mapa, qué bestia enseña cada rango y la guía completa del cazador de Bestias.</p>
+</section>
+
 <!-- 5 -->
 <section id="estadisticas" data-title="Estadísticas y equipo">
-<h2><span class="n">09</span>Estadísticas y equipo</h2>
+<h2><span class="n">11</span>Estadísticas y equipo</h2>
 <ul>
 <li><b>Golpe unificado:</b> el golpe con hechizos, cuerpo a cuerpo y a distancia es una sola estadística. Afecta también a provocaciones, venenos y trampas.</li>
 <li><b>Crítico unificado:</b> lo mismo con el crítico.</li>
@@ -699,7 +789,7 @@ flowchart LR
 
 <!-- misiones -->
 <section id="misiones-clase" data-title="Misiones de clase">
-<h2><span class="n">10</span>Misiones de clase</h2>
+<h2><span class="n">12</span>Misiones de clase</h2>
 <p class="intro">Misiones que dan habilidades, mascotas u objetos importantes. Sin guía específica de Forever todavía <span class="chip c-n">Original</span>: comprueba en tu instructor de clase, que te avisará cuando haya una disponible.</p>
 <div class="tbl"><table>
 <thead><tr><th>Clase</th><th>Nivel</th><th>Misión / recompensa</th></tr></thead>
@@ -725,7 +815,7 @@ flowchart LR
 
 <!-- 6 -->
 <section id="subir" data-title="Subir del 1 al 60">
-<h2><span class="n">11</span>Subir del 1 al 60</h2>
+<h2><span class="n">13</span>Subir del 1 al 60</h2>
 <p class="intro">Ruta de zonas por facción. Escribe tu nivel para resaltar lo que te toca, aquí y en Mazmorras.</p>
 <div class="lvlbox"><label for="mylvl">Mi nivel</label><input id="mylvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"><span class="lvlmsg" aria-live="polite"></span></div>
 <p style="font-size:14px;color:var(--muted)"> Los rangos de las zonas <span class="chip c-n">Original</span> pueden variar, y las fuentes no siempre coinciden.</p>
@@ -800,7 +890,7 @@ flowchart LR
 
 <!-- viajes -->
 <section id="viajes" data-title="Viajes y transporte">
-<h2><span class="n">12</span>Viajes y transporte</h2>
+<h2><span class="n">14</span>Viajes y transporte</h2>
 <p class="intro">En Forever no se vuela: te mueves a pie, en montura (desde el nivel 40), con puntos de vuelo, barcos, zepelines y el tranvía de Ventormenta a Forjaz.</p>
 <ul>
 <li><b>Puntos de vuelo:</b> solo puedes usar los que hayas descubierto. Habla con cada maestro de vuelo al pasar por una zona.</li>
@@ -824,7 +914,7 @@ flowchart LR
 
 <!-- ciudades -->
 <section id="ciudades" data-title="Ciudades">
-<h2><span class="n">13</span>Ciudades</h2>
+<h2><span class="n">15</span>Ciudades</h2>
 <p class="intro">Las capitales tienen todos los servicios. Pasarás mucho tiempo en ellas entre zona y zona.</p>
 <div class="tbl"><table>
 <thead><tr><th>Ciudad</th><th>Facción</th><th>Dónde</th></tr></thead>
@@ -855,7 +945,7 @@ flowchart LR
 
 <!-- 7 -->
 <section id="mazmorras" data-title="Mazmorras">
-<h2><span class="n">14</span>Mazmorras</h2>
+<h2><span class="n">16</span>Mazmorras</h2>
 <p class="intro">Forever salió con unas 35 mazmorras y alas entre los niveles 13 y 60, de las que 9 son nuevas.</p>
 <p style="font-size:14px;color:var(--muted)">Las filas resaltadas son las de tu nivel (se fija en <a href="#subir">Subir del 1 al 60</a>).</p>
 <h3>Mazmorras nuevas <span class="chip c-new">Nueva</span></h3>
@@ -912,7 +1002,7 @@ flowchart LR
 
 <!-- 8 -->
 <section id="bandas" data-title="Bandas y hoja de ruta">
-<h2><span class="n">15</span>Bandas y hoja de ruta</h2>
+<h2><span class="n">17</span>Bandas y hoja de ruta</h2>
 <h3>Primeras bandas · 9 de diciembre de 2026</h3>
 <div class="tbl"><table>
 <thead><tr><th>Banda</th><th>Jugadores</th><th>Jefes</th><th>Ubicación</th></tr></thead>
@@ -948,7 +1038,7 @@ flowchart LR
 
 <!-- parches -->
 <section id="parches" data-title="Últimos parches">
-<h2><span class="n">16</span>Últimos parches</h2>
+<h2><span class="n">18</span>Últimos parches</h2>
 <p class="intro">Resumen de los arreglos (hotfixes) de noviembre de 2026. Las fechas de algunas fuentes no coinciden; lo oficial está en las noticias de Blizzard.</p>
 <div class="tbl"><table>
 <thead><tr><th>Fecha</th><th>Cambios destacados</th></tr></thead>
@@ -965,7 +1055,7 @@ flowchart LR
 
 <!-- 9 -->
 <section id="profesiones" data-title="Profesiones">
-<h2><span class="n">17</span>Profesiones</h2>
+<h2><span class="n">19</span>Profesiones</h2>
 <p class="intro">Puedes tener 2 profesiones principales más las secundarias (cocina, primeros auxilios y pesca). El tope sigue en <span class="mono">300</span>. Legacy tiene 18 desafíos de profesiones y un árbol de ventajas «Professions». La tabla de abajo es <span class="chip c-n">Original</span>.</p>
 <div class="tbl"><table>
 <thead><tr><th>Profesión</th><th>Tipo</th><th>Para qué sirve</th><th>Pareja natural</th></tr></thead>
@@ -1030,7 +1120,7 @@ flowchart LR
 
 <!-- 10 -->
 <section id="oro" data-title="Oro y economía">
-<h2><span class="n">18</span>Oro y economía</h2>
+<h2><span class="n">20</span>Oro y economía</h2>
 <h3>Calculadora de oro</h3>
 <div class="calc">
 <label for="gold">Oro que tienes</label>
@@ -1072,7 +1162,7 @@ flowchart LR
 
 <!-- 11 -->
 <section id="pvp" data-title="PvP">
-<h2><span class="n">19</span>PvP</h2>
+<h2><span class="n">21</span>PvP</h2>
 <h3>Campos de batalla</h3>
 <ul>
 <li><b>Darkspear Islands</b> <span class="chip c-new">Nueva</span>: 15 contra 15, frente a la costa de Kalimdor. Mezcla captura de bandera y defensa (estilo Arathi) con puntos de control.</li>
@@ -1101,7 +1191,7 @@ flowchart LR
 
 <!-- 12 -->
 <section id="legacy" data-title="Sistema Legacy">
-<h2><span class="n">20</span>Sistema Legacy</h2>
+<h2><span class="n">22</span>Sistema Legacy</h2>
 <p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
 <ul>
 <li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
@@ -1115,7 +1205,7 @@ flowchart LR
 
 <!-- 13 -->
 <section id="reputaciones" data-title="Reputaciones">
-<h2><span class="n">21</span>Reputaciones útiles</h2>
+<h2><span class="n">23</span>Reputaciones útiles</h2>
 <p class="intro">Facciones del mundo original que dan recompensas a nivel 60 <span class="chip c-n">Original</span>. Forever puede añadir facciones nuevas en las zonas nuevas.</p>
 <div class="tbl"><table>
 <thead><tr><th>Facción</th><th>Dónde</th><th>Por qué</th></tr></thead>
@@ -1131,7 +1221,7 @@ flowchart LR
 
 <!-- 14 -->
 <section id="addons" data-title="Addons e interfaz">
-<h2><span class="n">22</span>Addons e interfaz</h2>
+<h2><span class="n">24</span>Addons e interfaz</h2>
 <p class="intro">Instálalos con CurseForge o WowUp y elige la versión de Forever. Las versiones para Forever aún se están actualizando, así que comprueba la compatibilidad.</p>
 <div class="tbl"><table>
 <thead><tr><th>Addon</th><th>Para qué</th><th>¿Necesario?</th></tr></thead>
@@ -1151,7 +1241,7 @@ flowchart LR
 
 <!-- macros -->
 <section id="macros" data-title="Macros">
-<h2><span class="n">23</span>Macros listas para copiar</h2>
+<h2><span class="n">25</span>Macros listas para copiar</h2>
 <p class="intro">Una macro junta varias acciones en un botón. Para crearla: escribe <span class="mono">/macro</span> en el chat → <b>Nueva</b> → elige icono y nombre → pega el texto → arrastra el icono a tu barra.</p>
 <div class="tabs" role="group" aria-label="Idioma del cliente">
   <button type="button" class="a" aria-pressed="true" data-ml="es">Cliente en español</button>
@@ -1202,7 +1292,7 @@ flowchart LR
 
 <!-- grupos -->
 <section id="grupos" data-title="Grupos y comunidad">
-<h2><span class="n">24</span>Grupos y comunidad</h2>
+<h2><span class="n">26</span>Grupos y comunidad</h2>
 <h3>Cómo buscar grupo</h3>
 <ul>
 <li><b>No hay buscador automático</b> ni teletransporte a las mazmorras: tienes que ir andando.</li>
@@ -1245,7 +1335,7 @@ flowchart LR
 
 <!-- nivel60 -->
 <section id="nivel-60" data-title="Qué hacer a nivel 60">
-<h2><span class="n">25</span>Qué hacer a nivel 60</h2>
+<h2><span class="n">27</span>Qué hacer a nivel 60</h2>
 <p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
 <ul class="check" id="rutina">
 <li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
@@ -1263,7 +1353,7 @@ flowchart LR
 
 <!-- 15 -->
 <section id="consejos" data-title="Consejos para nuevos">
-<h2><span class="n">26</span>Consejos para nuevos jugadores</h2>
+<h2><span class="n">28</span>Consejos para nuevos jugadores</h2>
 <ol>
 <li><b>No corras.</b> Forever es lento a propósito; disfruta las zonas.</li>
 <li><b>Lee las misiones</b> o usa Questie: los objetivos no siempre están marcados.</li>
@@ -1295,7 +1385,7 @@ flowchart LR
 
 <!-- seguridad -->
 <section id="seguridad" data-title="Seguridad">
-<h2><span class="n">27</span>Seguridad de la cuenta</h2>
+<h2><span class="n">29</span>Seguridad de la cuenta</h2>
 <h3>Protégete</h3>
 <ul>
 <li>Activa el <b>autenticador de Battle.net</b> en la app móvil.</li>
@@ -1322,7 +1412,7 @@ flowchart LR
 
 <!-- 16 -->
 <section id="glosario" data-title="Glosario">
-<h2><span class="n">28</span>Glosario</h2>
+<h2><span class="n">30</span>Glosario</h2>
 <dl class="gloss">
 <dt>Aggro</dt><dd>Amenaza: a quién está atacando el enemigo.</dd>
 <dt>Tanque</dt><dd>Quien recibe los golpes y mantiene el aggro.</dd>
@@ -1360,7 +1450,7 @@ flowchart LR
 
 <!-- 17 -->
 <section id="faq" data-title="Preguntas frecuentes">
-<h2><span class="n">29</span>Preguntas frecuentes</h2>
+<h2><span class="n">31</span>Preguntas frecuentes</h2>
 <details><summary>¿Necesito comprar algo aparte de la suscripción?</summary><p>No. Forever está incluido. Solo la raza Skyborne necesita el Heroic Pack o una edición superior.</p></details>
 <details><summary>¿Puedo traer un personaje que ya tengo?</summary><p>No hay traspasos anunciados. Todo el mundo empieza en nivel 1.</p></details>
 <details><summary>¿Subirá el nivel máximo algún día?</summary><p>Blizzard dice que no: el contenido crecerá en horizontal a nivel 60.</p></details>
@@ -1375,6 +1465,7 @@ flowchart LR
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v12:</b> calculadora de talentos de las 9 clases y sección de mascotas del cazador.</li>
 <li><b>v10–v11:</b> web pública en GitHub Pages; macros por clase con copiar y cliente ES/EN, rotación en vivo, mascotas del cazador y ahorro en el instructor (ideas de guiahunterbm.com).</li>
 <li><b>v8–v9:</b> clases de Skyborne confirmadas, Onyxia de 40, montura del 40, últimos parches y herramientas: «Mi nivel», calculadora de oro, rutina de nivel 60 y enlaces por sección.</li>
 <li><b>v7:</b> «Empieza aquí», selector de clase, diagrama del camino, errores comunes, seguridad y profesiones por clase.</li>
@@ -1426,6 +1517,7 @@ flowchart LR
 <li><a href="https://www.method.gg/wow-forever/how-to-get-a-mount-in-wow-forever-cost-requirement-and-mount-options" target="_blank" rel="noopener">Method: monturas</a></li>
 <li><a href="https://www.icy-veins.com/wow-forever/news/two-wow-forever-classes-can-skip-the-100-gold-riding-cost/" target="_blank" rel="noopener">Icy Veins: paladín y brujo sin pagar equitación</a></li>
 <li><a href="https://guiahunterbm.com" target="_blank" rel="noopener">Guía Hunter BM (@mishuko.wow)</a></li>
+<li><a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com: datos de talentos (CC BY 4.0)</a></li>
 <li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
 <li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
@@ -1568,6 +1660,71 @@ flowchart LR
       b.textContent='■ Parar'; step(); timer=setInterval(step,1500);
     });
   });
+  // Calculadora de talentos (datos en talents.json)
+  (function(){
+    var box=document.getElementById('tcTrees'); if(!box)return;
+    var sum=document.getElementById('tcSum'), info=document.getElementById('tcInfo'), cbar=document.getElementById('tcClass'), modeB=document.getElementById('tcMode');
+    var D, ci=0, pts, removing=false;
+    function key(){return 'wf-tc-'+D.classes[ci].id}
+    function load(){var c=D.classes[ci]; pts=c.trees.map(function(t){return t.talents.map(function(){return 0})});
+      try{var s=JSON.parse(localStorage.getItem(key())||'null'); if(s&&s.length===pts.length)s.forEach(function(a,i){a.forEach(function(v,j){if(j<pts[i].length)pts[i][j]=Math.min(v,c.trees[i].talents[j].m)})}); if(!valid())load0()}catch(e){}}
+    function load0(){pts=D.classes[ci].trees.map(function(t){return t.talents.map(function(){return 0})})}
+    function save(){try{localStorage.setItem(key(),JSON.stringify(pts))}catch(e){}}
+    function total(){return pts.reduce(function(a,t){return a+t.reduce(function(x,y){return x+y},0)},0)}
+    function treeSum(i){return pts[i].reduce(function(x,y){return x+y},0)}
+    function above(i,row){var t=D.classes[ci].trees[i].talents,n=0;t.forEach(function(x,j){if(x.r<row)n+=pts[i][j]});return n}
+    function idx(i,name){return D.classes[ci].trees[i].talents.findIndex(function(x){return x.n===name})}
+    function reqOk(i,j){var q=D.classes[ci].trees[i].talents[j].q; if(!q)return true; var k=idx(i,q); return pts[i][k]===D.classes[ci].trees[i].talents[k].m}
+    function canAdd(i,j){var t=D.classes[ci].trees[i].talents[j]; return pts[i][j]<t.m&&total()<51&&above(i,t.r)>=(t.r-1)*5&&reqOk(i,j)}
+    function valid(){var ok=total()<=51; D.classes[ci].trees.forEach(function(tr,i){tr.talents.forEach(function(t,j){if(pts[i][j]>0&&(above(i,t.r)<(t.r-1)*5||!reqOk(i,j)))ok=false})}); return ok}
+    function change(i,j,d){
+      if(d>0){if(!canAdd(i,j))return}
+      else{if(!pts[i][j])return; pts[i][j]--; if(!valid()){pts[i][j]++; info.innerHTML='<b>No se puede quitar:</b> otros talentos dependen de este punto.';return} pts[i][j]++}
+      pts[i][j]+=d; save(); render(); show(i,j);
+    }
+    function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function show(i,j){var t=D.classes[ci].trees[i].talents[j], r=pts[i][j];
+      var h='<p><b>'+esc(t.n)+'</b> · rango '+r+'/'+t.m+' · fila '+t.r+' (necesita '+(t.r-1)*5+' puntos en el árbol)'+(t.q?' · requiere <b>'+esc(t.q)+'</b> al máximo':'')+'</p>';
+      if(r>0)h+='<p><b>Ahora:</b> '+esc(t.d[r-1])+'</p>';
+      if(r<t.m)h+='<p><b>Siguiente rango:</b> '+esc(t.d[r])+'</p>';
+      info.innerHTML=h}
+    function render(){
+      var c=D.classes[ci], n=total(); box.innerHTML='';
+      sum.textContent=c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+' · '+n+'/51 puntos · nivel requerido '+(n?n+9:'—');
+      c.trees.forEach(function(tr,i){
+        var el=document.createElement('div'); el.className='tctree';
+        el.innerHTML='<h4><span>'+esc(tr.name)+' · '+treeSum(i)+'</span><button type="button">Vaciar</button></h4>';
+        el.querySelector('button').addEventListener('click',function(){pts[i]=pts[i].map(function(){return 0}); if(!valid())load0(); save(); render()});
+        var g=document.createElement('div'); g.className='tcgrid';
+        tr.talents.forEach(function(t,j){
+          var b=document.createElement('button'); b.type='button'; var r=pts[i][j];
+          b.className='tal'+(t.q?' q':'')+(r===t.m?' full':r>0?' part':canAdd(i,j)?' avail':'');
+          b.style.gridRow=t.r; b.style.gridColumn=t.c;
+          b.innerHTML='<span lang="en">'+esc(t.n)+'</span><b>'+r+'/'+t.m+'</b>';
+          b.setAttribute('aria-label',t.n+', rango '+r+' de '+t.m);
+          b.addEventListener('click',function(){change(i,j,removing?-1:1)});
+          b.addEventListener('contextmenu',function(e){e.preventDefault();change(i,j,-1)});
+          b.addEventListener('mouseenter',function(){show(i,j)}); b.addEventListener('focus',function(){show(i,j)});
+          g.appendChild(b);
+        });
+        el.appendChild(g); box.appendChild(el);
+      });
+    }
+    function pick(i){ci=i; [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
+    modeB.addEventListener('click',function(){removing=!removing; modeB.setAttribute('aria-pressed',String(removing))});
+    document.getElementById('tcReset').addEventListener('click',function(){load0(); save(); render()});
+    document.getElementById('tcCopy').addEventListener('click',function(){
+      var c=D.classes[ci], lines=[c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+' (WoW Forever)'];
+      c.trees.forEach(function(tr,i){var l=tr.talents.filter(function(t,j){return pts[i][j]}).map(function(t){var j=tr.talents.indexOf(t);return t.n+' '+pts[i][j]+'/'+t.m}); if(l.length)lines.push(tr.name+': '+l.join(', '))});
+      var txt=lines.join('\n'), b=this;
+      try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copiada';setTimeout(function(){b.textContent='Copiar build'},1500)},function(){info.innerHTML='<p><b>Copia este texto:</b></p><pre style="white-space:pre-wrap">'+esc(txt)+'</pre>'})}catch(e){info.innerHTML='<pre style="white-space:pre-wrap">'+esc(txt)+'</pre>'}
+    });
+    fetch('talents.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+      D=d; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
+      d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
+      var s=0; try{s=parseInt(localStorage.getItem('wf-tc-class'),10)||0}catch(e){} pick(s>=0&&s<d.classes.length?s:0);
+    }).catch(function(){sum.textContent='No se pudieron cargar los talentos. Recarga la página.'});
+  })();
   // Hitos guardados por navegador
   document.querySelectorAll('#hitos input, #prep input, #rutina input').forEach(function(c){
     try{c.checked=localStorage.getItem('wf-'+c.id)==='1'}catch(e){}
