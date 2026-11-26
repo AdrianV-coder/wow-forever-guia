@@ -85,6 +85,18 @@ pre.mermaid{overflow-x:auto;max-width:100%;background:var(--surface);border:1px 
 .calcout{flex-basis:100%;margin:4px 0 0;font-weight:600}
 tr.inrange td{background:var(--gold-soft)}
 .copy{margin-left:auto;font:inherit;font-size:13px;font-family:var(--f-body);font-weight:600;color:var(--muted);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px;cursor:pointer;align-self:center}
+.macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.macro{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.mhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mhead b{flex:1}
+.macro p{font-size:14px;color:var(--muted);margin:6px 0}
+.macro pre{margin:0;padding:8px 10px;background:var(--sunk);border-radius:5px;font-family:var(--f-mono);font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ml-es .m-en,.ml-en .m-es{display:none}
+.mcopy,.live{font:inherit;font-size:13px;font-weight:600;color:var(--gold);background:var(--gold-soft);border:0;border-radius:5px;padding:4px 10px;cursor:pointer}
+.live{margin:6px 0}
+.gcd{height:4px;background:var(--sunk);border-radius:2px;overflow:hidden;margin:4px 0 8px;max-width:420px}
+.gcd i{display:block;height:100%;width:0;background:var(--gold)}
+li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gold);outline-offset:2px}
 .check{list-style:none;padding:0}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .check input{margin-top:5px;accent-color:var(--gold);width:17px;height:17px;flex:none}
@@ -503,6 +515,14 @@ flowchart LR
 <li>Si te alcanzan: Golpe de raptor, Mordedura de mangosta, <b>Trampa de escarcha</b> y aléjate.</li>
 </ol>
 <p>Wowhead lo resume así: usa lo que esté disponible y renueva los efectos que se acaban.</p>
+<h4>Mascotas <span class="chip c-n">Original</span></h4>
+<ul>
+<li><b>Domesticar:</b> a nivel 10 haces la misión de clase y aprendes Domesticar bestia. Solo puedes domesticar bestias de tu nivel o inferior.</li>
+<li><b>Familias:</b> cada familia tiene un papel. Felinos y raptores para daño; jabalíes (con Carga) y osos o gorilas para aguantar golpes. Las guías hablan de <span class="mono">18</span> familias en Forever <span class="chip c-unv">Sin confirmar</span>.</li>
+<li><b>Habilidades:</b> la mascota aprende habilidades (Mordedura, Zarpa, Gruñido…) domesticando una bestia que ya las conozca y enseñándoselas con Adiestramiento de bestias. Elige siempre el rango más alto de su nivel.</li>
+<li><b>Felicidad:</b> dale de comer lo que le gusta para que haga más daño.</li>
+<li><b>A fondo:</b> mascotas con mapa y coordenadas, las 18 familias y qué bestia enseña cada habilidad en <a href="https://guiahunterbm.com" target="_blank" rel="noopener">guiahunterbm.com</a> (guía especializada en el cazador de Bestias).</li>
+</ul>
 <div class="tip"><b>Consejo.</b> Alimenta a la mascota para mantenerla feliz (más daño) y lleva siempre flechas o balas de sobra. Aspecto del halcón en combate; Aspecto del guepardo para viajar.</div>
 </details>
 
@@ -1033,6 +1053,12 @@ flowchart LR
 <tr><td>Montura rápida</td><td class="lv">60</td><td class="lv">Más cara que la del 40; sin precio publicado</td></tr>
 </tbody></table></div>
 <p class="note"><b>Montura a nivel 40.</b> Casi todas las guías dan 100 o (90 o con reputación Honorable con tu facción). No está claro si la primera montura racial va incluida o cuesta unos 20 o más <span class="chip c-unv">Sin confirmar</span>. <b>Paladines y brujos</b> no necesitan pagar la equitación: obtienen su montura por su clase. Con la doble especialización, calcula unos 150–170 o a nivel 40.</p>
+<h3>Ahorra en el instructor</h3>
+<ul>
+<li><b>No compres todos los rangos.</b> Algunos hechizos no los usas al subir (por ejemplo, rangos de hechizos de grupo o de sanación cuando juegas solo, o habilidades que tu build no usa). Cómpralos cuando los necesites.</li>
+<li><b>Sí compra siempre</b> tu ataque o hechizo principal, tu habilidad de escape y tu sanación de emergencia.</li>
+<li>Según guiahunterbm.com, un cazador que compra todo gasta unos <span class="mono">227 o</span> del 1 al 60, y comprando solo lo recomendado unos <span class="mono">82 o</span> <span class="chip c-unv">Sin confirmar</span>.</li>
+</ul>
 <h3>Cómo ganar oro</h3>
 <ul>
 <li><b>Profesiones de recolección</b> desde el nivel 1. Las guías coinciden en que importan más que la clase.</li>
@@ -1121,21 +1147,62 @@ flowchart LR
 <tr><td><b>RestedXP</b></td><td>Rutas guiadas de subida</td><td>Opcional; no todo es gratis</td></tr>
 </tbody></table></div>
 <p><b>Pack mínimo:</b> Questie + Leatrix Plus + Baganator. Añade Details! al entrar en mazmorras.</p>
-<h3>Macros útiles</h3>
-<div class="tbl"><table>
-<thead><tr><th>Macro</th><th>Qué hace</th></tr></thead>
-<tbody>
-<tr><td class="mono">/cast [@mouseover,help][] Sanar</td><td>Sana a quien tengas bajo el ratón sin cambiar de objetivo</td></tr>
-<tr><td class="mono">/startattack<br>/cast Golpe heroico</td><td>Asegura el ataque automático al usar la habilidad</td></tr>
-<tr><td class="mono">/petattack</td><td>Manda a la mascota a atacar</td></tr>
-<tr><td class="mono">/script SetRaidTarget("target",8)</td><td>Pone la calavera a tu objetivo</td></tr>
-</tbody></table></div>
-<p style="font-size:14px;color:var(--muted)">Escribe los nombres de los hechizos tal y como aparecen en tu cliente (en español si juegas en español).</p>
+</section>
+
+<!-- macros -->
+<section id="macros" data-title="Macros">
+<h2><span class="n">23</span>Macros listas para copiar</h2>
+<p class="intro">Una macro junta varias acciones en un botón. Para crearla: escribe <span class="mono">/macro</span> en el chat → <b>Nueva</b> → elige icono y nombre → pega el texto → arrastra el icono a tu barra.</p>
+<div class="tabs" role="group" aria-label="Idioma del cliente">
+  <button type="button" class="a" aria-pressed="true" data-ml="es">Cliente en español</button>
+  <button type="button" class="a" aria-pressed="false" data-ml="en">Cliente en inglés</button>
+</div>
+<div id="macrolist" class="macros ml-es">
+<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Calavera al objetivo</b><button type="button" class="mcopy">Copiar</button></div><p>Marca tu objetivo con la calavera para que el grupo lo ataque primero.</p><pre class="m-es">/script SetRaidTarget(&quot;target&quot;,8)</pre><pre class="m-en">/script SetRaidTarget(&quot;target&quot;,8)</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Ataque seguro</b><button type="button" class="mcopy">Copiar</button></div><p>Asegura el ataque automático aunque la habilidad falle.</p><pre class="m-es">/startattack
+/cast Golpe heroico</pre><pre class="m-en">/startattack
+/cast Heroic Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Cargar y atacar</b><button type="button" class="mcopy">Copiar</button></div><p>Carga y empieza a atacar en el mismo botón.</p><pre class="m-es">/startattack
+/cast Cargar</pre><pre class="m-en">/startattack
+/cast Charge</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Golpe mortal con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Golpe mortal sin perder el ataque automático.</p><pre class="m-es">/startattack
+/cast Golpe mortal</pre><pre class="m-en">/startattack
+/cast Mortal Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sana a quien tengas bajo el ratón sin cambiar de objetivo; si no hay nadie, a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Destello de luz</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash of Light</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sentencia con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Juzga y empieza a atacar.</p><pre class="m-es">/startattack
+/cast Sentencia</pre><pre class="m-en">/startattack
+/cast Judgement</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Marca y mascota</b><button type="button" class="mcopy">Copiar</button></div><p>Pone la Marca del cazador y manda a la mascota a atacar.</p><pre class="m-es">/cast Marca del cazador
+/petattack</pre><pre class="m-en">/cast Hunter&#x27;s Mark
+/petattack</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Mascota: todo en uno</b><button type="button" class="mcopy">Copiar</button></div><p>Revive la mascota si está muerta, la llama si no está y si no, la cura.</p><pre class="m-es">/cast [@pet,dead] Revivir mascota; [nopet] Llamar a mascota; Aliviar mascota</pre><pre class="m-en">/cast [@pet,dead] Revive Pet; [nopet] Call Pet; Mend Pet</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Abrir o golpear</b><button type="button" class="mcopy">Copiar</button></div><p>En sigilo usa Golpe bajo; fuera de sigilo, Golpe siniestro.</p><pre class="m-es">/cast [stealth] Golpe bajo; Golpe siniestro</pre><pre class="m-en">/cast [stealth] Cheap Shot; Sinister Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Interrumpir</b><button type="button" class="mcopy">Copiar</button></div><p>Corta el hechizo del objetivo.</p><pre class="m-es">/cast Patada</pre><pre class="m-en">/cast Kick</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Escudo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Escudo al aliado bajo el ratón o a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Palabra de poder: escudo</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Power Word: Shield</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sanación rápida sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Sanación relámpago</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash Heal</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Interrupción instantánea</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela lo que estés lanzando y corta al objetivo.</p><pre class="m-es">/stopcasting
+/cast Choque de tierra</pre><pre class="m-en">/stopcasting
+/cast Earth Shock</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Ola de sanación sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Ola de sanación</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Healing Wave</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Contrahechizo inmediato</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela tu hechizo y corta el del enemigo.</p><pre class="m-es">/stopcasting
+/cast Contrahechizo</pre><pre class="m-en">/stopcasting
+/cast Counterspell</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Oveja bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Polimorfia al enemigo bajo el ratón sin perder tu objetivo.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Polimorfia</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Polymorph</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Mascota y descarga</b><button type="button" class="mcopy">Copiar</button></div><p>Manda a la mascota y lanza Descarga de las Sombras.</p><pre class="m-es">/petattack
+/cast Descarga de las Sombras</pre><pre class="m-en">/petattack
+/cast Shadow Bolt</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Miedo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Miedo al enemigo bajo el ratón.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Miedo</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Fear</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Rejuvenecer bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Rejuvenecimiento sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Rejuvenecimiento</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Rejuvenation</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Ataque en forma de gato</b><button type="button" class="mcopy">Copiar</button></div><p>Garra con ataque automático asegurado.</p><pre class="m-es">/startattack
+/cast Garra</pre><pre class="m-en">/startattack
+/cast Claw</pre></div>
+</div>
+<p class="note"><b>Nombres de hechizos.</b> La macro solo funciona si el nombre coincide exactamente con tu libro de hechizos (P). Si alguna no funciona, abre el libro, haz Mayús + clic en el hechizo con la macro abierta y se escribirá su nombre correcto.</p>
 </section>
 
 <!-- grupos -->
 <section id="grupos" data-title="Grupos y comunidad">
-<h2><span class="n">23</span>Grupos y comunidad</h2>
+<h2><span class="n">24</span>Grupos y comunidad</h2>
 <h3>Cómo buscar grupo</h3>
 <ul>
 <li><b>No hay buscador automático</b> ni teletransporte a las mazmorras: tienes que ir andando.</li>
@@ -1178,7 +1245,7 @@ flowchart LR
 
 <!-- nivel60 -->
 <section id="nivel-60" data-title="Qué hacer a nivel 60">
-<h2><span class="n">24</span>Qué hacer a nivel 60</h2>
+<h2><span class="n">25</span>Qué hacer a nivel 60</h2>
 <p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
 <ul class="check" id="rutina">
 <li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
@@ -1196,7 +1263,7 @@ flowchart LR
 
 <!-- 15 -->
 <section id="consejos" data-title="Consejos para nuevos">
-<h2><span class="n">25</span>Consejos para nuevos jugadores</h2>
+<h2><span class="n">26</span>Consejos para nuevos jugadores</h2>
 <ol>
 <li><b>No corras.</b> Forever es lento a propósito; disfruta las zonas.</li>
 <li><b>Lee las misiones</b> o usa Questie: los objetivos no siempre están marcados.</li>
@@ -1228,7 +1295,7 @@ flowchart LR
 
 <!-- seguridad -->
 <section id="seguridad" data-title="Seguridad">
-<h2><span class="n">26</span>Seguridad de la cuenta</h2>
+<h2><span class="n">27</span>Seguridad de la cuenta</h2>
 <h3>Protégete</h3>
 <ul>
 <li>Activa el <b>autenticador de Battle.net</b> en la app móvil.</li>
@@ -1255,7 +1322,7 @@ flowchart LR
 
 <!-- 16 -->
 <section id="glosario" data-title="Glosario">
-<h2><span class="n">27</span>Glosario</h2>
+<h2><span class="n">28</span>Glosario</h2>
 <dl class="gloss">
 <dt>Aggro</dt><dd>Amenaza: a quién está atacando el enemigo.</dd>
 <dt>Tanque</dt><dd>Quien recibe los golpes y mantiene el aggro.</dd>
@@ -1293,7 +1360,7 @@ flowchart LR
 
 <!-- 17 -->
 <section id="faq" data-title="Preguntas frecuentes">
-<h2><span class="n">28</span>Preguntas frecuentes</h2>
+<h2><span class="n">29</span>Preguntas frecuentes</h2>
 <details><summary>¿Necesito comprar algo aparte de la suscripción?</summary><p>No. Forever está incluido. Solo la raza Skyborne necesita el Heroic Pack o una edición superior.</p></details>
 <details><summary>¿Puedo traer un personaje que ya tengo?</summary><p>No hay traspasos anunciados. Todo el mundo empieza en nivel 1.</p></details>
 <details><summary>¿Subirá el nivel máximo algún día?</summary><p>Blizzard dice que no: el contenido crecerá en horizontal a nivel 60.</p></details>
@@ -1308,6 +1375,7 @@ flowchart LR
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v10–v11:</b> web pública en GitHub Pages; macros por clase con copiar y cliente ES/EN, rotación en vivo, mascotas del cazador y ahorro en el instructor (ideas de guiahunterbm.com).</li>
 <li><b>v8–v9:</b> clases de Skyborne confirmadas, Onyxia de 40, montura del 40, últimos parches y herramientas: «Mi nivel», calculadora de oro, rutina de nivel 60 y enlaces por sección.</li>
 <li><b>v7:</b> «Empieza aquí», selector de clase, diagrama del camino, errores comunes, seguridad y profesiones por clase.</li>
 <li><b>v6:</b> roles, ciudades, preparación de mazmorra, PvP para nuevos y glosario ampliado.</li>
@@ -1357,6 +1425,7 @@ flowchart LR
 <li><a href="https://rankedboost.com/world-of-warcraft/forever/raids/" target="_blank" rel="noopener">Rankedboost: bandas</a></li>
 <li><a href="https://www.method.gg/wow-forever/how-to-get-a-mount-in-wow-forever-cost-requirement-and-mount-options" target="_blank" rel="noopener">Method: monturas</a></li>
 <li><a href="https://www.icy-veins.com/wow-forever/news/two-wow-forever-classes-can-skip-the-100-gold-riding-cost/" target="_blank" rel="noopener">Icy Veins: paladín y brujo sin pagar equitación</a></li>
+<li><a href="https://guiahunterbm.com" target="_blank" rel="noopener">Guía Hunter BM (@mishuko.wow)</a></li>
 <li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
 <li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
@@ -1412,7 +1481,7 @@ flowchart LR
     nomatch.style.display=any?'none':'block';
   });
   // Pestañas de facción
-  var btns=document.querySelectorAll('.tabs button');
+  var btns=document.querySelectorAll('.tabs button[data-fac]');
   btns.forEach(function(b){b.addEventListener('click',function(){
     btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))}); if(lvl)mark();
     document.querySelectorAll('[data-route]').forEach(function(t){t.hidden=t.dataset.route!==b.dataset.fac});
@@ -1466,6 +1535,38 @@ flowchart LR
       try{navigator.clipboard.writeText(url).then(done,fail)}catch(e){fail()}
     });
     sec.querySelector('h2').appendChild(b);
+  });
+  // Macros: idioma del cliente y copiar
+  var ml=document.getElementById('macrolist'), mbtn=document.querySelectorAll('[data-ml]');
+  function setML(l){ml.className='macros ml-'+l; mbtn.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.ml===l))}); try{localStorage.setItem('wf-ml',l)}catch(e){}}
+  mbtn.forEach(function(x){x.addEventListener('click',function(){setML(x.dataset.ml)})});
+  try{var sl=localStorage.getItem('wf-ml'); if(sl==='en'||sl==='es')setML(sl)}catch(e){}
+  document.querySelectorAll('.mcopy').forEach(function(b){b.addEventListener('click',function(){
+    var pre=b.closest('.macro').querySelector(ml.classList.contains('ml-en')?'.m-en':'.m-es');
+    var ok=function(){b.textContent='Copiada';setTimeout(function(){b.textContent='Copiar'},1500)};
+    var fail=function(){var r=document.createRange();r.selectNodeContents(pre);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Pulsa Ctrl+C'};
+    try{navigator.clipboard.writeText(pre.textContent).then(ok,fail)}catch(e){fail()}
+  })});
+  // Rotación en vivo: recorre los pasos al ritmo del tiempo global (1,5 s)
+  document.querySelectorAll('details.cls h4').forEach(function(h){
+    if(!/^Rotaci/.test(h.textContent))return;
+    var ol=h.nextElementSibling; if(!ol||ol.tagName!=='OL')return;
+    var b=document.createElement('button'); b.type='button'; b.className='live'; b.textContent='▶ Ver en vivo';
+    var bar=document.createElement('div'); bar.className='gcd'; bar.innerHTML='<i></i>'; var fill=bar.firstChild;
+    ol.parentNode.insertBefore(b,ol); ol.parentNode.insertBefore(bar,ol);
+    var timer=null;
+    function stop(){clearInterval(timer);timer=null;[].forEach.call(ol.children,function(li){li.classList.remove('now')});fill.style.transition='none';fill.style.width='0';b.textContent='▶ Ver en vivo'}
+    b.addEventListener('click',function(){
+      if(timer){stop();return}
+      var i=0, items=ol.children, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function step(){
+        [].forEach.call(items,function(li,j){li.classList.toggle('now',j===i)});
+        fill.style.transition='none';fill.style.width='0';void fill.offsetWidth;
+        if(!reduce){fill.style.transition='width 1.5s linear'};fill.style.width='100%';
+        i++; if(i>items.length){stop()}
+      }
+      b.textContent='■ Parar'; step(); timer=setInterval(step,1500);
+    });
   });
   // Hitos guardados por navegador
   document.querySelectorAll('#hitos input, #prep input, #rutina input').forEach(function(c){

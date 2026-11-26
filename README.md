@@ -86,6 +86,22 @@ Objetivo: que alguien que nunca ha jugado pueda aprender a jugar a Forever solo 
 | 38 | Nerf de Wrack (−30 %) en la ficha del brujo | Clases | Hecho |
 | 39 | «Historial de la guía» para lectores: qué cambió en cada versión | Pie de página | Hecho |
 
+## Fase 7: ideas del TikTok de @mishuko.wow (guiahunterbm.com)
+
+Ideas vistas en el vídeo y adaptadas a una guía general de Forever.
+
+| # | Idea | Dónde va | Estado |
+|---|------|----------|--------|
+| 40 | Biblioteca de macros por clase, con botón de copiar e interruptor de cliente en español o inglés | Sección nueva «Macros» | Hecho |
+| 41 | «Rotación en vivo»: botón que recorre la rotación de cada clase paso a paso, al ritmo del tiempo global de reutilización (1,5 s) | Fichas de clase | Hecho |
+| 42 | Mascotas del cazador: domesticar, familias, cómo aprenden habilidades y enlace a la guía especializada | Ficha del cazador | Hecho |
+| 43 | Instructor: qué rangos de hechizo comprar y cuáles saltarse para ahorrar oro | Oro y economía | Hecho |
+
+Descartado del vídeo:
+- Calculadora de talentos: necesita los árboles completos de las 27 especializaciones y no hay datos fiables publicados.
+- Mapa de mascotas con coordenadas y tabla de las 18 familias: son datos propios del cazador, ya cubiertos a fondo por guiahunterbm.com (enlazada).
+- Pantalla «Elige tu versión»: la guía es solo de Forever.
+
 ## Fuera de alcance
 
 - Rutas receta a receta del 1 al 300 por profesión: cambian con cada parche y ya existen calculadoras (enlazadas en la guía).
