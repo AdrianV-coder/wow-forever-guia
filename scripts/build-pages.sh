@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Genera _site/index.html para GitHub Pages a partir de index.html (formato artifact).
-# El visor de artifacts añade por su cuenta doctype, charset, viewport y el render de
-# diagramas Mermaid; aquí se añaden a mano para que la página funcione en cualquier web.
+# El visor de artifacts añade por su cuenta doctype, charset y viewport; aquí se añaden
+# a mano para que la página funcione en cualquier web.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p _site
@@ -16,10 +16,6 @@ mkdir -p _site
 HEAD
   cat index.html
   cat <<'TAIL'
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs';
-mermaid.initialize({startOnLoad:true,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
-</script>
 </html>
 TAIL
 } > _site/index.html

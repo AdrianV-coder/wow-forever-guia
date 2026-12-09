@@ -1,45 +1,144 @@
 <title>Guía de WoW Forever</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: barra lateral fija con índice + columna de lectura; en móvil el índice pasa a un desplegable superior. */
+/* Layout: barra superior fija con las vistas; cada vista es una "página" (hash) y la portada reúne accesos y herramientas. Tema oscuro primero. */
 :root{
-  --bg:#eef0f3; --surface:#ffffff; --sunk:#e3e7ec; --ink:#18202b; --muted:#566273; --line:#cfd6df;
-  --gold:#9a6a12; --gold-soft:#f5e8c8; --alli:#1f4f9e; --horde:#a3262a; --ok:#2d6a3e; --warn:#8a5a00; --warn-bg:#fbefd2;
-  --f-display:"Cinzel","Trajan Pro",Georgia,serif; --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --bg:#0a1016; --bg2:#0e161e; --panel:#111b25; --surface:#16222e; --sunk:#1c2a38; --stripe:rgba(255,255,255,.02);
+  --ink:#e6edf3; --muted:#94a6b8; --line:#253445; --gold:#e8b85a; --gold-soft:rgba(232,184,90,.14); --on-gold:#1b1305;
+  --cyan:#56d3e2; --cyan-soft:rgba(86,211,226,.10); --glow:rgba(86,211,226,.45); --tex:rgba(255,255,255,.018);
+  --alli:#74a8ff; --horde:#ff6f6f; --ok:#6fd08c; --warn:#f2c464; --warn-bg:rgba(242,196,100,.12);
+  --c-warrior:#c79c6e; --c-paladin:#f58cba; --c-hunter:#abd473; --c-rogue:#fff569; --c-priest:#f2f2f2; --c-shaman:#3d8bff; --c-mage:#69ccf0; --c-warlock:#9d8ad8; --c-druid:#ff7d0a;
+  color-scheme:dark;
+  --f-display:"Oswald","Arial Narrow",system-ui,sans-serif; --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11151b; --surface:#181e26; --sunk:#202834; --ink:#e7ebf0; --muted:#9aa6b6; --line:#2c3644;
-  --gold:#e2b558; --gold-soft:#3a2f17; --alli:#7aa7ec; --horde:#ec7a7e; --ok:#7cc48f; --warn:#f0c060; --warn-bg:#3a2e12; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#11151b; --surface:#181e26; --sunk:#202834; --ink:#e7ebf0; --muted:#9aa6b6; --line:#2c3644;
-  --gold:#e2b558; --gold-soft:#3a2f17; --alli:#7aa7ec; --horde:#ec7a7e; --ok:#7cc48f; --warn:#f0c060; --warn-bg:#3a2e12; color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#eef2f5; --bg2:#e6ecf1; --panel:#ffffff; --surface:#f6f8fa; --sunk:#e8eef3; --stripe:rgba(0,0,0,.018);
+  --ink:#14202a; --muted:#4f5f6e; --line:#cdd7e0; --gold:#93630c; --gold-soft:#f6e8c8; --on-gold:#ffffff;
+  --cyan:#0b7685; --cyan-soft:#dcf1f4; --glow:rgba(11,118,133,.3); --tex:rgba(0,0,0,.02);
+  --alli:#1f4f9e; --horde:#ad2a2f; --ok:#2d6a3e; --warn:#845400; --warn-bg:#fbefd2;
+  --c-warrior:#946437; --c-paladin:#c2407f; --c-hunter:#557d24; --c-rogue:#8f7e00; --c-priest:#6b7280; --c-shaman:#0a5fc0; --c-mage:#17809f; --c-warlock:#6750b0; --c-druid:#c25500;
+  color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#eef2f5; --bg2:#e6ecf1; --panel:#ffffff; --surface:#f6f8fa; --sunk:#e8eef3; --stripe:rgba(0,0,0,.018);
+  --ink:#14202a; --muted:#4f5f6e; --line:#cdd7e0; --gold:#93630c; --gold-soft:#f6e8c8; --on-gold:#ffffff;
+  --cyan:#0b7685; --cyan-soft:#dcf1f4; --glow:rgba(11,118,133,.3); --tex:rgba(0,0,0,.02);
+  --alli:#1f4f9e; --horde:#ad2a2f; --ok:#2d6a3e; --warn:#845400; --warn-bg:#fbefd2;
+  --c-warrior:#946437; --c-paladin:#c2407f; --c-hunter:#557d24; --c-rogue:#8f7e00; --c-priest:#6b7280; --c-shaman:#0a5fc0; --c-mage:#17809f; --c-warlock:#6750b0; --c-druid:#c25500;
+  color-scheme:light;}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;margin:0}
-a{color:var(--alli)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 80px}
-nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14.5px}
-.toc .brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.04em;color:var(--gold);margin:0 0 4px}
-.toc .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
-.toc input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
-.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
-.toc a{display:block;padding:5px 10px;border-radius:5px;text-decoration:none;color:var(--ink)}
-.toc a:hover{background:var(--sunk)} .toc a.active{background:var(--gold-soft);color:var(--gold);font-weight:600}
-.toc select{display:none}
-main{min-width:0;max-width:820px}
-header.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:12px}
-.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-h1{font-family:var(--f-display);font-size:clamp(34px,5vw,52px);line-height:1.08;margin:8px 0 14px;text-wrap:balance;letter-spacing:.01em}
-.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:0}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px}
-.fact b{display:block;font-family:var(--f-mono);font-size:15px;color:var(--ink)}
-.fact span{color:var(--muted)}
-section{padding-top:36px;scroll-margin-top:16px}
-h2{font-family:var(--f-display);font-size:28px;margin:0 0 6px;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
-h2 .n{font-family:var(--f-mono);font-size:14px;color:var(--gold);font-weight:500}
-h3{font-size:19px;margin:28px 0 6px}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;background:
+  radial-gradient(1100px 520px at 85% -10%,var(--cyan-soft),transparent 65%),
+  radial-gradient(900px 480px at -10% 0%,var(--gold-soft),transparent 60%),
+  repeating-linear-gradient(135deg,var(--tex) 0 2px,transparent 2px 14px),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:var(--cyan)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:none}
+.logo svg{color:var(--gold)}
+.logo span{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.24em;color:var(--gold);margin-top:3px}
+.vnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.vnav::-webkit-scrollbar{display:none}
+.vnav a{padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-family:var(--f-display);font-size:14.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.vnav a:hover{color:var(--ink);background:var(--sunk)}
+.vnav a[aria-current="page"]{color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
+#q{width:190px;flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 90px}
+.view{display:none}
+.view.on{display:block}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:vin .35s ease both} html{scroll-behavior:smooth}}
+@keyframes vin{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.searching .view{display:block;animation:none}
+main.searching #v-inicio,main.searching .vhead,main.searching .chips,main.searching .pn{display:none}
+.eyebrow{font-family:var(--f-display);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0}
+.vhead{display:flex;gap:18px;align-items:center;padding:22px 0 6px}
+.vic{flex:none;width:62px;height:62px;display:grid;place-items:center;border-radius:14px;color:var(--gold);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.vhead h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.02;letter-spacing:.03em;text-transform:uppercase;margin:4px 0;text-wrap:balance}
+.vdesc{color:var(--muted);margin:0;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--surface)}
+.chips a:hover{border-color:var(--cyan);color:var(--cyan)}
+section{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 70%,var(--bg)));border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,30px) 26px;margin:18px 0}
+section>*{max-width:none}
+.view:not(#v-inicio){max-width:1040px;margin-inline:auto}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,3.4vw,30px);line-height:1.1;letter-spacing:.03em;text-transform:uppercase;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;text-wrap:balance}
+h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-weight:500;letter-spacing:0}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:26px 0 8px}
+.pn a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.pn a.nx{text-align:right}
+.pn small{display:block;font-family:var(--f-body);font-size:12.5px;letter-spacing:.12em;color:var(--muted)}
+.pn a:hover,.vcard:hover,.tcard:hover,.ccard:hover{border-color:var(--cyan);box-shadow:0 10px 30px -16px var(--glow);transform:translateY(-2px)}
+.pn a,.vcard,.tcard,.ccard{transition:transform .2s,border-color .2s,box-shadow .2s}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,56px);background:radial-gradient(520px 300px at 88% 10%,var(--cyan-soft),transparent 70%),radial-gradient(520px 300px at 0% 110%,var(--gold-soft),transparent 70%),var(--panel)}
+.crest{position:absolute;right:-20px;top:-10px;width:min(300px,45%);height:auto;color:var(--gold);opacity:.13;pointer-events:none}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7.5vw,84px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:12px 0 18px;max-width:14ch}
+.hero .hl{display:block;color:var(--gold);text-shadow:0 0 40px var(--gold-soft)}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;padding:11px 18px;border-radius:9px;font-family:var(--f-display);font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.btn.pri{background:var(--gold);color:var(--on-gold);box-shadow:0 8px 24px -12px var(--gold)}
+.btn.sec{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn:hover{filter:brightness(1.08)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:120px}
+.fact b{display:block;font-family:var(--f-display);font-size:26px;line-height:1.1;color:var(--gold);font-weight:600}
+.fact span{color:var(--muted);font-size:14px}
+.evt{display:flex;gap:14px;align-items:center;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:var(--gold-soft);border-radius:12px;padding:12px 18px;margin:18px 0}
+.evt p{margin:0;max-width:none}
+.pulse{flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 var(--gold)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2s infinite}}
+@keyframes pulse{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hsec{margin:40px 0}
+.hsec>h2{max-width:none}
+.steps{counter-reset:st;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.steps li{margin:0;max-width:none}
+.steps a{counter-increment:st;display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;height:100%}
+.steps a::before{content:counter(st);flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--on-gold);font-family:var(--f-display);font-size:15px}
+.steps a:hover{border-color:var(--gold)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.vcard{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.vcard svg{color:var(--gold)}
+.vcard b{font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:.04em;text-transform:uppercase}
+.vcard span{color:var(--muted);font-size:15px;flex:1}
+.vcard small{color:var(--cyan);font-size:13.5px;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ccard{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 18%,var(--panel)),var(--panel) 65%);border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:12px;padding:14px 16px;cursor:pointer}
+.ccard b{font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--cc)}
+.ccard span{font-size:14px;color:var(--muted)}
+.pips{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.pips i{width:16px;height:5px;border-radius:3px;background:var(--sunk)}
+.pips i.on{background:var(--cc)}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,30px)}
+.qq p{margin:16px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--cyan)}
+.opts button[aria-pressed="true"]{border-color:var(--cyan);background:var(--cyan-soft);color:var(--cyan);font-weight:600}
+.qres{margin-top:20px;padding:16px 18px;border-radius:12px;border:1px dashed var(--line);color:var(--muted)}
+.qres.done{border:1px solid var(--cc);border-left:4px solid var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--panel));color:var(--ink)}
+.qres p{margin:4px 0;max-width:none}
+.qres b.cn{font-family:var(--f-display);font-size:28px;letter-spacing:.04em;text-transform:uppercase;color:var(--cc);display:block}
+.qres button{margin-top:10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tcard{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.tcard svg{grid-row:span 2;color:var(--cyan)}
+.tcard b{font-weight:700}
+.tcard span{font-size:14px;color:var(--muted)}
+.flow{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin:12px 0}
+.flow li{margin:0;display:flex;align-items:center;gap:6px;max-width:none}
+.flow span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14.5px}
+.flow li:nth-child(5) span{border-color:var(--gold);color:var(--gold);font-weight:700}
+.flow li:not(:last-child)::after{content:"→";color:var(--gold)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:8px 0}
+.prog .bar{flex:1;max-width:300px;height:7px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .3s}
+.top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--gold);font-size:20px;cursor:pointer;box-shadow:0 6px 20px -8px rgba(0,0,0,.5);z-index:20}
+h3{font-family:var(--f-display);font-weight:500;font-size:18px;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);margin:28px 0 8px}
 p,li{max-width:68ch}
 .intro{color:var(--muted);margin-top:0}
 ul,ol{padding-left:22px}
@@ -52,7 +151,9 @@ li{margin:3px 0}
 .c-new{background:var(--gold-soft);color:var(--gold)}
 .c-unv{background:var(--warn-bg);color:var(--warn)}
 .c-a{color:var(--alli);border:1px solid currentColor} .c-h{color:var(--horde);border:1px solid currentColor} .c-n{color:var(--muted);border:1px solid currentColor}
-.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+tbody tr:nth-child(even) td{background:var(--stripe)}
+tbody tr:hover td{background:var(--cyan-soft)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--sunk);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -69,10 +170,10 @@ td.lv{white-space:nowrap}
 .tabs{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
 .tabs button{font:inherit;font-weight:600;padding:7px 16px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
 .tabs button[aria-pressed="true"].a{background:var(--alli);color:#fff} .tabs button[aria-pressed="true"].h{background:var(--horde);color:#fff}
-pre.mermaid{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
 .picker{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .picker button{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
-.picker button[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+.picker button{border-left:3px solid var(--cc,var(--line))}
+.picker button[aria-pressed="true"]{background:color-mix(in srgb,var(--cc,var(--gold)) 20%,var(--surface));color:var(--ink);border-color:var(--cc,var(--gold))}
 .skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:6px;z-index:20}
 .skip:focus{left:max(16px,env(safe-area-inset-left,0px))}
 .lvlbox,.calc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
@@ -83,7 +184,7 @@ pre.mermaid{overflow-x:auto;max-width:100%;background:var(--surface);border:1px 
 .calc legend{font-size:13px;color:var(--muted);margin-bottom:4px}
 .calc fieldset label{display:flex;gap:6px;align-items:center}
 .calcout{flex-basis:100%;margin:4px 0 0;font-weight:600}
-tr.inrange td{background:var(--gold-soft)}
+tr.inrange td{background:var(--gold-soft)!important;box-shadow:inset 3px 0 0 var(--gold)}
 .copy{margin-left:auto;font:inherit;font-size:13px;font-family:var(--f-body);font-weight:600;color:var(--muted);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 8px;cursor:pointer;align-self:center}
 .macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
 .macro{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
@@ -110,7 +211,7 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .tal b{font-family:var(--f-mono);font-size:11px;font-weight:500}
 .tal.avail{color:var(--ink);border-color:var(--ok)}
 .tal.part{color:var(--ink);border-color:var(--ok);background:var(--surface)}
-.tal.full{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.tal.full{color:var(--ink);border-color:var(--cc,var(--gold));background:color-mix(in srgb,var(--cc,var(--gold)) 24%,var(--surface));box-shadow:0 0 10px -4px var(--cc,var(--gold))}
 .tal.q::before{content:"↓";font-size:10px;line-height:1}
 .tcinfo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:15px;min-height:64px}
 .tcinfo p{margin:4px 0}
@@ -123,8 +224,8 @@ dl.gloss dt{font-weight:700;font-family:var(--f-mono);font-size:14px;padding-top
 dl.gloss dd{margin:0;color:var(--ink)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
 summary{cursor:pointer;font-weight:600}
-details.cls{padding:12px 16px}
-details.cls summary{font-size:17px}
+details.cls{padding:12px 16px;border-left:3px solid var(--cc,var(--line))}
+details.cls summary{font-family:var(--f-display);font-weight:500;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
 details.cls h4{margin:16px 0 4px;font-size:16px;color:var(--gold)}
 details.cls ol,details.cls ul{margin:6px 0}
 .nomatch{display:none;padding:24px;color:var(--muted)}
@@ -132,48 +233,59 @@ details.cls ol,details.cls ul{margin:6px 0}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .src{columns:2;column-gap:28px;font-size:14px;padding-left:18px}
 .src li{break-inside:avoid}
+
 @media (max-width:900px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:12px 64px}
-  nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;max-height:none;overflow:visible;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-  .toc .brand,.toc .sub,.toc ol{display:none}
-  .toc input{margin:0}
-  .toc select{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+  .tb-in{flex-wrap:wrap;gap:8px 12px}
+  #q{flex:1;width:auto;min-width:0}
+  .vnav{order:3;flex-basis:100%}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
   .src{columns:1}
   dl.gloss{grid-template-columns:1fr} dl.gloss dd{margin-bottom:8px}
+  .vhead{align-items:flex-start}
+  .vic{width:48px;height:48px}
 }
-.top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--gold);text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 
 <a class="skip" href="#content">Saltar al contenido</a>
-<div class="wrap">
-<nav class="toc" aria-label="Índice">
-  <p class="brand">WoW Forever</p>
-  <p class="sub">Guía completa · noviembre 2026</p>
+<header class="topbar"><div class="tb-in">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 200 220" width="26" height="28" fill="none" stroke="currentColor" stroke-width="14" aria-hidden="true"><path d="M100 14 180 44v58c0 52-37 86-80 104C57 188 20 154 20 102V44z"/><path d="M62 70l38 92 38-92"/></svg><span>WoW Forever<small>Guía</small></span></a>
+  <nav class="vnav" id="vnav" aria-label="Secciones de la guía"><a href="#inicio">Inicio</a><a href="#empezar">Empezar</a><a href="#personaje">Clases</a><a href="#mundo">Subir</a><a href="#contenido">Mazmorras y bandas</a><a href="#economia">Economía</a><a href="#jcj">PvP</a><a href="#comunidad">Comunidad</a></nav>
   <input id="q" type="search" placeholder="Buscar en la guía…" aria-label="Buscar en la guía">
-  <select id="jump" aria-label="Ir a sección"></select>
-  <ol id="tocList"></ol>
-</nav>
-
+</div></header>
 <main id="content">
-<header class="hero">
-  <div class="eyebrow">World of Warcraft: Forever</div>
-  <h1>Guía de WoW Forever</h1>
-  <p class="lede">Todo lo necesario para empezar y llegar al 60 en el Azeroth permanente de Blizzard: reglas, razas, clases, zonas, mazmorras, bandas, profesiones, oro, PvP, sistema Legacy y addons.</p>
+<div class="view" id="v-inicio" data-view="inicio" data-label="Inicio">
+<div class="hero">
+  <svg class="crest" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M100 8 186 40v62c0 56-40 92-86 110C54 194 14 158 14 102V40z"/><path d="M100 30 164 54v48c0 42-29 70-64 84-35-14-64-42-64-84V54z"/><path d="M60 62l40 104 40-104M80 62l20 52 20-52"/></svg>
+  <p class="eyebrow">World of Warcraft: Forever · guía en español</p>
+  <h1>Aprende a jugar a <span class="hl">WoW Forever</span></h1>
+  <p class="lede">Todo para empezar de cero y llegar al 60: clases, talentos, ruta de subida, mazmorras, bandas, oro, PvP, macros y herramientas interactivas.</p>
+  <div class="cta"><a class="btn pri" href="#empezar">Empezar desde cero</a><a class="btn sec" href="#test">¿Qué clase elijo?</a><a class="btn sec" href="#calculadora">Calculadora de talentos</a></div>
   <div class="facts">
-    <div class="fact"><b>4 nov 2026</b><span>Lanzamiento global</span></div>
-    <div class="fact"><b>Nivel 60</b><span>Tope permanente</span></div>
-    <div class="fact"><b>9 dic 2026</b><span>Primeras 3 bandas</span></div>
-    <div class="fact"><b>9 + 1</b><span>Razas (Skyborne nueva)</span></div>
+    <div class="fact"><b>60</b><span>Nivel máximo, para siempre</span></div>
+    <div class="fact"><b>9</b><span>Clases · Skyborne nueva</span></div>
     <div class="fact"><b>9</b><span>Mazmorras nuevas</span></div>
-    <div class="fact"><b>24 nov 2026</b><span>Última actualización</span></div>
+    <div class="fact"><b>3</b><span>Bandas</span></div>
+    <div class="fact"><b>26 nov</b><span>Datos revisados</span></div>
   </div>
-  <div class="tip"><b>¿Nunca has jugado? Empieza aquí.</b> Lee en este orden: <a href="#que-es">Qué es</a> → <a href="#primeros-pasos">Primeros pasos</a> → <a href="#controles">Controles</a> → <a href="#combate">Combate básico</a> → <a href="#clases">Elige clase</a> → <a href="#subir">Subir del 1 al 60</a>. El resto, cuando lo necesites.</div>
-  <p class="note"><b>Sobre los datos.</b> Forever salió hace semanas. Lo marcado como <span class="chip c-unv">Sin confirmar</span> viene de guías de terceros que no coinciden entre sí o de la beta. Lo marcado como <span class="chip c-n">Original</span> es contenido del mundo base de Forever que aún no tiene guía específica. Comprueba precios y niveles en el juego.</p>
-</header>
+</div>
+<div class="evt" id="evt"><span class="pulse" aria-hidden="true"></span><p><b>Bandas el 9 de diciembre de 2026:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). <a href="#bandas">Ver bandas</a></p></div>
 
-<!-- 1 -->
+<div class="hsec"><h2>Empieza aquí</h2><p class="intro">¿Nunca has jugado? Sigue este orden. El resto, cuando lo necesites.</p><ol class="steps"><li><a href="#que-es">Qué es Forever</a></li><li><a href="#primeros-pasos">Primeros pasos</a></li><li><a href="#controles">Controles</a></li><li><a href="#combate">Combate básico</a></li><li><a href="#test">Elige clase</a></li><li><a href="#subir">Sube del 1 al 60</a></li></ol></div>
+
+<div class="hsec"><h2>Explora la guía</h2><div class="vgrid"><a class="vcard" href="#empezar"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg><b>Empezar</b><span>Qué es Forever, tus primeros pasos, controles, combate, roles, reglas y seguridad.</span><small>7 secciones →</small></a><a class="vcard" href="#personaje"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><b>Clases y talentos</b><span>Razas, las 9 clases, calculadora de talentos, mascotas, estadísticas y macros.</span><small>7 secciones →</small></a><a class="vcard" href="#mundo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><b>Subir y explorar</b><span>La ruta del 1 al 60, viajes, ciudades y consejos para subir.</span><small>4 secciones →</small></a><a class="vcard" href="#contenido"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg><b>Mazmorras y bandas</b><span>Mazmorras, bandas, últimos parches, nivel 60, Legacy y reputaciones.</span><small>6 secciones →</small></a><a class="vcard" href="#economia"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg><b>Economía</b><span>Profesiones, oro, gastos y cómo ganarlo.</span><small>2 secciones →</small></a><a class="vcard" href="#jcj"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg><b>PvP</b><span>Campos de batalla, honor y consejos para luchar contra jugadores.</span><small>1 secciones →</small></a><a class="vcard" href="#comunidad"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Comunidad</b><span>Grupos y hermandades, addons, glosario y preguntas frecuentes.</span><small>4 secciones →</small></a></div></div>
+
+<div class="hsec"><h2>Las 9 clases</h2><p class="intro">Pulsa una clase para ver su guía: talentos, rotaciones y consejos.</p><div class="cgrid" id="ccards"></div></div>
+
+<div class="hsec quiz" id="test"><h2>¿Qué clase es para ti?</h2><p class="intro">Responde 4 preguntas y te recomiendo una clase.</p><div class="qq"><p><b>1.</b> ¿Qué quieres hacer en un grupo?</p><div class="opts" role="group" aria-label="¿Qué quieres hacer en un grupo?"><button type="button" data-q="rol" data-a="tanque" aria-pressed="false">Aguantar los golpes</button><button type="button" data-q="rol" data-a="sanador" aria-pressed="false">Curar</button><button type="button" data-q="rol" data-a="dano" aria-pressed="false">Hacer daño</button><button type="button" data-q="rol" data-a="todo" aria-pressed="false">Un poco de todo</button></div></div><div class="qq"><p><b>2.</b> ¿Cerca o a distancia?</p><div class="opts" role="group" aria-label="¿Cerca o a distancia?"><button type="button" data-q="dist" data-a="cerca" aria-pressed="false">Cuerpo a cuerpo</button><button type="button" data-q="dist" data-a="lejos" aria-pressed="false">A distancia o con hechizos</button></div></div><div class="qq"><p><b>3.</b> ¿Cómo vas a jugar?</p><div class="opts" role="group" aria-label="¿Cómo vas a jugar?"><button type="button" data-q="solo" data-a="solo" aria-pressed="false">Sobre todo solo</button><button type="button" data-q="solo" data-a="grupo" aria-pressed="false">Sobre todo en grupo</button></div></div><div class="qq"><p><b>4.</b> ¿Cuánta dificultad buscas?</p><div class="opts" role="group" aria-label="¿Cuánta dificultad buscas?"><button type="button" data-q="dif" data-a="facil" aria-pressed="false">Fácil</button><button type="button" data-q="dif" data-a="media" aria-pressed="false">Normal</button><button type="button" data-q="dif" data-a="reto" aria-pressed="false">Un reto</button></div></div><div class="qres" id="qres" aria-live="polite"><p>Responde las 4 preguntas para ver tu clase.</p></div></div>
+
+<div class="hsec"><h2>Herramientas</h2><div class="tgrid"><a class="tcard" href="#calculadora"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Calculadora de talentos</b><span>Monta tu build de las 9 clases</span></a><a class="tcard" href="#subir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Mi nivel</b><span>Qué zonas y mazmorras te tocan</span></a><a class="tcard" href="#oro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Calculadora de oro</b><span>Cuánto te falta para la montura</span></a><a class="tcard" href="#macros"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Macros</b><span>Listas para copiar, ES o EN</span></a><a class="tcard" href="#mascotas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Mascotas</b><span>Las mejores, con coordenadas</span></a></div></div>
+
+<p class="note"><b>Sobre los datos.</b> Forever salió hace semanas. Lo marcado como <span class="chip c-unv">Sin confirmar</span> viene de guías de terceros que no coinciden entre sí o de la beta. Lo marcado como <span class="chip c-n">Original</span> es contenido del mundo base de Forever que aún no tiene guía específica. Comprueba precios y niveles en el juego.</p>
+</div>
+
+<div class="view" id="v-empezar" data-view="empezar" data-label="Empezar">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Empezar</h1><p class="vdesc">Qué es Forever, tus primeros pasos, controles, combate, roles, reglas y seguridad.</p></div></div>
+<nav class="chips" aria-label="Secciones de Empezar"><a href="#que-es">Qué es WoW Forever</a><a href="#primeros-pasos">Primeros pasos</a><a href="#controles">Controles e interfaz</a><a href="#combate">Combate básico</a><a href="#roles">Roles</a><a href="#reglas">Reglas de juego y regiones</a><a href="#seguridad">Seguridad</a></nav>
 <section id="que-es" data-title="Qué es WoW Forever">
 <h2><span class="n">01</span>Qué es WoW Forever</h2>
 <p>Es el Azeroth permanente de Blizzard. Se anunció en la BlizzCon 2026 y se lanzó el <span class="mono">4 de noviembre de 2026</span>. Parte del mundo original (Reinos del Este y Kalimdor, niveles 1–60) y le añade contenido nuevo <em>en horizontal</em>: el nivel máximo se queda en 60 para siempre y lo que crece son zonas, misiones, mazmorras y bandas.</p>
@@ -185,19 +297,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li>Todo el mundo empieza en nivel 1.</li>
 </ul>
 <h3>El camino del jugador</h3>
-<pre class="mermaid">
-flowchart LR
-  A[Crear personaje] --> B[Zona inicial 1-12]
-  B --> C[Misiones y mazmorras 13-59]
-  C --> D[Montura y doble especialización a 40]
-  D --> E[Nivel 60]
-  E --> F[Mazmorras de 60 y equipo]
-  E --> G[Profesiones a 300]
-  E --> H[PvP y honor]
-  F --> I[Acceso a Onyxia]
-  I --> J[Bandas]
-  E --> K[Legacy y segundo personaje]
-</pre>
+<ol class="flow"><li><span>Crear personaje</span></li><li><span>Zona inicial (1–12)</span></li><li><span>Misiones y mazmorras (13–59)</span></li><li><span>Montura y doble especialización (40)</span></li><li><span>Nivel 60</span></li><li><span>Mazmorras de 60 y equipo</span></li><li><span>Acceso a Onyxia</span></li><li><span>Bandas</span></li></ol><p style="font-size:14px;color:var(--muted)">A nivel 60 también: profesiones a 300, PvP y honor, Legacy y un segundo personaje.</p>
 <h3>Precio y acceso</h3>
 <ul>
 <li>Viene incluido en cualquier suscripción activa de World of Warcraft (en EE. UU., <span class="mono">14,99 $</span> al mes; más barato en planes largos).</li>
@@ -215,7 +315,6 @@ flowchart LR
 </ul>
 </section>
 
-<!-- primeros -->
 <section id="primeros-pasos" data-title="Primeros pasos">
 <h2><span class="n">02</span>Primeros pasos</h2>
 <h3>1. Instalar y entrar</h3>
@@ -252,7 +351,6 @@ flowchart LR
 </ol>
 </section>
 
-<!-- controles -->
 <section id="controles" data-title="Controles e interfaz">
 <h2><span class="n">03</span>Controles e interfaz</h2>
 <p class="intro">Teclas por defecto. Todas se cambian en Menú (Esc) → Atajos de teclado.</p>
@@ -290,7 +388,6 @@ flowchart LR
 <p>No hay multiplicador de experiencia: subir es lento a propósito. Los jugadores más rápidos llegaron al 60 en unas <span class="mono">52 horas</span> de juego; un jugador normal tarda bastante más. No tengas prisa.</p>
 </section>
 
-<!-- combate -->
 <section id="combate" data-title="Combate básico">
 <h2><span class="n">04</span>Combate básico</h2>
 <h3>Recursos de cada clase</h3>
@@ -328,7 +425,6 @@ flowchart LR
 <p class="note"><b>Hardcore.</b> Allí no hay segunda vida: si mueres, el personaje sale de Hardcore.</p>
 </section>
 
-<!-- roles -->
 <section id="roles" data-title="Roles">
 <h2><span class="n">05</span>Roles: tanque, sanador y daño</h2>
 <p class="intro">En grupo, cada jugador tiene un rol. Saber hacer el tuyo (y entender los de los demás) es lo que más se nota en una mazmorra.</p>
@@ -348,7 +444,6 @@ flowchart LR
 </div>
 </section>
 
-<!-- 2 -->
 <section id="reglas" data-title="Reglas de juego y regiones">
 <h2><span class="n">06</span>Reglas de juego y regiones</h2>
 <p class="intro">No eliges un reino de una lista. Eliges una de cuatro reglas, y cada una es un único mundo compartido por región (Américas, Europa, etc.). El juego reparte la carga internamente.</p>
@@ -380,9 +475,39 @@ flowchart LR
 <div class="tip"><b>Consejo.</b> Si es tu primera vez en WoW Forever, empieza en <b>Normal</b>. Al llegar Hardcore sube allí un segundo personaje con lo aprendido.</div>
 </section>
 
-<!-- 3 -->
+<section id="seguridad" data-title="Seguridad">
+<h2><span class="n">07</span>Seguridad de la cuenta</h2>
+<h3>Protégete</h3>
+<ul>
+<li>Activa el <b>autenticador de Battle.net</b> en la app móvil.</li>
+<li>Usa una contraseña única que no uses en otro sitio.</li>
+<li>Blizzard <b>nunca</b> te pedirá la contraseña por susurro, correo del juego ni Discord.</li>
+<li>Descarga los addons solo de CurseForge, WowUp o GitHub del autor.</li>
+</ul>
+<h3>Estafas típicas</h3>
+<div class="tbl"><table>
+<thead><tr><th>Estafa</th><th>Cómo reconocerla</th></tr></thead>
+<tbody>
+<tr><td>Falso «Game Master»</td><td>Te susurra diciendo que tu cuenta está en riesgo y te manda a un enlace. Los GM reales no hacen eso.</td></tr>
+<tr><td>Montura o regalo gratis</td><td>Enlace a una web que imita la de Battle.net para robarte la cuenta.</td></tr>
+<tr><td>Cambio de objetos en el comercio</td><td>Mira siempre la ventana de comercio antes de aceptar: cambian el objeto o la cantidad de oro en el último momento.</td></tr>
+<tr><td>Venta de oro o subida de nivel</td><td>Va contra las normas y suele acabar en robo de cuenta o suspensión.</td></tr>
+<tr><td>«Te pago luego»</td><td>Pide el pago o la mitad por adelantado, o usa la ventana de comercio.</td></tr>
+</tbody></table></div>
+<h3>Ignorar y denunciar</h3>
+<ul>
+<li><span class="mono">/ignore Nombre</span>: dejas de ver sus mensajes.</li>
+<li>Clic derecho en el nombre o en el mensaje del chat → <b>Denunciar</b> (spam, lenguaje ofensivo, trampas).</li>
+</ul>
+</section>
+<nav class="pn" aria-label="Más vistas"><a href="#inicio"><small>Anterior</small>Inicio</a><a class="nx" href="#personaje"><small>Siguiente</small>Clases y talentos</a></nav>
+</div>
+
+<div class="view" id="v-personaje" data-view="personaje" data-label="Clases y talentos">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Clases y talentos</h1><p class="vdesc">Razas, las 9 clases, calculadora de talentos, mascotas, estadísticas y macros.</p></div></div>
+<nav class="chips" aria-label="Secciones de Clases y talentos"><a href="#razas">Razas y combinaciones</a><a href="#clases">Clases</a><a href="#calculadora">Calculadora de talentos</a><a href="#mascotas">Mascotas del cazador</a><a href="#estadisticas">Estadísticas y equipo</a><a href="#misiones-clase">Misiones de clase</a><a href="#macros">Macros</a></nav>
 <section id="razas" data-title="Razas y combinaciones">
-<h2><span class="n">07</span>Razas y combinaciones</h2>
+<h2><span class="n">08</span>Razas y combinaciones</h2>
 <p class="intro">Hay 8 razas originales más la nueva Skyborne. En Forever <b>casi todas las raciales han cambiado</b>: cada raza tiene 2 habilidades activas y 2 pasivas, y desaparecen las raciales de habilidad con armas y de resistencias.</p>
 <h3>Combinaciones nuevas</h3>
 <p>Blizzard confirmó seis en su artículo <em>Create the Hero</em>: <b>Paladín no-muerto</b>, <b>Chamán enano</b>, <b>Cazador humano</b>, <b>Sacerdote gnomo</b>, <b>Mago orco</b> y <b>Brujo trol</b>. Con eso, por primera vez <b>las dos facciones tienen paladín y chamán</b>.</p>
@@ -412,9 +537,8 @@ flowchart LR
 <div class="tip"><b>Elegir raza.</b> Las diferencias de rendimiento entre raciales son pequeñas. Elige por estética, facción de tus amigos y zona inicial. Como referencia de las guías: el <b>enano</b> sale como mejor paladín tanque (Forma de piedra y +1 % de golpe), el <b>humano</b> como paladín de daño o sanación, y el <b>no-muerto</b> como el paladín que sube más rápido.</div>
 </section>
 
-<!-- 4 -->
 <section id="clases" data-title="Clases">
-<h2><span class="n">08</span>Clases</h2>
+<h2><span class="n">09</span>Clases</h2>
 <p class="intro">Blizzard no ha «modernizado» las clases, pero ha añadido mecánicas para dar más profundidad a las que eran demasiado simples. Cambios generales:</p>
 <ul>
 <li>Los talentos empiezan en el nivel <span class="mono">10</span>. Cada árbol tiene un escalón nuevo de <span class="mono">16</span> puntos, además de los de 11, 21 y 31.</li>
@@ -683,9 +807,8 @@ flowchart LR
 <p class="note"><b>Las listas no coinciden.</b> El cazador aparece arriba en casi todas. El guerrero va desde la categoría C (para subir) hasta la S (a nivel 60). Elige la clase que te divierta: llegar al 60 lleva muchas horas.</p>
 </section>
 
-<!-- calculadora -->
 <section id="calculadora" data-title="Calculadora de talentos">
-<h2><span class="n">09</span>Calculadora de talentos</h2>
+<h2><span class="n">10</span>Calculadora de talentos</h2>
 <p class="intro">Monta tu build y guárdala. <b>Clic</b> en un talento suma un punto; <b>clic derecho</b> (o el modo «Quitar» en el móvil) lo quita. Reglas del juego: 51 puntos a nivel 60, 5 puntos en un árbol por cada fila que bajas, y los talentos con flecha necesitan el anterior al máximo.</p>
 <div class="picker" id="tcClass" role="group" aria-label="Clase de la calculadora"></div>
 <div class="tcbar">
@@ -699,9 +822,8 @@ flowchart LR
 <p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con los arreglos hasta noviembre de 2026; los nombres y textos de los talentos se muestran en inglés, como en la fuente. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
 </section>
 
-<!-- mascotas -->
 <section id="mascotas" data-title="Mascotas del cazador">
-<h2><span class="n">10</span>Mascotas del cazador</h2>
+<h2><span class="n">11</span>Mascotas del cazador</h2>
 <p class="intro">La mascota hace buena parte del daño del cazador. Lo que cuenta: su <b>familia</b> (cada una tiene una habilidad propia), su <b>velocidad de ataque</b> (más rápida = más críticos y Frenesí más tiempo) y las habilidades que le enseñes. Puede llevar 4 habilidades activas a la vez.</p>
 <h3>Las mejores mascotas para Bestias</h3>
 <div class="tbl"><table>
@@ -756,9 +878,8 @@ flowchart LR
 <p style="font-size:14px;color:var(--muted)">Datos de mascotas: <a href="https://guiahunterbm.com/forever/mascotas/" target="_blank" rel="noopener">guiahunterbm.com</a> (@mishuko.wow), revisados el 19 nov 2026. Allí tienes cada mascota con mapa, qué bestia enseña cada rango y la guía completa del cazador de Bestias.</p>
 </section>
 
-<!-- 5 -->
 <section id="estadisticas" data-title="Estadísticas y equipo">
-<h2><span class="n">11</span>Estadísticas y equipo</h2>
+<h2><span class="n">12</span>Estadísticas y equipo</h2>
 <ul>
 <li><b>Golpe unificado:</b> el golpe con hechizos, cuerpo a cuerpo y a distancia es una sola estadística. Afecta también a provocaciones, venenos y trampas.</li>
 <li><b>Crítico unificado:</b> lo mismo con el crítico.</li>
@@ -787,9 +908,8 @@ flowchart LR
 <div class="tip"><b>Qué significa para ti.</b> Usa listas de equipo («BiS») hechas para Forever, como las de Wowhead Forever, y fíjate en las recompensas de las mazmorras nuevas.</div>
 </section>
 
-<!-- misiones -->
 <section id="misiones-clase" data-title="Misiones de clase">
-<h2><span class="n">12</span>Misiones de clase</h2>
+<h2><span class="n">13</span>Misiones de clase</h2>
 <p class="intro">Misiones que dan habilidades, mascotas u objetos importantes. Sin guía específica de Forever todavía <span class="chip c-n">Original</span>: comprueba en tu instructor de clase, que te avisará cuando haya una disponible.</p>
 <div class="tbl"><table>
 <thead><tr><th>Clase</th><th>Nivel</th><th>Misión / recompensa</th></tr></thead>
@@ -813,9 +933,63 @@ flowchart LR
 <p class="note"><b>Novedades de Forever.</b> Según los datos de la beta hay misiones nuevas: tótems para chamanes enanos y Skyborne, domesticación en Zephras y misiones con el nombre de los hechizos raciales nuevos del sacerdote. Los detalles exactos están <span class="chip c-unv">Sin confirmar</span>.</p>
 </section>
 
-<!-- 6 -->
+<section id="macros" data-title="Macros">
+<h2><span class="n">14</span>Macros listas para copiar</h2>
+<p class="intro">Una macro junta varias acciones en un botón. Para crearla: escribe <span class="mono">/macro</span> en el chat → <b>Nueva</b> → elige icono y nombre → pega el texto → arrastra el icono a tu barra.</p>
+<div class="tabs" role="group" aria-label="Idioma del cliente">
+  <button type="button" class="a" aria-pressed="true" data-ml="es">Cliente en español</button>
+  <button type="button" class="a" aria-pressed="false" data-ml="en">Cliente en inglés</button>
+</div>
+<div id="macrolist" class="macros ml-es">
+<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Calavera al objetivo</b><button type="button" class="mcopy">Copiar</button></div><p>Marca tu objetivo con la calavera para que el grupo lo ataque primero.</p><pre class="m-es">/script SetRaidTarget(&quot;target&quot;,8)</pre><pre class="m-en">/script SetRaidTarget(&quot;target&quot;,8)</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Ataque seguro</b><button type="button" class="mcopy">Copiar</button></div><p>Asegura el ataque automático aunque la habilidad falle.</p><pre class="m-es">/startattack
+/cast Golpe heroico</pre><pre class="m-en">/startattack
+/cast Heroic Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Cargar y atacar</b><button type="button" class="mcopy">Copiar</button></div><p>Carga y empieza a atacar en el mismo botón.</p><pre class="m-es">/startattack
+/cast Cargar</pre><pre class="m-en">/startattack
+/cast Charge</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Golpe mortal con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Golpe mortal sin perder el ataque automático.</p><pre class="m-es">/startattack
+/cast Golpe mortal</pre><pre class="m-en">/startattack
+/cast Mortal Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sana a quien tengas bajo el ratón sin cambiar de objetivo; si no hay nadie, a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Destello de luz</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash of Light</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sentencia con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Juzga y empieza a atacar.</p><pre class="m-es">/startattack
+/cast Sentencia</pre><pre class="m-en">/startattack
+/cast Judgement</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Marca y mascota</b><button type="button" class="mcopy">Copiar</button></div><p>Pone la Marca del cazador y manda a la mascota a atacar.</p><pre class="m-es">/cast Marca del cazador
+/petattack</pre><pre class="m-en">/cast Hunter&#x27;s Mark
+/petattack</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Mascota: todo en uno</b><button type="button" class="mcopy">Copiar</button></div><p>Revive la mascota si está muerta, la llama si no está y si no, la cura.</p><pre class="m-es">/cast [@pet,dead] Revivir mascota; [nopet] Llamar a mascota; Aliviar mascota</pre><pre class="m-en">/cast [@pet,dead] Revive Pet; [nopet] Call Pet; Mend Pet</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Abrir o golpear</b><button type="button" class="mcopy">Copiar</button></div><p>En sigilo usa Golpe bajo; fuera de sigilo, Golpe siniestro.</p><pre class="m-es">/cast [stealth] Golpe bajo; Golpe siniestro</pre><pre class="m-en">/cast [stealth] Cheap Shot; Sinister Strike</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Interrumpir</b><button type="button" class="mcopy">Copiar</button></div><p>Corta el hechizo del objetivo.</p><pre class="m-es">/cast Patada</pre><pre class="m-en">/cast Kick</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Escudo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Escudo al aliado bajo el ratón o a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Palabra de poder: escudo</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Power Word: Shield</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sanación rápida sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Sanación relámpago</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash Heal</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Interrupción instantánea</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela lo que estés lanzando y corta al objetivo.</p><pre class="m-es">/stopcasting
+/cast Choque de tierra</pre><pre class="m-en">/stopcasting
+/cast Earth Shock</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Ola de sanación sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Ola de sanación</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Healing Wave</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Contrahechizo inmediato</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela tu hechizo y corta el del enemigo.</p><pre class="m-es">/stopcasting
+/cast Contrahechizo</pre><pre class="m-en">/stopcasting
+/cast Counterspell</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Oveja bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Polimorfia al enemigo bajo el ratón sin perder tu objetivo.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Polimorfia</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Polymorph</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Mascota y descarga</b><button type="button" class="mcopy">Copiar</button></div><p>Manda a la mascota y lanza Descarga de las Sombras.</p><pre class="m-es">/petattack
+/cast Descarga de las Sombras</pre><pre class="m-en">/petattack
+/cast Shadow Bolt</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Miedo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Miedo al enemigo bajo el ratón.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Miedo</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Fear</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Rejuvenecer bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Rejuvenecimiento sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Rejuvenecimiento</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Rejuvenation</pre></div>
+<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Ataque en forma de gato</b><button type="button" class="mcopy">Copiar</button></div><p>Garra con ataque automático asegurado.</p><pre class="m-es">/startattack
+/cast Garra</pre><pre class="m-en">/startattack
+/cast Claw</pre></div>
+</div>
+<p class="note"><b>Nombres de hechizos.</b> La macro solo funciona si el nombre coincide exactamente con tu libro de hechizos (P). Si alguna no funciona, abre el libro, haz Mayús + clic en el hechizo con la macro abierta y se escribirá su nombre correcto.</p>
+</section>
+<nav class="pn" aria-label="Más vistas"><a href="#empezar"><small>Anterior</small>Empezar</a><a class="nx" href="#mundo"><small>Siguiente</small>Subir y explorar</a></nav>
+</div>
+
+<div class="view" id="v-mundo" data-view="mundo" data-label="Subir y explorar">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Subir y explorar</h1><p class="vdesc">La ruta del 1 al 60, viajes, ciudades y consejos para subir.</p></div></div>
+<nav class="chips" aria-label="Secciones de Subir y explorar"><a href="#subir">Subir del 1 al 60</a><a href="#viajes">Viajes y transporte</a><a href="#ciudades">Ciudades</a><a href="#consejos">Consejos para nuevos</a></nav>
 <section id="subir" data-title="Subir del 1 al 60">
-<h2><span class="n">13</span>Subir del 1 al 60</h2>
+<h2><span class="n">15</span>Subir del 1 al 60</h2>
 <p class="intro">Ruta de zonas por facción. Escribe tu nivel para resaltar lo que te toca, aquí y en Mazmorras.</p>
 <div class="lvlbox"><label for="mylvl">Mi nivel</label><input id="mylvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"><span class="lvlmsg" aria-live="polite"></span></div>
 <p style="font-size:14px;color:var(--muted)"> Los rangos de las zonas <span class="chip c-n">Original</span> pueden variar, y las fuentes no siempre coinciden.</p>
@@ -888,9 +1062,8 @@ flowchart LR
 </ul>
 </section>
 
-<!-- viajes -->
 <section id="viajes" data-title="Viajes y transporte">
-<h2><span class="n">14</span>Viajes y transporte</h2>
+<h2><span class="n">16</span>Viajes y transporte</h2>
 <p class="intro">En Forever no se vuela: te mueves a pie, en montura (desde el nivel 40), con puntos de vuelo, barcos, zepelines y el tranvía de Ventormenta a Forjaz.</p>
 <ul>
 <li><b>Puntos de vuelo:</b> solo puedes usar los que hayas descubierto. Habla con cada maestro de vuelo al pasar por una zona.</li>
@@ -912,9 +1085,8 @@ flowchart LR
 <p class="note"><b>Rutas nuevas.</b> Forever añade rutas de barco nuevas, pero varias guías se basan en datos de la beta. Comprueba horarios y puntos de vuelo en el juego.</p>
 </section>
 
-<!-- ciudades -->
 <section id="ciudades" data-title="Ciudades">
-<h2><span class="n">15</span>Ciudades</h2>
+<h2><span class="n">17</span>Ciudades</h2>
 <p class="intro">Las capitales tienen todos los servicios. Pasarás mucho tiempo en ellas entre zona y zona.</p>
 <div class="tbl"><table>
 <thead><tr><th>Ciudad</th><th>Facción</th><th>Dónde</th></tr></thead>
@@ -943,9 +1115,44 @@ flowchart LR
 </tbody></table></div>
 </section>
 
-<!-- 7 -->
+<section id="consejos" data-title="Consejos para nuevos">
+<h2><span class="n">18</span>Consejos para nuevos jugadores</h2>
+<ol>
+<li><b>No corras.</b> Forever es lento a propósito; disfruta las zonas.</li>
+<li><b>Lee las misiones</b> o usa Questie: los objetivos no siempre están marcados.</li>
+<li><b>Agrúpate</b> para misiones de élite y mazmorras. Mucha gente se hace amiga así.</li>
+<li><b>No ataques a todo:</b> los grupos de enemigos te pueden matar. Lucha con uno o dos a la vez.</li>
+<li><b>Huye a tiempo:</b> si el combate va mal, corre hacia donde vienes, que ya está limpio.</li>
+<li><b>Repara el equipo</b> en los vendedores con el icono del yunque.</li>
+<li><b>Compra bolsas</b> en cuanto puedas. Es la mejor inversión temprana.</li>
+<li><b>Únete a una hermandad</b> antes del 40: ayuda, bandas y consejos.</li>
+<li><b>Haz las misiones de clase</b> (armas, mascotas, habilidades especiales).</li>
+<li><b>Protege la cuenta:</b> activa el autenticador de Battle.net y no hagas clic en enlaces de «oro gratis».</li>
+</ol>
+<h3>Errores comunes de jugadores nuevos</h3>
+<div class="tbl"><table>
+<thead><tr><th>Error</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>No visitar al instructor de clase</td><td>Ve cada 2 niveles. Sin hechizos nuevos, todo se vuelve más difícil.</td></tr>
+<tr><td>Vender todo al vendedor</td><td>Tela, mineral, hierbas y cuero valen más en la subasta.</td></tr>
+<tr><td>Gastar el oro antes del 40</td><td>Ahorra para la montura y la doble especialización (~150 o).</td></tr>
+<tr><td>Ignorar el equipo verde</td><td>Compara siempre: un objeto mejor de tu nivel se nota mucho.</td></tr>
+<tr><td>Luchar contra enemigos naranjas o rojos</td><td>Sube en enemigos amarillos y verdes.</td></tr>
+<tr><td>Resucitar siempre con el Ángel</td><td>Corre hasta tu cadáver: es gratis y sin debilidad.</td></tr>
+<tr><td>Atacar antes que el tanque</td><td>Espera 2–3 segundos y ataca la calavera.</td></tr>
+<tr><td>Pedir «necesidad» en todo</td><td>Solo en lo que tu clase va a usar ahora.</td></tr>
+<tr><td>Llenar las barras de habilidades sin orden</td><td>Pon lo que más usas en las teclas 1–5.</td></tr>
+<tr><td>Jugar solo todo el tiempo</td><td>Agrúpate y únete a una hermandad: se aprende y se sube más rápido.</td></tr>
+</tbody></table></div>
+</section>
+<nav class="pn" aria-label="Más vistas"><a href="#personaje"><small>Anterior</small>Clases y talentos</a><a class="nx" href="#contenido"><small>Siguiente</small>Mazmorras y bandas</a></nav>
+</div>
+
+<div class="view" id="v-contenido" data-view="contenido" data-label="Mazmorras y bandas">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Mazmorras y bandas</h1><p class="vdesc">Mazmorras, bandas, últimos parches, nivel 60, Legacy y reputaciones.</p></div></div>
+<nav class="chips" aria-label="Secciones de Mazmorras y bandas"><a href="#mazmorras">Mazmorras</a><a href="#bandas">Bandas y hoja de ruta</a><a href="#parches">Últimos parches</a><a href="#nivel-60">Qué hacer a nivel 60</a><a href="#legacy">Sistema Legacy</a><a href="#reputaciones">Reputaciones</a></nav>
 <section id="mazmorras" data-title="Mazmorras">
-<h2><span class="n">16</span>Mazmorras</h2>
+<h2><span class="n">19</span>Mazmorras</h2>
 <p class="intro">Forever salió con unas 35 mazmorras y alas entre los niveles 13 y 60, de las que 9 son nuevas.</p>
 <p style="font-size:14px;color:var(--muted)">Las filas resaltadas son las de tu nivel (se fija en <a href="#subir">Subir del 1 al 60</a>).</p>
 <h3>Mazmorras nuevas <span class="chip c-new">Nueva</span></h3>
@@ -1000,9 +1207,8 @@ flowchart LR
 <div class="tip"><b>Composición de grupo.</b> 5 jugadores: 1 tanque, 1 sanador y 3 de daño. Usa control de masas (oveja, trampa de hielo, aturdir) en los grupos grandes y marca los objetivos (calavera = primero, cruz = segundo).</div>
 </section>
 
-<!-- 8 -->
 <section id="bandas" data-title="Bandas y hoja de ruta">
-<h2><span class="n">17</span>Bandas y hoja de ruta</h2>
+<h2><span class="n">20</span>Bandas y hoja de ruta</h2>
 <h3>Primeras bandas · 9 de diciembre de 2026</h3>
 <div class="tbl"><table>
 <thead><tr><th>Banda</th><th>Jugadores</th><th>Jefes</th><th>Ubicación</th></tr></thead>
@@ -1036,9 +1242,8 @@ flowchart LR
 <div class="tip"><b>Prepárate para el 9 de diciembre.</b> Sube a 60, consigue equipo de Blackmaw Hold y Shaper's Terrace, sube tus profesiones para tener pociones y comida, y únete a una hermandad. Barrow Deeps (10 jugadores) es la primera banda más accesible.</div>
 </section>
 
-<!-- parches -->
 <section id="parches" data-title="Últimos parches">
-<h2><span class="n">18</span>Últimos parches</h2>
+<h2><span class="n">21</span>Últimos parches</h2>
 <p class="intro">Resumen de los arreglos (hotfixes) de noviembre de 2026. Las fechas de algunas fuentes no coinciden; lo oficial está en las noticias de Blizzard.</p>
 <div class="tbl"><table>
 <thead><tr><th>Fecha</th><th>Cambios destacados</th></tr></thead>
@@ -1053,9 +1258,58 @@ flowchart LR
 <p style="font-size:14px;color:var(--muted)">Consulta los cambios completos en las <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026" target="_blank" rel="noopener">noticias de Blizzard</a>.</p>
 </section>
 
-<!-- 9 -->
+<section id="nivel-60" data-title="Qué hacer a nivel 60">
+<h2><span class="n">22</span>Qué hacer a nivel 60</h2>
+<p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
+<ul class="check" id="rutina">
+<li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
+<li><input type="checkbox" id="r2"><label for="r2"><b>Acceso a Onyxia:</b> la cadena del Amuleto de Fuego de Draco (ver <a href="#bandas">Bandas</a>).</label></li>
+<li><input type="checkbox" id="r3"><label for="r3"><b>Profesiones a 300</b> y la certificación con título.</label></li>
+<li><input type="checkbox" id="r4"><label for="r4"><b>Montura rápida</b> cuando tengas el oro.</label></li>
+<li><input type="checkbox" id="r5"><label for="r5"><b>Reputaciones</b> útiles (ver <a href="#reputaciones">Reputaciones</a>).</label></li>
+<li><input type="checkbox" id="r6"><label for="r6"><b>Legacy:</b> completa desafíos de mazmorras, bandas, PvP y profesiones.</label></li>
+<li><input type="checkbox" id="r7"><label for="r7"><b>PvP:</b> campos de batalla para honor y equipo de rango.</label></li>
+<li><input type="checkbox" id="r8"><label for="r8"><b>Bandas</b> con tu hermandad desde el 9 de diciembre.</label></li>
+<li><input type="checkbox" id="r9"><label for="r9"><b>Un segundo personaje:</b> los desafíos de clase de Legacy solo se completan con varias clases.</label></li>
+</ul>
+<div class="tip"><b>Ahorra para consumibles.</b> En bandas necesitarás pociones, elixires y comida. Ten oro de reserva o una profesión que los fabrique.</div>
+</section>
+
+<section id="legacy" data-title="Sistema Legacy">
+<h2><span class="n">23</span>Sistema Legacy</h2>
+<p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
+<ul>
+<li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
+<li><b>Ventajas:</b> cada personaje gasta hasta <span class="mono">16</span> puntos en tres árboles: <em>Professions</em>, <em>Adventure</em> y <em>Resourcefulness</em>. Dos personajes pueden tener ventajas distintas.</li>
+<li><b>Recompensas:</b> cuentan todos los puntos ganados, no los gastados. Hitos a los 15, 25, 40 y 55 puntos (p. ej., mascota Spectral Bear Cub y tabardo Spectral Bear). Se recogen con el posadero <b>Wiley</b>, en Trinquete (Ratchet).</li>
+<li><b>No se pueden comprar</b>: los puntos solo salen de los desafíos.</li>
+<li>Hardcore traerá 12 desafíos propios, y verano de 2027 traerá más novedades.</li>
+</ul>
+<div class="tip"><b>Por qué subir más de un personaje.</b> Los 27 desafíos de clase solo se hacen con varias clases. Con un único personaje no llegas a los hitos altos.</div>
+</section>
+
+<section id="reputaciones" data-title="Reputaciones">
+<h2><span class="n">24</span>Reputaciones útiles</h2>
+<p class="intro">Facciones del mundo original que dan recompensas a nivel 60 <span class="chip c-n">Original</span>. Forever puede añadir facciones nuevas en las zonas nuevas.</p>
+<div class="tbl"><table>
+<thead><tr><th>Facción</th><th>Dónde</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>El Alba Argenta</td><td>Tierras de la Peste</td><td>Recetas, encantamientos de cabeza y hombros contra no-muertos</td></tr>
+<tr><td>Fauces de Madera (Timbermaw)</td><td>Frondavil, Cuna del Invierno</td><td>Paso seguro entre zonas. Encaja con los furbolgs de Blackmaw Hold.</td></tr>
+<tr><td>Círculo Cenarion</td><td>Silithus, Claro de la Luna</td><td>Recetas y equipo de naturaleza</td></tr>
+<tr><td>Hermandad del Torio</td><td>Garganta de Fuego, BRD</td><td>Recetas de herrería, peletería y sastrería de fuego</td></tr>
+<tr><td>Ciudades de tu facción</td><td>Capitales</td><td>Monturas de otras razas al llegar a Exaltado</td></tr>
+<tr><td>Cártel Bonvapor</td><td>Bahía del Botín, Gadgetzan, Trinquete, Everlook</td><td>Subastas neutrales y misiones</td></tr>
+</tbody></table></div>
+</section>
+<nav class="pn" aria-label="Más vistas"><a href="#mundo"><small>Anterior</small>Subir y explorar</a><a class="nx" href="#economia"><small>Siguiente</small>Economía</a></nav>
+</div>
+
+<div class="view" id="v-economia" data-view="economia" data-label="Economía">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Economía</h1><p class="vdesc">Profesiones, oro, gastos y cómo ganarlo.</p></div></div>
+<nav class="chips" aria-label="Secciones de Economía"><a href="#profesiones">Profesiones</a><a href="#oro">Oro y economía</a></nav>
 <section id="profesiones" data-title="Profesiones">
-<h2><span class="n">19</span>Profesiones</h2>
+<h2><span class="n">25</span>Profesiones</h2>
 <p class="intro">Puedes tener 2 profesiones principales más las secundarias (cocina, primeros auxilios y pesca). El tope sigue en <span class="mono">300</span>. Legacy tiene 18 desafíos de profesiones y un árbol de ventajas «Professions». La tabla de abajo es <span class="chip c-n">Original</span>.</p>
 <div class="tbl"><table>
 <thead><tr><th>Profesión</th><th>Tipo</th><th>Para qué sirve</th><th>Pareja natural</th></tr></thead>
@@ -1118,9 +1372,8 @@ flowchart LR
 </ul>
 </section>
 
-<!-- 10 -->
 <section id="oro" data-title="Oro y economía">
-<h2><span class="n">20</span>Oro y economía</h2>
+<h2><span class="n">26</span>Oro y economía</h2>
 <h3>Calculadora de oro</h3>
 <div class="calc">
 <label for="gold">Oro que tienes</label>
@@ -1159,10 +1412,14 @@ flowchart LR
 <li><b>No compres oro</b> a terceros: va contra las normas de Blizzard y puede costarte la cuenta.</li>
 </ul>
 </section>
+<nav class="pn" aria-label="Más vistas"><a href="#contenido"><small>Anterior</small>Mazmorras y bandas</a><a class="nx" href="#jcj"><small>Siguiente</small>PvP</a></nav>
+</div>
 
-<!-- 11 -->
+<div class="view" id="v-jcj" data-view="jcj" data-label="PvP">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>PvP</h1><p class="vdesc">Campos de batalla, honor y consejos para luchar contra jugadores.</p></div></div>
+<nav class="chips" aria-label="Secciones de PvP"><a href="#pvp">PvP</a></nav>
 <section id="pvp" data-title="PvP">
-<h2><span class="n">21</span>PvP</h2>
+<h2><span class="n">27</span>PvP</h2>
 <h3>Campos de batalla</h3>
 <ul>
 <li><b>Darkspear Islands</b> <span class="chip c-new">Nueva</span>: 15 contra 15, frente a la costa de Kalimdor. Mezcla captura de bandera y defensa (estilo Arathi) con puntos de control.</li>
@@ -1188,111 +1445,14 @@ flowchart LR
 <li>Aprende las habilidades de escape de tu clase y cuándo usarlas.</li>
 </ul>
 </section>
-
-<!-- 12 -->
-<section id="legacy" data-title="Sistema Legacy">
-<h2><span class="n">22</span>Sistema Legacy</h2>
-<p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
-<ul>
-<li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
-<li><b>Ventajas:</b> cada personaje gasta hasta <span class="mono">16</span> puntos en tres árboles: <em>Professions</em>, <em>Adventure</em> y <em>Resourcefulness</em>. Dos personajes pueden tener ventajas distintas.</li>
-<li><b>Recompensas:</b> cuentan todos los puntos ganados, no los gastados. Hitos a los 15, 25, 40 y 55 puntos (p. ej., mascota Spectral Bear Cub y tabardo Spectral Bear). Se recogen con el posadero <b>Wiley</b>, en Trinquete (Ratchet).</li>
-<li><b>No se pueden comprar</b>: los puntos solo salen de los desafíos.</li>
-<li>Hardcore traerá 12 desafíos propios, y verano de 2027 traerá más novedades.</li>
-</ul>
-<div class="tip"><b>Por qué subir más de un personaje.</b> Los 27 desafíos de clase solo se hacen con varias clases. Con un único personaje no llegas a los hitos altos.</div>
-</section>
-
-<!-- 13 -->
-<section id="reputaciones" data-title="Reputaciones">
-<h2><span class="n">23</span>Reputaciones útiles</h2>
-<p class="intro">Facciones del mundo original que dan recompensas a nivel 60 <span class="chip c-n">Original</span>. Forever puede añadir facciones nuevas en las zonas nuevas.</p>
-<div class="tbl"><table>
-<thead><tr><th>Facción</th><th>Dónde</th><th>Por qué</th></tr></thead>
-<tbody>
-<tr><td>El Alba Argenta</td><td>Tierras de la Peste</td><td>Recetas, encantamientos de cabeza y hombros contra no-muertos</td></tr>
-<tr><td>Fauces de Madera (Timbermaw)</td><td>Frondavil, Cuna del Invierno</td><td>Paso seguro entre zonas. Encaja con los furbolgs de Blackmaw Hold.</td></tr>
-<tr><td>Círculo Cenarion</td><td>Silithus, Claro de la Luna</td><td>Recetas y equipo de naturaleza</td></tr>
-<tr><td>Hermandad del Torio</td><td>Garganta de Fuego, BRD</td><td>Recetas de herrería, peletería y sastrería de fuego</td></tr>
-<tr><td>Ciudades de tu facción</td><td>Capitales</td><td>Monturas de otras razas al llegar a Exaltado</td></tr>
-<tr><td>Cártel Bonvapor</td><td>Bahía del Botín, Gadgetzan, Trinquete, Everlook</td><td>Subastas neutrales y misiones</td></tr>
-</tbody></table></div>
-</section>
-
-<!-- 14 -->
-<section id="addons" data-title="Addons e interfaz">
-<h2><span class="n">24</span>Addons e interfaz</h2>
-<p class="intro">Instálalos con CurseForge o WowUp y elige la versión de Forever. Las versiones para Forever aún se están actualizando, así que comprueba la compatibilidad.</p>
-<div class="tbl"><table>
-<thead><tr><th>Addon</th><th>Para qué</th><th>¿Necesario?</th></tr></thead>
-<tbody>
-<tr><td><b>Questie</b></td><td>Objetivos, PNJ y misiones disponibles en el mapa</td><td>Útil, ya no obligatorio: la interfaz mejorada incluye objetivos</td></tr>
-<tr><td><b>Leatrix Plus</b></td><td>Calidad de vida general sin recargar la interfaz</td><td>Sí</td></tr>
-<tr><td><b>Baganator</b> / Bagnon</td><td>Bolsas unificadas y ordenadas</td><td>Sí</td></tr>
-<tr><td><b>Leatrix Maps</b></td><td>Mapa del mundo mejorado</td><td>Recomendado</td></tr>
-<tr><td><b>TomTom</b></td><td>Coordenadas y flecha de navegación</td><td>Recomendado</td></tr>
-<tr><td><b>What's Training?</b></td><td>Qué hechizos y recetas te faltan</td><td>Recomendado</td></tr>
-<tr><td><b>Details!</b></td><td>Medidor de daño y sanación</td><td>Para mazmorras y bandas</td></tr>
-<tr><td><b>EllesmereUI</b> / MelloUI</td><td>Interfaz completa</td><td>Opcional (elige solo una)</td></tr>
-<tr><td><b>RestedXP</b></td><td>Rutas guiadas de subida</td><td>Opcional; no todo es gratis</td></tr>
-</tbody></table></div>
-<p><b>Pack mínimo:</b> Questie + Leatrix Plus + Baganator. Añade Details! al entrar en mazmorras.</p>
-</section>
-
-<!-- macros -->
-<section id="macros" data-title="Macros">
-<h2><span class="n">25</span>Macros listas para copiar</h2>
-<p class="intro">Una macro junta varias acciones en un botón. Para crearla: escribe <span class="mono">/macro</span> en el chat → <b>Nueva</b> → elige icono y nombre → pega el texto → arrastra el icono a tu barra.</p>
-<div class="tabs" role="group" aria-label="Idioma del cliente">
-  <button type="button" class="a" aria-pressed="true" data-ml="es">Cliente en español</button>
-  <button type="button" class="a" aria-pressed="false" data-ml="en">Cliente en inglés</button>
+<nav class="pn" aria-label="Más vistas"><a href="#economia"><small>Anterior</small>Economía</a><a class="nx" href="#comunidad"><small>Siguiente</small>Comunidad</a></nav>
 </div>
-<div id="macrolist" class="macros ml-es">
-<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Calavera al objetivo</b><button type="button" class="mcopy">Copiar</button></div><p>Marca tu objetivo con la calavera para que el grupo lo ataque primero.</p><pre class="m-es">/script SetRaidTarget(&quot;target&quot;,8)</pre><pre class="m-en">/script SetRaidTarget(&quot;target&quot;,8)</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Todas</span> <b>Ataque seguro</b><button type="button" class="mcopy">Copiar</button></div><p>Asegura el ataque automático aunque la habilidad falle.</p><pre class="m-es">/startattack
-/cast Golpe heroico</pre><pre class="m-en">/startattack
-/cast Heroic Strike</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Cargar y atacar</b><button type="button" class="mcopy">Copiar</button></div><p>Carga y empieza a atacar en el mismo botón.</p><pre class="m-es">/startattack
-/cast Cargar</pre><pre class="m-en">/startattack
-/cast Charge</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Guerrero</span> <b>Golpe mortal con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Golpe mortal sin perder el ataque automático.</p><pre class="m-es">/startattack
-/cast Golpe mortal</pre><pre class="m-en">/startattack
-/cast Mortal Strike</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sana a quien tengas bajo el ratón sin cambiar de objetivo; si no hay nadie, a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Destello de luz</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash of Light</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Paladín</span> <b>Sentencia con ataque</b><button type="button" class="mcopy">Copiar</button></div><p>Juzga y empieza a atacar.</p><pre class="m-es">/startattack
-/cast Sentencia</pre><pre class="m-en">/startattack
-/cast Judgement</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Marca y mascota</b><button type="button" class="mcopy">Copiar</button></div><p>Pone la Marca del cazador y manda a la mascota a atacar.</p><pre class="m-es">/cast Marca del cazador
-/petattack</pre><pre class="m-en">/cast Hunter&#x27;s Mark
-/petattack</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Cazador</span> <b>Mascota: todo en uno</b><button type="button" class="mcopy">Copiar</button></div><p>Revive la mascota si está muerta, la llama si no está y si no, la cura.</p><pre class="m-es">/cast [@pet,dead] Revivir mascota; [nopet] Llamar a mascota; Aliviar mascota</pre><pre class="m-en">/cast [@pet,dead] Revive Pet; [nopet] Call Pet; Mend Pet</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Abrir o golpear</b><button type="button" class="mcopy">Copiar</button></div><p>En sigilo usa Golpe bajo; fuera de sigilo, Golpe siniestro.</p><pre class="m-es">/cast [stealth] Golpe bajo; Golpe siniestro</pre><pre class="m-en">/cast [stealth] Cheap Shot; Sinister Strike</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Pícaro</span> <b>Interrumpir</b><button type="button" class="mcopy">Copiar</button></div><p>Corta el hechizo del objetivo.</p><pre class="m-es">/cast Patada</pre><pre class="m-en">/cast Kick</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Escudo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Escudo al aliado bajo el ratón o a tu objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Palabra de poder: escudo</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Power Word: Shield</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Sacerdote</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Sanación rápida sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Sanación relámpago</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Flash Heal</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Interrupción instantánea</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela lo que estés lanzando y corta al objetivo.</p><pre class="m-es">/stopcasting
-/cast Choque de tierra</pre><pre class="m-en">/stopcasting
-/cast Earth Shock</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Chamán</span> <b>Sanar bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Ola de sanación sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Ola de sanación</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Healing Wave</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Contrahechizo inmediato</b><button type="button" class="mcopy">Copiar</button></div><p>Cancela tu hechizo y corta el del enemigo.</p><pre class="m-es">/stopcasting
-/cast Contrahechizo</pre><pre class="m-en">/stopcasting
-/cast Counterspell</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Mago</span> <b>Oveja bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Polimorfia al enemigo bajo el ratón sin perder tu objetivo.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Polimorfia</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Polymorph</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Mascota y descarga</b><button type="button" class="mcopy">Copiar</button></div><p>Manda a la mascota y lanza Descarga de las Sombras.</p><pre class="m-es">/petattack
-/cast Descarga de las Sombras</pre><pre class="m-en">/petattack
-/cast Shadow Bolt</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Brujo</span> <b>Miedo bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Miedo al enemigo bajo el ratón.</p><pre class="m-es">/cast [@mouseover,harm,nodead][] Miedo</pre><pre class="m-en">/cast [@mouseover,harm,nodead][] Fear</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Rejuvenecer bajo el ratón</b><button type="button" class="mcopy">Copiar</button></div><p>Rejuvenecimiento sin cambiar de objetivo.</p><pre class="m-es">/cast [@mouseover,help,nodead][] Rejuvenecimiento</pre><pre class="m-en">/cast [@mouseover,help,nodead][] Rejuvenation</pre></div>
-<div class="macro"><div class="mhead"><span class="chip c-n">Druida</span> <b>Ataque en forma de gato</b><button type="button" class="mcopy">Copiar</button></div><p>Garra con ataque automático asegurado.</p><pre class="m-es">/startattack
-/cast Garra</pre><pre class="m-en">/startattack
-/cast Claw</pre></div>
-</div>
-<p class="note"><b>Nombres de hechizos.</b> La macro solo funciona si el nombre coincide exactamente con tu libro de hechizos (P). Si alguna no funciona, abre el libro, haz Mayús + clic en el hechizo con la macro abierta y se escribirá su nombre correcto.</p>
-</section>
 
-<!-- grupos -->
+<div class="view" id="v-comunidad" data-view="comunidad" data-label="Comunidad">
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Comunidad</h1><p class="vdesc">Grupos y hermandades, addons, glosario y preguntas frecuentes.</p></div></div>
+<nav class="chips" aria-label="Secciones de Comunidad"><a href="#grupos">Grupos y comunidad</a><a href="#addons">Addons e interfaz</a><a href="#glosario">Glosario</a><a href="#faq">Preguntas frecuentes</a></nav>
 <section id="grupos" data-title="Grupos y comunidad">
-<h2><span class="n">26</span>Grupos y comunidad</h2>
+<h2><span class="n">28</span>Grupos y comunidad</h2>
 <h3>Cómo buscar grupo</h3>
 <ul>
 <li><b>No hay buscador automático</b> ni teletransporte a las mazmorras: tienes que ir andando.</li>
@@ -1333,84 +1493,25 @@ flowchart LR
 </tbody></table></div>
 </section>
 
-<!-- nivel60 -->
-<section id="nivel-60" data-title="Qué hacer a nivel 60">
-<h2><span class="n">27</span>Qué hacer a nivel 60</h2>
-<p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
-<ul class="check" id="rutina">
-<li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
-<li><input type="checkbox" id="r2"><label for="r2"><b>Acceso a Onyxia:</b> la cadena del Amuleto de Fuego de Draco (ver <a href="#bandas">Bandas</a>).</label></li>
-<li><input type="checkbox" id="r3"><label for="r3"><b>Profesiones a 300</b> y la certificación con título.</label></li>
-<li><input type="checkbox" id="r4"><label for="r4"><b>Montura rápida</b> cuando tengas el oro.</label></li>
-<li><input type="checkbox" id="r5"><label for="r5"><b>Reputaciones</b> útiles (ver <a href="#reputaciones">Reputaciones</a>).</label></li>
-<li><input type="checkbox" id="r6"><label for="r6"><b>Legacy:</b> completa desafíos de mazmorras, bandas, PvP y profesiones.</label></li>
-<li><input type="checkbox" id="r7"><label for="r7"><b>PvP:</b> campos de batalla para honor y equipo de rango.</label></li>
-<li><input type="checkbox" id="r8"><label for="r8"><b>Bandas</b> con tu hermandad desde el 9 de diciembre.</label></li>
-<li><input type="checkbox" id="r9"><label for="r9"><b>Un segundo personaje:</b> los desafíos de clase de Legacy solo se completan con varias clases.</label></li>
-</ul>
-<div class="tip"><b>Ahorra para consumibles.</b> En bandas necesitarás pociones, elixires y comida. Ten oro de reserva o una profesión que los fabrique.</div>
-</section>
-
-<!-- 15 -->
-<section id="consejos" data-title="Consejos para nuevos">
-<h2><span class="n">28</span>Consejos para nuevos jugadores</h2>
-<ol>
-<li><b>No corras.</b> Forever es lento a propósito; disfruta las zonas.</li>
-<li><b>Lee las misiones</b> o usa Questie: los objetivos no siempre están marcados.</li>
-<li><b>Agrúpate</b> para misiones de élite y mazmorras. Mucha gente se hace amiga así.</li>
-<li><b>No ataques a todo:</b> los grupos de enemigos te pueden matar. Lucha con uno o dos a la vez.</li>
-<li><b>Huye a tiempo:</b> si el combate va mal, corre hacia donde vienes, que ya está limpio.</li>
-<li><b>Repara el equipo</b> en los vendedores con el icono del yunque.</li>
-<li><b>Compra bolsas</b> en cuanto puedas. Es la mejor inversión temprana.</li>
-<li><b>Únete a una hermandad</b> antes del 40: ayuda, bandas y consejos.</li>
-<li><b>Haz las misiones de clase</b> (armas, mascotas, habilidades especiales).</li>
-<li><b>Protege la cuenta:</b> activa el autenticador de Battle.net y no hagas clic en enlaces de «oro gratis».</li>
-</ol>
-<h3>Errores comunes de jugadores nuevos</h3>
+<section id="addons" data-title="Addons e interfaz">
+<h2><span class="n">29</span>Addons e interfaz</h2>
+<p class="intro">Instálalos con CurseForge o WowUp y elige la versión de Forever. Las versiones para Forever aún se están actualizando, así que comprueba la compatibilidad.</p>
 <div class="tbl"><table>
-<thead><tr><th>Error</th><th>Qué hacer</th></tr></thead>
+<thead><tr><th>Addon</th><th>Para qué</th><th>¿Necesario?</th></tr></thead>
 <tbody>
-<tr><td>No visitar al instructor de clase</td><td>Ve cada 2 niveles. Sin hechizos nuevos, todo se vuelve más difícil.</td></tr>
-<tr><td>Vender todo al vendedor</td><td>Tela, mineral, hierbas y cuero valen más en la subasta.</td></tr>
-<tr><td>Gastar el oro antes del 40</td><td>Ahorra para la montura y la doble especialización (~150 o).</td></tr>
-<tr><td>Ignorar el equipo verde</td><td>Compara siempre: un objeto mejor de tu nivel se nota mucho.</td></tr>
-<tr><td>Luchar contra enemigos naranjas o rojos</td><td>Sube en enemigos amarillos y verdes.</td></tr>
-<tr><td>Resucitar siempre con el Ángel</td><td>Corre hasta tu cadáver: es gratis y sin debilidad.</td></tr>
-<tr><td>Atacar antes que el tanque</td><td>Espera 2–3 segundos y ataca la calavera.</td></tr>
-<tr><td>Pedir «necesidad» en todo</td><td>Solo en lo que tu clase va a usar ahora.</td></tr>
-<tr><td>Llenar las barras de habilidades sin orden</td><td>Pon lo que más usas en las teclas 1–5.</td></tr>
-<tr><td>Jugar solo todo el tiempo</td><td>Agrúpate y únete a una hermandad: se aprende y se sube más rápido.</td></tr>
+<tr><td><b>Questie</b></td><td>Objetivos, PNJ y misiones disponibles en el mapa</td><td>Útil, ya no obligatorio: la interfaz mejorada incluye objetivos</td></tr>
+<tr><td><b>Leatrix Plus</b></td><td>Calidad de vida general sin recargar la interfaz</td><td>Sí</td></tr>
+<tr><td><b>Baganator</b> / Bagnon</td><td>Bolsas unificadas y ordenadas</td><td>Sí</td></tr>
+<tr><td><b>Leatrix Maps</b></td><td>Mapa del mundo mejorado</td><td>Recomendado</td></tr>
+<tr><td><b>TomTom</b></td><td>Coordenadas y flecha de navegación</td><td>Recomendado</td></tr>
+<tr><td><b>What's Training?</b></td><td>Qué hechizos y recetas te faltan</td><td>Recomendado</td></tr>
+<tr><td><b>Details!</b></td><td>Medidor de daño y sanación</td><td>Para mazmorras y bandas</td></tr>
+<tr><td><b>EllesmereUI</b> / MelloUI</td><td>Interfaz completa</td><td>Opcional (elige solo una)</td></tr>
+<tr><td><b>RestedXP</b></td><td>Rutas guiadas de subida</td><td>Opcional; no todo es gratis</td></tr>
 </tbody></table></div>
+<p><b>Pack mínimo:</b> Questie + Leatrix Plus + Baganator. Añade Details! al entrar en mazmorras.</p>
 </section>
 
-<!-- seguridad -->
-<section id="seguridad" data-title="Seguridad">
-<h2><span class="n">29</span>Seguridad de la cuenta</h2>
-<h3>Protégete</h3>
-<ul>
-<li>Activa el <b>autenticador de Battle.net</b> en la app móvil.</li>
-<li>Usa una contraseña única que no uses en otro sitio.</li>
-<li>Blizzard <b>nunca</b> te pedirá la contraseña por susurro, correo del juego ni Discord.</li>
-<li>Descarga los addons solo de CurseForge, WowUp o GitHub del autor.</li>
-</ul>
-<h3>Estafas típicas</h3>
-<div class="tbl"><table>
-<thead><tr><th>Estafa</th><th>Cómo reconocerla</th></tr></thead>
-<tbody>
-<tr><td>Falso «Game Master»</td><td>Te susurra diciendo que tu cuenta está en riesgo y te manda a un enlace. Los GM reales no hacen eso.</td></tr>
-<tr><td>Montura o regalo gratis</td><td>Enlace a una web que imita la de Battle.net para robarte la cuenta.</td></tr>
-<tr><td>Cambio de objetos en el comercio</td><td>Mira siempre la ventana de comercio antes de aceptar: cambian el objeto o la cantidad de oro en el último momento.</td></tr>
-<tr><td>Venta de oro o subida de nivel</td><td>Va contra las normas y suele acabar en robo de cuenta o suspensión.</td></tr>
-<tr><td>«Te pago luego»</td><td>Pide el pago o la mitad por adelantado, o usa la ventana de comercio.</td></tr>
-</tbody></table></div>
-<h3>Ignorar y denunciar</h3>
-<ul>
-<li><span class="mono">/ignore Nombre</span>: dejas de ver sus mensajes.</li>
-<li>Clic derecho en el nombre o en el mensaje del chat → <b>Denunciar</b> (spam, lenguaje ofensivo, trampas).</li>
-</ul>
-</section>
-
-<!-- 16 -->
 <section id="glosario" data-title="Glosario">
 <h2><span class="n">30</span>Glosario</h2>
 <dl class="gloss">
@@ -1448,7 +1549,6 @@ flowchart LR
 </dl>
 </section>
 
-<!-- 17 -->
 <section id="faq" data-title="Preguntas frecuentes">
 <h2><span class="n">31</span>Preguntas frecuentes</h2>
 <details><summary>¿Necesito comprar algo aparte de la suscripción?</summary><p>No. Forever está incluido. Solo la raza Skyborne necesita el Heroic Pack o una edición superior.</p></details>
@@ -1459,6 +1559,8 @@ flowchart LR
 <details><summary>¿Qué clase es la mejor?</summary><p>Ninguna de forma absoluta. Para empezar, el cazador es la apuesta más segura. Para encontrar grupo siempre, tanque o sanador.</p></details>
 <details><summary>¿Qué versión de los addons descargo?</summary><p>Siempre la de Forever. No todos los addons tienen versión todavía.</p></details>
 </section>
+<nav class="pn" aria-label="Más vistas"><a href="#jcj"><small>Anterior</small>PvP</a></nav>
+</div>
 
 <p class="nomatch" id="nomatch">No hay resultados para esa búsqueda.</p>
 
@@ -1534,32 +1636,77 @@ flowchart LR
 <p>Guía no oficial, sin relación con Blizzard Entertainment. World of Warcraft es una marca de Blizzard.</p>
 </footer>
 </main>
-<a href="#content" class="top" aria-label="Volver arriba">↑</a>
-</div>
+<button type="button" class="top" id="toTop" aria-label="Volver arriba">↑</button>
 
 <script>
 (function(){
   var sections=[].slice.call(document.querySelectorAll('main section'));
-  var list=document.getElementById('tocList'), jump=document.getElementById('jump');
-  sections.forEach(function(s,i){
-    var t=s.dataset.title;
-    var li=document.createElement('li'), a=document.createElement('a');
-    a.href='#'+s.id; a.textContent=t; li.appendChild(a); list.appendChild(li);
-    var o=document.createElement('option'); o.value=s.id; o.textContent=(i+1)+'. '+t; jump.appendChild(o);
-  });
-  jump.addEventListener('change',function(){document.getElementById(jump.value).scrollIntoView();});
-  var links=[].slice.call(list.querySelectorAll('a'));
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-      links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)});
-      jump.value=e.target.id;}})},{rootMargin:'-20% 0px -70% 0px'});
-    sections.forEach(function(s){io.observe(s)});
+  var main=document.getElementById('content'), views=[].slice.call(document.querySelectorAll('.view'));
+  var navLinks=[].slice.call(document.querySelectorAll('#vnav a'));
+  // Enrutado: el hash puede ser una vista (#mundo) o una sección (#calculadora); sin hash, la portada
+  function showView(v){
+    views.forEach(function(x){x.classList.toggle('on',x===v)});
+    navLinks.forEach(function(a){if(a.getAttribute('href')==='#'+v.dataset.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   }
+  function route(first){
+    var how=first===true?{behavior:'instant'}:undefined;
+    var h=decodeURIComponent(location.hash.slice(1))||'inicio';
+    var v=views.filter(function(x){return x.dataset.view===h})[0], t=null;
+    if(!v){t=document.getElementById(h); if(t&&!t.closest('.view')){t.scrollIntoView(how);return} v=t?t.closest('.view'):views[0]}
+    if(q.value){q.value='';search()}
+    showView(v);
+    if(t){var d=t.tagName==='DETAILS'?t:t.closest('details'); if(d)d.open=true; t.scrollIntoView(how)} else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  document.getElementById('toTop').addEventListener('click',function(){window.scrollTo(0,0)});
+  // Portada: aviso de bandas según la fecha del visitante
+  (function(){
+    var open=new Date(2026,11,9), now=new Date(), e=document.getElementById('evt'); if(!e)return;
+    var p=e.querySelector('p');
+    if(now>=open){p.innerHTML='<b>Bandas abiertas desde el 9 de diciembre:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). <a href="#bandas">Ver bandas</a>'}
+    else{var d=Math.ceil((open-now)/864e5); p.innerHTML='<b>Faltan '+d+(d===1?' día':' días')+' para las bandas</b> (9 de diciembre): Barrow Deeps, Hyjal Summit y Guarida de Onyxia. <a href="#bandas">Ver bandas</a>'}
+  })();
+  // Portada: tarjetas de clase y test
+  var CL=[
+    {id:'warrior',n:'Guerrero',r:'Tanque · Daño cuerpo a cuerpo',d:3},
+    {id:'paladin',n:'Paladín',r:'Tanque · Sanador · Daño',d:2},
+    {id:'hunter',n:'Cazador',r:'Daño a distancia',d:1},
+    {id:'rogue',n:'Pícaro',r:'Daño cuerpo a cuerpo',d:2},
+    {id:'priest',n:'Sacerdote',r:'Sanador · Daño (Sombra)',d:2},
+    {id:'shaman',n:'Chamán',r:'Sanador · Daño',d:2},
+    {id:'mage',n:'Mago',r:'Daño a distancia',d:1},
+    {id:'warlock',n:'Brujo',r:'Daño a distancia',d:2},
+    {id:'druid',n:'Druida',r:'Tanque · Sanador · Daño',d:3}];
+  function openClass(i){location.hash='#clases'; setTimeout(function(){pick(i,true)},0)}
+  var cc=document.getElementById('ccards');
+  CL.forEach(function(c,i){
+    var b=document.createElement('button'); b.type='button'; b.className='ccard'; b.style.setProperty('--cc','var(--c-'+c.id+')');
+    b.innerHTML='<b>'+c.n+'</b><span>'+c.r+'</span><span class="pips" aria-label="Dificultad '+c.d+' de 3">Dificultad <i class="'+(c.d>=1?'on':'')+'"></i><i class="'+(c.d>=2?'on':'')+'"></i><i class="'+(c.d>=3?'on':'')+'"></i></span>';
+    b.addEventListener('click',function(){openClass(i)}); cc.appendChild(b);
+  });
+  // Puntos del test, sacados de la tabla «¿Qué clase elijo?» y de las fichas de clase
+  var SC={rol:{tanque:{warrior:3,paladin:2,druid:2},sanador:{priest:3,shaman:2,paladin:1,druid:1},dano:{rogue:2,mage:2,warlock:2,hunter:2,warrior:1},todo:{paladin:3,druid:3,shaman:2}},
+    dist:{cerca:{warrior:2,rogue:2,paladin:2,shaman:1,druid:1},lejos:{hunter:2,mage:2,warlock:2,priest:2,shaman:1,druid:1}},
+    solo:{solo:{hunter:3,warlock:2,paladin:1,druid:1,mage:1},grupo:{warrior:2,priest:2,mage:1,rogue:1,paladin:1,shaman:1}},
+    dif:{facil:{hunter:2,mage:1,warlock:1,paladin:1},media:{rogue:1,priest:1,shaman:1,warlock:1,paladin:1},reto:{warrior:2,druid:2,rogue:1}}};
+  var ans={}, qres=document.getElementById('qres');
+  document.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
+    ans[b.dataset.q]=b.dataset.a;
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    if(Object.keys(ans).length<4){qres.innerHTML='<p>Te faltan '+(4-Object.keys(ans).length)+' respuestas.</p>';return}
+    var pts=CL.map(function(c){var t=0;for(var k in ans)t+=(SC[k][ans[k]][c.id]||0);return t});
+    var order=CL.map(function(c,i){return i}).sort(function(a,z){return pts[z]-pts[a]||a-z});
+    var w=CL[order[0]], s2=CL[order[1]];
+    qres.className='qres done'; qres.style.setProperty('--cc','var(--c-'+w.id+')');
+    qres.innerHTML='<p>Tu clase:</p><b class="cn">'+w.n+'</b><p>'+w.r+'. También te puede gustar: <b>'+s2.n+'</b>.</p><button type="button" class="btn pri">Ver la guía del '+w.n.toLowerCase()+'</button>';
+    qres.querySelector('button').addEventListener('click',function(){openClass(order[0])});
+  })});
   // Búsqueda: oculta secciones sin coincidencias y, dentro de las tablas, las filas que no coinciden.
   var q=document.getElementById('q'), nomatch=document.getElementById('nomatch');
   var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
-  q.addEventListener('input',function(){
+  function search(){
     var term=norm(q.value.trim()), any=false;
+    main.classList.toggle('searching',!!term);
     sections.forEach(function(s){
       var rows=[].filter.call(s.querySelectorAll('tbody tr'),function(r){return !r.closest('table').querySelector('[rowspan]')}); // filas con rowspan se desalinean si se ocultan sueltas
       rows.forEach(function(r){r.classList.toggle('hidden-by-search',!!term&&norm(r.textContent).indexOf(term)<0)});
@@ -1571,7 +1718,9 @@ flowchart LR
       s.classList.toggle('hidden-by-search',!hit); if(hit)any=true;
     });
     nomatch.style.display=any?'none':'block';
-  });
+    if(!term)showView(views.filter(function(x){return x.classList.contains('on')})[0]||views[0]);
+  }
+  q.addEventListener('input',search);
   // Pestañas de facción
   var btns=document.querySelectorAll('.tabs button[data-fac]');
   btns.forEach(function(b){b.addEventListener('click',function(){
@@ -1591,6 +1740,7 @@ flowchart LR
   cls.forEach(function(d,i){
     var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false');
     b.textContent=d.querySelector('summary').textContent.split(' ·')[0];
+    var col='var(--c-'+CL[i].id+')'; b.style.setProperty('--cc',col); d.style.setProperty('--cc',col);
     b.addEventListener('click',function(){pick(i,true)}); picker.appendChild(b);
   });
   try{var c=parseInt(localStorage.getItem('wf-cls'),10); if(c>=0&&c<cls.length)pick(c,false);}catch(e){}
@@ -1710,7 +1860,7 @@ flowchart LR
         el.appendChild(g); box.appendChild(el);
       });
     }
-    function pick(i){ci=i; [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
+    function pick(i){ci=i; box.style.setProperty('--cc','var(--c-'+D.classes[i].id+')'); [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
     modeB.addEventListener('click',function(){removing=!removing; modeB.setAttribute('aria-pressed',String(removing))});
     document.getElementById('tcReset').addEventListener('click',function(){load0(); save(); render()});
     document.getElementById('tcCopy').addEventListener('click',function(){
@@ -1721,7 +1871,7 @@ flowchart LR
     });
     fetch('talents.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
       D=d; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
-      d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
+      d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.style.setProperty('--cc','var(--c-'+c.id+')');b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
       var s=0; try{s=parseInt(localStorage.getItem('wf-tc-class'),10)||0}catch(e){} pick(s>=0&&s<d.classes.length?s:0);
     }).catch(function(){sum.textContent='No se pudieron cargar los talentos. Recarga la página.'});
   })();
@@ -1730,5 +1880,14 @@ flowchart LR
     try{c.checked=localStorage.getItem('wf-'+c.id)==='1'}catch(e){}
     c.addEventListener('change',function(){try{localStorage.setItem('wf-'+c.id,c.checked?'1':'0')}catch(e){}});
   });
+  // Barras de progreso de las listas marcables
+  ['hitos','prep','rutina'].forEach(function(id){
+    var ul=document.getElementById(id); if(!ul)return;
+    var p=document.createElement('div'); p.className='prog'; p.innerHTML='<span></span><div class="bar"><i></i></div>'; ul.parentNode.insertBefore(p,ul);
+    var boxes=ul.querySelectorAll('input');
+    function upd(){var n=[].filter.call(boxes,function(c){return c.checked}).length; p.firstChild.textContent=n+'/'+boxes.length+' completado'; p.querySelector('i').style.width=(100*n/boxes.length)+'%'}
+    boxes.forEach(function(c){c.addEventListener('change',upd)}); upd();
+  });
+  route(true);
 })();
 </script>

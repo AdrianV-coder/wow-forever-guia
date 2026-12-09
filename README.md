@@ -9,9 +9,9 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 
 | Archivo | Qué es |
 |---------|--------|
-| `index.html` | La guía entera (HTML, CSS y JS en línea). Única fuente de la página. |
+| `index.html` | La guía entera (HTML, CSS y JS en línea). Única fuente de la página. Portada y 7 vistas por hash (`#empezar`, `#personaje`, `#mundo`, `#contenido`, `#economia`, `#jcj`, `#comunidad`); el hash de una sección (`#calculadora`) abre su vista. |
 | `talents.json` | Talentos de las 9 clases para la calculadora. |
-| `scripts/build-pages.sh` | Genera `_site/` para GitHub Pages (añade doctype, charset, viewport y Mermaid). |
+| `scripts/build-pages.sh` | Genera `_site/` para GitHub Pages (añade doctype, charset y viewport). |
 | `scripts/update-talents.py` | Regenera `talents.json` desde talentsforever.com. |
 | `.github/workflows/pages.yml` | Publica la web en GitHub Pages en cada push a `main`. |
 
