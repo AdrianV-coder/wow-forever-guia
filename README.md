@@ -16,6 +16,7 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 | `scripts/update-talents.py` | Regenera `talents.json` desde talentsforever.com. |
 | `scripts/build-icons.py` | Descarga los iconos de wow.zamimg.com y genera `talent-icons.webp` y `scripts/talent-icons.json`. |
 | `scripts/talent-names-es.json` | Traducción propia de los nombres de talentos y árboles (inglés → español). |
+| `scripts/talent-desc-es.json` | Traducción propia de las descripciones: frase en inglés con huecos `{0}`, `{1}`… → frase en español con los mismos huecos. |
 | `.github/workflows/pages.yml` | Publica la web en GitHub Pages en cada push a `main`. |
 
 ## Cómo trabajar
@@ -25,7 +26,7 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 3. Haz push a `main`: la web se publica sola.
 4. Vuelve a publicar el artifact de Claude con `index.html`, y `talents.json` y `talent-icons.webp` como archivos adjuntos.
 
-Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `python3 scripts/build-icons.py data.json` (necesita acceso a wow.zamimg.com) y después `python3 scripts/update-talents.py data.json`. Si un talento nuevo no tiene traducción, el script se para y dice cuál: añádelo a `scripts/talent-names-es.json`.
+Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `python3 scripts/build-icons.py data.json` (necesita acceso a wow.zamimg.com) y después `python3 scripts/update-talents.py data.json`. Si un talento o una descripción nuevos no tienen traducción, el script se para y dice cuál: añádelo a `scripts/talent-names-es.json` o `scripts/talent-desc-es.json`.
 
 ## Mejoras
 
@@ -41,6 +42,8 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 8 | Atajos de teclado: `/` abre el buscador, `Esc` lo vacía | Toda la página | Hecho |
 | 9 | Nombres de talentos y árboles en español (traducción propia; el inglés sale al consultar cada talento) | Calculadora | Hecho |
 | 10 | Iconos del juego en cada talento y árbol | Calculadora | Hecho |
+| 11 | Descripciones de los talentos en español (traducción propia por plantillas: cada rango se rellena con sus números) | Calculadora | Hecho |
+| 12 | Copia de seguridad del progreso: exportar e importar todas las marcas y preferencias para usarlas en otro dispositivo | Portada («Tu progreso») | Hecho |
 
 ## Datos y fuentes
 

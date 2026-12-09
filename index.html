@@ -256,7 +256,11 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .tal.full{color:var(--ink);border-color:var(--cc,var(--gold));background:color-mix(in srgb,var(--cc,var(--gold)) 24%,var(--surface));box-shadow:0 0 10px -4px var(--cc,var(--gold))}
 .tal.q::before{content:"↓";position:absolute;top:2px;left:5px;font-size:11px;line-height:1;color:var(--muted)}
 .tcinfo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:15px;min-height:64px}
-.tcinfo p{margin:4px 0}
+.tcinfo p{margin:4px 0;white-space:pre-line}
+.backup{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.backup textarea{width:100%;min-height:70px;font:inherit;font-family:var(--f-mono);font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.backup .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.backup .msg{font-size:14px;color:var(--muted);margin:0}
 .check{list-style:none;padding:0}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .check input{margin-top:5px;accent-color:var(--gold);width:17px;height:17px;flex:none}
@@ -331,6 +335,14 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="hsec quiz" id="test"><h2>¿Qué clase es para ti?</h2><p class="intro">Responde 4 preguntas y te recomiendo una clase.</p><div class="qq"><p><b>1.</b> ¿Qué quieres hacer en un grupo?</p><div class="opts" role="group" aria-label="¿Qué quieres hacer en un grupo?"><button type="button" data-q="rol" data-a="tanque" aria-pressed="false">Aguantar los golpes</button><button type="button" data-q="rol" data-a="sanador" aria-pressed="false">Curar</button><button type="button" data-q="rol" data-a="dano" aria-pressed="false">Hacer daño</button><button type="button" data-q="rol" data-a="todo" aria-pressed="false">Un poco de todo</button></div></div><div class="qq"><p><b>2.</b> ¿Cerca o a distancia?</p><div class="opts" role="group" aria-label="¿Cerca o a distancia?"><button type="button" data-q="dist" data-a="cerca" aria-pressed="false">Cuerpo a cuerpo</button><button type="button" data-q="dist" data-a="lejos" aria-pressed="false">A distancia o con hechizos</button></div></div><div class="qq"><p><b>3.</b> ¿Cómo vas a jugar?</p><div class="opts" role="group" aria-label="¿Cómo vas a jugar?"><button type="button" data-q="solo" data-a="solo" aria-pressed="false">Sobre todo solo</button><button type="button" data-q="solo" data-a="grupo" aria-pressed="false">Sobre todo en grupo</button></div></div><div class="qq"><p><b>4.</b> ¿Cuánta dificultad buscas?</p><div class="opts" role="group" aria-label="¿Cuánta dificultad buscas?"><button type="button" data-q="dif" data-a="facil" aria-pressed="false">Fácil</button><button type="button" data-q="dif" data-a="media" aria-pressed="false">Normal</button><button type="button" data-q="dif" data-a="reto" aria-pressed="false">Un reto</button></div></div><div class="qres" id="qres" aria-live="polite"><p>Responde las 4 preguntas para ver tu clase.</p></div></div>
 
 <div class="hsec"><h2>Herramientas</h2><div class="tgrid"><a class="tcard" href="#calculadora"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Calculadora de talentos</b><span>Monta tu build de las 9 clases</span></a><a class="tcard" href="#subir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Mi nivel</b><span>Qué zonas y mazmorras te tocan</span></a><a class="tcard" href="#oro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Calculadora de oro</b><span>Cuánto te falta para la montura</span></a><a class="tcard" href="#macros"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Macros</b><span>Listas para copiar, ES o EN</span></a><a class="tcard" href="#mascotas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg><b>Mascotas</b><span>Las mejores, con coordenadas</span></a></div></div>
+
+<div class="hsec" id="copia"><h2>Tu progreso</h2><p class="intro">Tus marcas (hitos, zonas, jefes, listas), tu personaje, tus builds y tus preferencias se guardan solo en este navegador. Para pasarlos a otro ordenador o al móvil, copia la copia de seguridad y pégala allí.</p>
+<div class="backup">
+  <div class="row"><button type="button" class="btn pri" id="bkCopy">Copiar copia de seguridad</button><span class="msg" id="bkInfo" aria-live="polite"></span></div>
+  <label for="bkIn" class="msg">Pega aquí una copia de seguridad para restaurarla:</label>
+  <textarea id="bkIn" placeholder="WFG1:…"></textarea>
+  <div class="row"><button type="button" class="btn sec" id="bkLoad">Restaurar</button><button type="button" class="btn sec" id="bkSure" hidden>Sí, sustituir mi progreso</button></div>
+</div></div>
 
 <p class="note"><b>Sobre los datos.</b> Forever salió hace semanas. Lo marcado como <span class="chip c-unv">Sin confirmar</span> viene de guías de terceros que no coinciden entre sí o de la beta. Lo marcado como <span class="chip c-n">Original</span> es contenido del mundo base de Forever que aún no tiene guía específica. Comprueba precios y niveles en el juego.</p>
 </div>
@@ -874,7 +886,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="tcimport"><input id="tcIn" type="text" placeholder="Pega aquí el código de una build (WFT1:…)" aria-label="Código de build"><button type="button" class="live" id="tcLoad">Cargar build</button></div>
 <div id="tcTrees" class="tctrees"></div>
 <div id="tcInfo" class="tcinfo" aria-live="polite"><b>Pasa el ratón o pulsa un talento</b> para ver qué hace.</div>
-<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con sus arreglos. <b>Nombres traducidos por esta guía</b>: pueden no coincidir con el cliente en español (el nombre en inglés sale al consultar cada talento). Las descripciones siguen en inglés, como en la fuente. Iconos © Blizzard Entertainment. «Copiar código» y «Cargar build» sirven para compartir builds con tus amigos. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
+<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con sus arreglos. <b>Nombres traducidos por esta guía</b>: pueden no coincidir con el cliente en español (el nombre en inglés sale al consultar cada talento). Las descripciones también están traducidas por la guía a partir de la fuente. Iconos © Blizzard Entertainment. «Copiar código» y «Cargar build» sirven para compartir builds con tus amigos. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
 </section>
 
 <section id="mascotas" data-title="Mascotas del cazador">
@@ -1660,6 +1672,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v16:</b> descripciones de los talentos en español y copia de seguridad del progreso.</li>
 <li><b>v15:</b> talentos con iconos y nombres en español, código para compartir builds, mapa de niveles y atajos de teclado.</li>
 <li><b>v14:</b> explorador de bandas con jefes, parches de diciembre, «Mi personaje» y tema claro/oscuro en la web.</li>
 <li><b>v13:</b> rediseño oscuro con portada, vistas y test de clase.</li>
@@ -2108,6 +2121,29 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       root.setAttribute('data-theme',nx); try{localStorage.setItem('wf-theme',nx)}catch(e){}
     });
   }
+  // Copia de seguridad del progreso: todas las claves wf-* de este navegador en un texto
+  (function(){
+    var info=document.getElementById('bkInfo'), inp=document.getElementById('bkIn'), sure=document.getElementById('bkSure'), pending=null;
+    function dump(){var o={}; try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(/^wf-/.test(k))o[k]=localStorage.getItem(k)}}catch(e){} return o}
+    function enc(o){return 'WFG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+    function dec(t){var m=t.trim().match(/^WFG1:([A-Za-z0-9+\/=]+)$/); if(!m)throw 0; var o=JSON.parse(decodeURIComponent(escape(atob(m[1])))); if(!o||typeof o!=='object')throw 0; return o}
+    document.getElementById('bkCopy').addEventListener('click',function(){
+      var o=dump(), n=Object.keys(o).length, code=enc(o);
+      if(!n){info.textContent='Aún no hay nada guardado en este navegador.';return}
+      var fail=function(){inp.value=code; inp.select(); info.textContent='Copia el texto del recuadro ('+n+' datos).'};
+      try{navigator.clipboard.writeText(code).then(function(){info.textContent='Copiada ('+n+' datos). Pégala en el otro dispositivo.'},fail)}catch(e){fail()}
+    });
+    document.getElementById('bkLoad').addEventListener('click',function(){
+      try{pending=dec(inp.value)}catch(e){pending=null; info.textContent='Ese texto no es una copia de seguridad válida (debe empezar por WFG1:).'; sure.hidden=true; return}
+      var keys=Object.keys(pending).filter(function(k){return /^wf-/.test(k)}); // solo claves de la guía
+      info.textContent='La copia tiene '+keys.length+' datos y sustituirá tu progreso actual en este navegador.'; sure.hidden=false;
+    });
+    sure.addEventListener('click',function(){
+      if(!pending)return;
+      try{Object.keys(dump()).forEach(function(k){localStorage.removeItem(k)}); Object.keys(pending).forEach(function(k){if(/^wf-/.test(k))localStorage.setItem(k,String(pending[k]))}); location.reload()}
+      catch(e){info.textContent='No se pudo guardar en este navegador (puede que tenga el almacenamiento bloqueado).'}
+    });
+  })();
   route(true);
 })();
 </script>
