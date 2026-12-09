@@ -10,9 +10,12 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 | Archivo | Qué es |
 |---------|--------|
 | `index.html` | La guía entera (HTML, CSS y JS en línea). Única fuente de la página. Portada y 7 vistas por hash (`#empezar`, `#personaje`, `#mundo`, `#contenido`, `#economia`, `#jcj`, `#comunidad`); el hash de una sección (`#calculadora`) abre su vista. |
-| `talents.json` | Talentos de las 9 clases para la calculadora. |
+| `talents.json` | Talentos de las 9 clases para la calculadora (nombres en español, original en inglés e icono). |
+| `talent-icons.webp` | Iconos de los talentos en una sola imagen. |
 | `scripts/build-pages.sh` | Genera `_site/` para GitHub Pages (añade doctype, charset y viewport). |
 | `scripts/update-talents.py` | Regenera `talents.json` desde talentsforever.com. |
+| `scripts/build-icons.py` | Descarga los iconos de wow.zamimg.com y genera `talent-icons.webp` y `scripts/talent-icons.json`. |
+| `scripts/talent-names-es.json` | Traducción propia de los nombres de talentos y árboles (inglés → español). |
 | `.github/workflows/pages.yml` | Publica la web en GitHub Pages en cada push a `main`. |
 
 ## Cómo trabajar
@@ -20,9 +23,9 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 1. Edita `index.html`.
 2. Prueba en local: `./scripts/build-pages.sh` y sirve la carpeta (`cd _site && python3 -m http.server`). La calculadora necesita servidor: no carga abriendo el archivo directamente.
 3. Haz push a `main`: la web se publica sola.
-4. Vuelve a publicar el artifact de Claude con `index.html` y `talents.json` como archivo adjunto.
+4. Vuelve a publicar el artifact de Claude con `index.html`, y `talents.json` y `talent-icons.webp` como archivos adjuntos.
 
-Actualizar talentos: descarga https://talentsforever.com/data.json y ejecuta `python3 scripts/update-talents.py data.json`.
+Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `python3 scripts/build-icons.py data.json` (necesita acceso a wow.zamimg.com) y después `python3 scripts/update-talents.py data.json`. Si un talento nuevo no tiene traducción, el script se para y dice cuál: añádelo a `scripts/talent-names-es.json`.
 
 ## Mejoras
 
@@ -33,10 +36,15 @@ Actualizar talentos: descarga https://talentsforever.com/data.json y ejecuta `py
 | 3 | «Mi personaje»: clase, facción y nivel se aplican a toda la guía y muestran lo que te toca ahora | Portada | Hecho |
 | 4 | Interruptor de tema claro/oscuro (solo en la web; el visor de artifacts tiene el suyo) | Barra superior | Hecho |
 | 5 | Datos revisados a 9 de diciembre e historial de la guía | Portada y pie | Hecho |
+| 6 | Mapa de niveles: 41 zonas por continente, filtro por facción, resaltado según tu nivel y zonas completadas | Subir del 1 al 60 (`#mundo`) | Hecho |
+| 7 | Código de build para compartir: «Copiar código» y «Cargar build» en la calculadora | Calculadora | Hecho |
+| 8 | Atajos de teclado: `/` abre el buscador, `Esc` lo vacía | Toda la página | Hecho |
+| 9 | Nombres de talentos y árboles en español (traducción propia; el inglés sale al consultar cada talento) | Calculadora | Hecho |
+| 10 | Iconos del juego en cada talento y árbol | Calculadora | Hecho |
 
 ## Datos y fuentes
 
-- Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página).
+- Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página). Iconos © Blizzard Entertainment, descargados de wow.zamimg.com.
 - Mascotas del cazador: [guiahunterbm.com](https://guiahunterbm.com) (citado en la página).
 - Resto: guías de la comunidad y noticias de Blizzard, enlazadas al pie de la página.
 

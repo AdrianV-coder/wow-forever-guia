@@ -134,6 +134,22 @@ h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-weight:500
 .flow span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14.5px}
 .flow li:nth-child(5) span{border-color:var(--gold);color:var(--gold);font-weight:700}
 .flow li:not(:last-child)::after{content:"→";color:var(--gold)}
+.zfil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.zfil button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.zfil button[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan);background:var(--cyan-soft)}
+.zcont h4{font-family:var(--f-display);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-size:15px}
+.zmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.zt{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--zc);border-radius:9px;padding:8px 10px 10px;cursor:pointer;transition:opacity .2s,transform .2s,border-color .2s}
+.zt:hover{transform:translateY(-1px);border-color:var(--cyan);border-left-color:var(--zc)}
+.zt b{font-size:14.5px;line-height:1.2}
+.zt .lv{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.zt .zbar{position:relative;height:4px;background:var(--sunk);border-radius:2px;margin-top:2px}
+.zt .zbar i{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--zc)}
+.zt .chip{align-self:flex-start}
+.zt[aria-pressed="true"]{background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.zt[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:8px;color:var(--ok);font-weight:700}
+.zt.zin{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 22px -14px var(--gold)}
+.zmap.lvset .zt:not(.zin){opacity:.45}
 .rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .rtabs button{font:inherit;font-family:var(--f-display);font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .rtabs button[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan);background:var(--cyan-soft)}
@@ -224,13 +240,21 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .tctree h4{display:flex;justify-content:space-between;margin:0 0 8px;font-size:15px}
 .tctree h4 button{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
 .tcgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(7,auto);gap:5px}
-.tal{font:inherit;font-size:10.5px;line-height:1.15;min-height:52px;padding:4px 3px;border-radius:5px;border:1px solid var(--line);background:var(--sunk);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
+.tal{position:relative;font:inherit;font-size:10.5px;line-height:1.15;min-height:80px;padding:6px 3px 4px;border-radius:7px;border:1px solid var(--line);background:var(--sunk);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;overflow:hidden}
+.ic{--s:36px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:5px;background-image:url("talent-icons.webp");background-repeat:no-repeat;background-size:calc(var(--c,20)*var(--s)) auto;background-position:calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s));box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.tal .ic{position:relative}
+.tal:not(.avail):not(.part):not(.full) .ic{filter:grayscale(1) brightness(.75);opacity:.5}
+.tal.avail .ic{box-shadow:0 0 0 2px var(--ok)}
+.tal.part .ic,.tal.full .ic{box-shadow:0 0 0 2px var(--cc,var(--gold)),0 0 12px -2px var(--cc,var(--gold))}
+.tctree h4 .ic{--s:24px;vertical-align:middle;margin-right:6px}
+.tcimport{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.tcimport input{flex:1;min-width:0;font:inherit;font-family:var(--f-mono);font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .tal span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .tal b{font-family:var(--f-mono);font-size:11px;font-weight:500}
 .tal.avail{color:var(--ink);border-color:var(--ok)}
 .tal.part{color:var(--ink);border-color:var(--ok);background:var(--surface)}
 .tal.full{color:var(--ink);border-color:var(--cc,var(--gold));background:color-mix(in srgb,var(--cc,var(--gold)) 24%,var(--surface));box-shadow:0 0 10px -4px var(--cc,var(--gold))}
-.tal.q::before{content:"↓";font-size:10px;line-height:1}
+.tal.q::before{content:"↓";position:absolute;top:2px;left:5px;font-size:11px;line-height:1;color:var(--muted)}
 .tcinfo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:15px;min-height:64px}
 .tcinfo p{margin:4px 0}
 .check{list-style:none;padding:0}
@@ -268,7 +292,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <header class="topbar"><div class="tb-in">
   <a class="logo" href="#inicio"><svg viewBox="0 0 200 220" width="26" height="28" fill="none" stroke="currentColor" stroke-width="14" aria-hidden="true"><path d="M100 14 180 44v58c0 52-37 86-80 104C57 188 20 154 20 102V44z"/><path d="M62 70l38 92 38-92"/></svg><span>WoW Forever<small>Guía</small></span></a>
   <nav class="vnav" id="vnav" aria-label="Secciones de la guía"><a href="#inicio">Inicio</a><a href="#empezar">Empezar</a><a href="#personaje">Clases</a><a href="#mundo">Subir</a><a href="#contenido">Mazmorras y bandas</a><a href="#economia">Economía</a><a href="#jcj">PvP</a><a href="#comunidad">Comunidad</a></nav>
-  <input id="q" type="search" placeholder="Buscar en la guía…" aria-label="Buscar en la guía">
+  <input id="q" type="search" placeholder="Buscar en la guía… ( / )" aria-label="Buscar en la guía">
   <button type="button" id="themeBtn" class="themeb" hidden aria-label="Cambiar tema claro u oscuro">◐</button>
 </div></header>
 <main id="content">
@@ -844,11 +868,13 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <span id="tcSum" class="tcsum" aria-live="polite">Cargando talentos…</span>
   <button type="button" class="live" id="tcMode" aria-pressed="false">Modo quitar</button>
   <button type="button" class="live" id="tcCopy">Copiar build</button>
+  <button type="button" class="live" id="tcCode">Copiar código</button>
   <button type="button" class="live" id="tcReset">Vaciar todo</button>
 </div>
+<div class="tcimport"><input id="tcIn" type="text" placeholder="Pega aquí el código de una build (WFT1:…)" aria-label="Código de build"><button type="button" class="live" id="tcLoad">Cargar build</button></div>
 <div id="tcTrees" class="tctrees"></div>
 <div id="tcInfo" class="tcinfo" aria-live="polite"><b>Pasa el ratón o pulsa un talento</b> para ver qué hace.</div>
-<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con los arreglos hasta noviembre de 2026; los nombres y textos de los talentos se muestran en inglés, como en la fuente. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
+<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con sus arreglos. <b>Nombres traducidos por esta guía</b>: pueden no coincidir con el cliente en español (el nombre en inglés sale al consultar cada talento). Las descripciones siguen en inglés, como en la fuente. Iconos © Blizzard Entertainment. «Copiar código» y «Cargar build» sirven para compartir builds con tus amigos. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
 </section>
 
 <section id="mascotas" data-title="Mascotas del cazador">
@@ -1023,6 +1049,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p class="intro">Ruta de zonas por facción. Escribe tu nivel para resaltar lo que te toca, aquí y en Mazmorras.</p>
 <div class="lvlbox"><label for="mylvl">Mi nivel</label><input id="mylvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"><span class="lvlmsg" aria-live="polite"></span></div>
 <p style="font-size:14px;color:var(--muted)"> Los rangos de las zonas <span class="chip c-n">Original</span> pueden variar, y las fuentes no siempre coinciden.</p>
+<h3>Mapa de niveles</h3>
+<p>Todas las zonas de la guía por continente y nivel. Pulsa una zona para marcarla como completada. Con «Mi nivel» se resaltan las que te tocan.</p>
+<div class="zfil" role="group" aria-label="Filtrar zonas"><button type="button" data-zf="t" aria-pressed="true">Todas</button><button type="button" data-zf="a" aria-pressed="false">Alianza</button><button type="button" data-zf="h" aria-pressed="false">Horda</button></div>
+<div id="zprog"></div>
+<div id="zmap"></div>
+<h3>Ruta por facción</h3>
 <div class="tabs" role="group" aria-label="Facción">
   <button type="button" class="a" aria-pressed="true" data-fac="a">Alianza</button>
   <button type="button" class="h" aria-pressed="false" data-fac="h">Horda</button>
@@ -1628,6 +1660,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v15:</b> talentos con iconos y nombres en español, código para compartir builds, mapa de niveles y atajos de teclado.</li>
 <li><b>v14:</b> explorador de bandas con jefes, parches de diciembre, «Mi personaje» y tema claro/oscuro en la web.</li>
 <li><b>v13:</b> rediseño oscuro con portada, vistas y test de clase.</li>
 <li><b>v12:</b> calculadora de talentos de las 9 clases y sección de mascotas del cazador.</li>
@@ -1822,6 +1855,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       var on=n>=1&&n<=60&&m&&n>=+m[1]&&n<=+m[2]; r.classList.toggle('inrange',!!on); if(on&&!r.closest('[hidden]'))c++;
     });
     lmsg.textContent=(n>=1&&n<=60)?c+' zonas y mazmorras para tu nivel':'';
+    updTiles();
     try{localStorage.setItem('wf-lvl',lvl.value)}catch(e){}
   }
   lvl.addEventListener('input',mark);
@@ -1901,8 +1935,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       pts[i][j]+=d; save(); render(); show(i,j);
     }
     function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function icon(n,cls){var g=D.icons||{cols:20}; return n<0?'':'<span class="ic'+(cls||'')+'" style="--x:'+(n%g.cols)+';--y:'+Math.floor(n/g.cols)+';--c:'+g.cols+'" aria-hidden="true"></span>'}
     function show(i,j){var t=D.classes[ci].trees[i].talents[j], r=pts[i][j];
-      var h='<p><b>'+esc(t.n)+'</b> · rango '+r+'/'+t.m+' · fila '+t.r+' (necesita '+(t.r-1)*5+' puntos en el árbol)'+(t.q?' · requiere <b>'+esc(t.q)+'</b> al máximo':'')+'</p>';
+      var h='<p>'+icon(t.i)+' <b>'+esc(t.n)+'</b> <span style="color:var(--muted)">('+esc(t.en)+')</span> · rango '+r+'/'+t.m+' · fila '+t.r+' (necesita '+(t.r-1)*5+' puntos en el árbol)'+(t.q?' · requiere <b>'+esc(t.q)+'</b> al máximo':'')+'</p>';
       if(r>0)h+='<p><b>Ahora:</b> '+esc(t.d[r-1])+'</p>';
       if(r<t.m)h+='<p><b>Siguiente rango:</b> '+esc(t.d[r])+'</p>';
       info.innerHTML=h}
@@ -1911,14 +1946,14 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       sum.textContent=c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+' · '+n+'/51 puntos · nivel requerido '+(n?n+9:'—');
       c.trees.forEach(function(tr,i){
         var el=document.createElement('div'); el.className='tctree';
-        el.innerHTML='<h4><span>'+esc(tr.name)+' · '+treeSum(i)+'</span><button type="button">Vaciar</button></h4>';
+        el.innerHTML='<h4><span>'+icon(tr.i)+esc(tr.name)+' · '+treeSum(i)+'</span><button type="button">Vaciar</button></h4>';
         el.querySelector('button').addEventListener('click',function(){pts[i]=pts[i].map(function(){return 0}); if(!valid())load0(); save(); render()});
         var g=document.createElement('div'); g.className='tcgrid';
         tr.talents.forEach(function(t,j){
           var b=document.createElement('button'); b.type='button'; var r=pts[i][j];
           b.className='tal'+(t.q?' q':'')+(r===t.m?' full':r>0?' part':canAdd(i,j)?' avail':'');
           b.style.gridRow=t.r; b.style.gridColumn=t.c;
-          b.innerHTML='<span lang="en">'+esc(t.n)+'</span><b>'+r+'/'+t.m+'</b>';
+          b.innerHTML=icon(t.i)+'<span lang="es">'+esc(t.n)+'</span><b>'+r+'/'+t.m+'</b>';
           b.setAttribute('aria-label',t.n+', rango '+r+' de '+t.m);
           b.addEventListener('click',function(){change(i,j,removing?-1:1)});
           b.addEventListener('contextmenu',function(e){e.preventDefault();change(i,j,-1)});
@@ -1937,8 +1972,28 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       var txt=lines.join('\n'), b=this;
       try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copiada';setTimeout(function(){b.textContent='Copiar build'},1500)},function(){info.innerHTML='<p><b>Copia este texto:</b></p><pre style="white-space:pre-wrap">'+esc(txt)+'</pre>'})}catch(e){info.innerHTML='<pre style="white-space:pre-wrap">'+esc(txt)+'</pre>'}
     });
+    // Código de build: WFT1:<clase>:<rangos árbol 1>-<árbol 2>-<árbol 3> (un dígito por talento, en el orden de los datos)
+    function buildCode(){return 'WFT1:'+D.classes[ci].id+':'+pts.map(function(a){return a.join('')}).join('-')}
+    document.getElementById('tcCode').addEventListener('click',function(){
+      var code=buildCode(), b=this;
+      var fail=function(){info.innerHTML='<p><b>Copia este código:</b></p><pre style="white-space:pre-wrap;user-select:all">'+esc(code)+'</pre>'};
+      try{navigator.clipboard.writeText(code).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1500)},fail)}catch(e){fail()}
+    });
+    document.getElementById('tcLoad').addEventListener('click',function(){
+      var raw=document.getElementById('tcIn').value.trim(), m=raw.match(/^WFT1:([a-z]+):([0-9]+(?:-[0-9]+)*)$/);
+      var err=function(t){info.innerHTML='<p><b>No se puede cargar:</b> '+t+'</p>'};
+      if(!m)return err('el código no tiene el formato WFT1:clase:rangos.');
+      var k=D.classes.findIndex(function(c){return c.id===m[1]}); if(k<0)return err('la clase «'+esc(m[1])+'» no existe.');
+      var c=D.classes[k], parts=m[2].split('-');
+      if(parts.length!==c.trees.length||parts.some(function(p,i){return p.length!==c.trees[i].talents.length}))return err('el código no corresponde a los talentos actuales de '+c.name+'.');
+      var np=parts.map(function(p){return p.split('').map(Number)});
+      if(np.some(function(a,i){return a.some(function(v,j){return v>c.trees[i].talents[j].m})}))return err('hay rangos por encima del máximo.');
+      var prev=ci; pick(k); var old=pts; pts=np;
+      if(!valid()){pts=old; render(); return err('la build no cumple las reglas (puntos por fila, flechas o más de 51 puntos).')}
+      save(); render(); info.innerHTML='<p><b>Build cargada:</b> '+c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+'.</p>';
+    });
     fetch('talents.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
-      D=d; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
+      D=d; D.icons={cols:d.iconCols||20}; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
       d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.style.setProperty('--cc','var(--c-'+c.id+')');b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
       var s=0; try{s=parseInt(localStorage.getItem('wf-tc-class'),10)||0}catch(e){} pick(s>=0&&s<d.classes.length?s:0);
     }).catch(function(){sum.textContent='No se pudieron cargar los talentos. Recarga la página.'});
@@ -1956,6 +2011,56 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     function upd(){var n=[].filter.call(boxes,function(c){return c.checked}).length; p.firstChild.textContent=n+'/'+boxes.length+' completado'; p.querySelector('i').style.width=(100*n/boxes.length)+'%'}
     boxes.forEach(function(c){c.addEventListener('change',upd)}); upd();
   });
+  // Mapa de niveles: [id, nombre, continente, mín, máx, facción a/h/n, etiqueta]
+  var ZONES=[
+    ['elwynn','Bosque de Elwynn','ek',1,10,'a'],['dunmorogh','Dun Morogh','ek',1,10,'a'],['tirisfal','Claros de Tirisfal','ek',1,10,'h'],
+    ['westfall','Páramos de Poniente','ek',10,20,'a'],['lochmodan','Loch Modan','ek',10,20,'a'],['silverpine','Bosque de Argénteos','ek',10,20,'h'],
+    ['redridge','Montañas Crestagrana','ek',15,25,'a'],['duskwood','Bosque del Ocaso','ek',18,30,'a'],['wetlands','Los Humedales','ek',20,30,'n','amp'],
+    ['hillsbrad','Laderas de Trabalomas','ek',20,30,'n'],['arathi','Tierras Altas de Arathi','ek',30,40,'n'],['stv','Vega de Tuercespina','ek',30,45,'n'],
+    ['badlands','Tierras Inhóspitas','ek',35,45,'n'],['swamp','Pantano de las Penas','ek',35,45,'n'],['riverglades','Riverglades','ek',36,44,'n','new'],
+    ['hinterlands','Tierras del Interior','ek',40,50,'n'],['searing','La Garganta de Fuego','ek',43,50,'n'],['blasted','Las Tierras Devastadas','ek',45,55,'n'],
+    ['burning','Estepas Ardientes','ek',50,58,'n'],['wpl','Tierras de la Peste del Oeste','ek',51,58,'n'],['epl','Tierras de la Peste del Este','ek',53,60,'n'],
+    ['teldrassil','Teldrassil','kal',1,10,'a'],['durotar','Durotar','kal',1,10,'h'],['mulgore','Mulgore','kal',1,10,'h'],
+    ['darkshore','Costa Oscura','kal',10,20,'a'],['barrens','Los Baldíos','kal',10,25,'h'],['stonetalon','Sierra Espolón','kal',15,27,'n'],
+    ['ashenvale','Vallefresno','kal',18,30,'n'],['needles','Las Mil Agujas','kal',25,35,'n'],['desolace','Desolace','kal',30,40,'n','amp'],
+    ['dustwallow','Marjal Revolcafango','kal',35,45,'n'],['shendralas',"Shen'dralas",'kal',38,53,'n','new'],['feralas','Feralas','kal',40,50,'n'],
+    ['tanaris','Tanaris','kal',40,50,'n'],['azshara','Azshara','kal',45,55,'n','amp'],['ungoro',"Cráter de Un'Goro",'kal',48,55,'n'],
+    ['felwood','Frondavil','kal',48,55,'n'],['winterspring','Cuna del Invierno','kal',53,60,'n'],['silithus','Silithus','kal',55,60,'n'],
+    ['hyjal','Monte Hyjal','kal',55,60,'n','new'],
+    ['zephras','Isla de Zephras','isla',1,12,'n','new']];
+  var CONT={ek:'Reinos del Este',kal:'Kalimdor',isla:'Isla de Zephras (Skyborne)'}, FC={a:'var(--alli)',h:'var(--horde)',n:'var(--muted)'};
+  var zmap=document.getElementById('zmap'), zprog=document.getElementById('zprog'), zf='t', ztiles=[];
+  Object.keys(CONT).forEach(function(k){
+    var box=document.createElement('div'); box.className='zcont'; box.innerHTML='<h4>'+CONT[k]+'</h4>';
+    var g=document.createElement('div'); g.className='zmap';
+    ZONES.filter(function(z){return z[2]===k}).sort(function(a,b){return a[3]-b[3]||a[4]-b[4]}).forEach(function(z){
+      var b=document.createElement('button'); b.type='button'; b.className='zt'; b.dataset.f=z[5]; b.dataset.min=z[3]; b.dataset.max=z[4];
+      b.style.setProperty('--zc',FC[z[5]]);
+      var tag=z[6]==='new'?'<span class="chip c-new">Nueva</span>':z[6]==='amp'?'<span class="chip c-new">Ampliada</span>':'';
+      b.innerHTML='<b>'+z[1]+'</b><span class="lv">Nivel '+z[3]+'–'+z[4]+(z[5]==='a'?' · Alianza':z[5]==='h'?' · Horda':'')+'</span>'+tag+'<span class="zbar"><i style="left:'+((z[3]-1)/60*100)+'%;width:'+((z[4]-z[3]+1)/60*100)+'%"></i></span>';
+      var key='wf-z-'+z[0], done=false; try{done=localStorage.getItem(key)==='1'}catch(e){}
+      b.setAttribute('aria-pressed',String(done));
+      b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); try{localStorage.setItem(key,on?'1':'0')}catch(e){} zcount()});
+      g.appendChild(b); ztiles.push(b);
+    });
+    box.appendChild(g); zmap.appendChild(box);
+  });
+  zprog.className='prog'; zprog.innerHTML='<span></span><div class="bar"><i></i></div>';
+  function zcount(){var n=ztiles.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length; zprog.firstChild.textContent=n+'/'+ztiles.length+' zonas completadas'; zprog.querySelector('i').style.width=(100*n/ztiles.length)+'%'}
+  function updTiles(){
+    if(!ztiles||!ztiles.length)return;
+    var n=parseInt(lvl.value,10), set=n>=1&&n<=60;
+    zmap.querySelectorAll('.zmap').forEach(function(g){g.classList.toggle('lvset',set)});
+    ztiles.forEach(function(b){b.classList.toggle('zin',set&&n>=+b.dataset.min&&n<=+b.dataset.max); b.hidden=(zf==='a'&&b.dataset.f==='h')||(zf==='h'&&b.dataset.f==='a')});
+  }
+  document.querySelectorAll('.zfil button').forEach(function(b){b.addEventListener('click',function(){zf=b.dataset.zf; document.querySelectorAll('.zfil button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))}); updTiles()})});
+  zcount(); updTiles();
+  // Atajos: «/» abre el buscador, Esc lo vacía
+  document.addEventListener('keydown',function(e){
+    var t=document.activeElement&&document.activeElement.tagName;
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(t||'')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus()}
+  });
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';search()}});
   // Explorador de bandas
   var rbtn=document.querySelectorAll('.rtabs button');
   function setRaid(k){rbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.raid===k))}); document.querySelectorAll('.raid').forEach(function(r){r.hidden=r.dataset.raid!==k}); try{localStorage.setItem('wf-raid',k)}catch(e){}}
