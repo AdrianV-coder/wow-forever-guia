@@ -24,6 +24,16 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 
 Actualizar talentos: descarga https://talentsforever.com/data.json y ejecuta `python3 scripts/update-talents.py data.json`.
 
+## Mejoras
+
+| # | Mejora | Dónde | Estado |
+|---|--------|-------|--------|
+| 1 | Explorador de bandas: ficha de Barrow Deeps, Hyjal Summit y Onyxia, con jefes marcables y barra de progreso | Bandas (`#contenido`) | Hecho |
+| 2 | Hotfixes del 1, 4 y 8 de diciembre, con notas en el cazador y sus mascotas | Últimos parches, Clases, Mascotas | Hecho |
+| 3 | «Mi personaje»: clase, facción y nivel se aplican a toda la guía y muestran lo que te toca ahora | Portada | Hecho |
+| 4 | Interruptor de tema claro/oscuro (solo en la web; el visor de artifacts tiene el suyo) | Barra superior | Hecho |
+| 5 | Datos revisados a 9 de diciembre e historial de la guía | Portada y pie | Hecho |
+
 ## Datos y fuentes
 
 - Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página).

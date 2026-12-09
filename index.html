@@ -134,6 +134,24 @@ h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-weight:500
 .flow span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14.5px}
 .flow li:nth-child(5) span{border-color:var(--gold);color:var(--gold);font-weight:700}
 .flow li:not(:last-child)::after{content:"→";color:var(--gold)}
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rtabs button{font:inherit;font-family:var(--f-display);font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.rtabs button[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan);background:var(--cyan-soft)}
+.raid{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);margin:8px 0 18px}
+.rfacts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.rfacts div{min-width:96px;padding:8px 12px;border-radius:10px;background:var(--sunk)}
+.rfacts b{display:block;font-family:var(--f-display);font-size:22px;color:var(--gold);line-height:1.1}
+.rfacts span{font-size:13px;color:var(--muted)}
+.mipj{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mipj label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.mipj select,.mipj input{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:150px}
+.mipj input{min-width:0;width:110px}
+.parati{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--cc,var(--gold));border-radius:12px;padding:14px 18px;background:color-mix(in srgb,var(--cc,var(--gold)) 8%,var(--panel))}
+.parati p{margin:4px 0;max-width:none}
+.parati h3{margin:10px 0 4px}
+.parati .pills{display:flex;flex-wrap:wrap;gap:6px}
+.parati .pills span{padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.themeb{flex:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--gold);font-size:18px;cursor:pointer}
 .prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:8px 0}
 .prog .bar{flex:1;max-width:300px;height:7px;background:var(--sunk);border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .3s}
@@ -251,6 +269,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <a class="logo" href="#inicio"><svg viewBox="0 0 200 220" width="26" height="28" fill="none" stroke="currentColor" stroke-width="14" aria-hidden="true"><path d="M100 14 180 44v58c0 52-37 86-80 104C57 188 20 154 20 102V44z"/><path d="M62 70l38 92 38-92"/></svg><span>WoW Forever<small>Guía</small></span></a>
   <nav class="vnav" id="vnav" aria-label="Secciones de la guía"><a href="#inicio">Inicio</a><a href="#empezar">Empezar</a><a href="#personaje">Clases</a><a href="#mundo">Subir</a><a href="#contenido">Mazmorras y bandas</a><a href="#economia">Economía</a><a href="#jcj">PvP</a><a href="#comunidad">Comunidad</a></nav>
   <input id="q" type="search" placeholder="Buscar en la guía…" aria-label="Buscar en la guía">
+  <button type="button" id="themeBtn" class="themeb" hidden aria-label="Cambiar tema claro u oscuro">◐</button>
 </div></header>
 <main id="content">
 <div class="view" id="v-inicio" data-view="inicio" data-label="Inicio">
@@ -265,10 +284,19 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     <div class="fact"><b>9</b><span>Clases · Skyborne nueva</span></div>
     <div class="fact"><b>9</b><span>Mazmorras nuevas</span></div>
     <div class="fact"><b>3</b><span>Bandas</span></div>
-    <div class="fact"><b>26 nov</b><span>Datos revisados</span></div>
+    <div class="fact"><b>9 dic</b><span>Datos revisados</span></div>
   </div>
 </div>
 <div class="evt" id="evt"><span class="pulse" aria-hidden="true"></span><p><b>Bandas el 9 de diciembre de 2026:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). <a href="#bandas">Ver bandas</a></p></div>
+
+<div class="hsec" id="mi-personaje"><h2>Mi personaje</h2><p class="intro">Dinos tu clase, facción y nivel y la guía se adapta: abre tu clase, tu ruta y lo que te toca ahora.</p>
+<div class="mipj">
+  <label>Clase<select id="pjCls"><option value="">Elige…</option><option value="0">Guerrero</option><option value="1">Paladín</option><option value="2">Cazador</option><option value="3">Pícaro</option><option value="4">Sacerdote</option><option value="5">Chamán</option><option value="6">Mago</option><option value="7">Brujo</option><option value="8">Druida</option></select></label>
+  <label>Facción<select id="pjFac"><option value="a">Alianza</option><option value="h">Horda</option></select></label>
+  <label>Nivel<input id="pjLvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"></label>
+</div>
+<div class="parati" id="parati" aria-live="polite"><p>Elige tu clase y tu nivel para ver qué te toca ahora.</p></div>
+</div>
 
 <div class="hsec"><h2>Empieza aquí</h2><p class="intro">¿Nunca has jugado? Sigue este orden. El resto, cuando lo necesites.</p><ol class="steps"><li><a href="#que-es">Qué es Forever</a></li><li><a href="#primeros-pasos">Primeros pasos</a></li><li><a href="#controles">Controles</a></li><li><a href="#combate">Combate básico</a></li><li><a href="#test">Elige clase</a></li><li><a href="#subir">Sube del 1 al 60</a></li></ol></div>
 
@@ -658,6 +686,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>Wowhead lo resume así: usa lo que esté disponible y renueva los efectos que se acaban.</p>
 <h4>Mascotas <span class="chip c-n">Original</span></h4>
 <ul>
+<li><b>Diciembre:</b> el cazador hace menos daño desde el 4 de diciembre (Disparo arcano, un 30 % menos) y sus mascotas aguantan más pero pegan menos desde el 8 (ver <a href="#mascotas">Mascotas del cazador</a>).</li>
 <li><b>Domesticar:</b> a nivel 10 haces la misión de clase y aprendes Domesticar bestia. Solo puedes domesticar bestias de tu nivel o inferior.</li>
 <li><b>Familias:</b> cada familia tiene un papel. Felinos y raptores para daño; jabalíes (con Carga) y osos o gorilas para aguantar golpes. Las guías hablan de <span class="mono">18</span> familias en Forever <span class="chip c-unv">Sin confirmar</span>.</li>
 <li><b>Habilidades:</b> la mascota aprende habilidades (Mordedura, Zarpa, Gruñido…) domesticando una bestia que ya las conozca y enseñándoselas con Adiestramiento de bestias. Elige siempre el rango más alto de su nivel.</li>
@@ -836,6 +865,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <tr><td class="lv">4</td><td><b>Escupetripas</b></td><td>Carroñero · 52</td><td>Este de Las Tierras Devastadas, de <span class="mono">59.4, 36.0</span> a <span class="mono">59.4, 46.6</span> (6–8 h)</td><td class="lv">1.2 s</td><td>Tanquear varios enemigos</td></tr>
 <tr><td class="lv">5</td><td><b>Melenaniebla</b> <span class="chip c-new">Solo Forever</span></td><td>Oso · 13</td><td>Isla de Zephras, bajo las Ruinas de Ban'Aethal: <span class="mono">60.0, 33.3</span> (15 min–1 h)</td><td class="lv">1.6 s</td><td>Subir en área (Flagelo)</td></tr>
 </tbody></table></div>
+<p class="note"><b>Cambios de diciembre.</b> Desde el 8 de diciembre las mascotas tienen un 25 % más de vida y hacen un 20 % menos de daño con el ataque automático, pero ya pueden hacer críticos cuerpo a cuerpo (antes tenían 0 %). El 4 de diciembre bajó el daño del cazador, sobre todo el de Disparo arcano (un 30 % menos).</p>
 <div class="tip"><b>Truco para raros.</b> Crea la macro <span class="mono">/tar Nombre</span> (por ejemplo <span class="mono">/tar Diente partido</span>) y púlsala mientras recorres los puntos: te avisa en cuanto está cerca.</div>
 <h3>Las 18 familias y su habilidad propia</h3>
 <p>La habilidad propia es exclusiva: solo la tiene esa familia. Si quieres, por ejemplo, Aullido furioso, necesitas un lobo.</p>
@@ -1228,6 +1258,34 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </tbody></table></div>
 <p class="note"><b>Nivel para empezar.</b> Las guías dicen desde el 48, el 50 o el 54. La banda es de nivel 60 y para 40 jugadores.</p>
 <div class="tip"><b>Consejo.</b> Empieza la cadena mientras subes por las Estepas Ardientes o Kargath. Para UBRS necesitas además el Sello de ascensión, que se consigue en LBRS.</div>
+<h3>Explorador de bandas</h3>
+<p>Elige una banda para ver su ficha y marca los jefes que vayas derrotando (se guarda en este navegador).</p>
+<div class="rtabs" role="group" aria-label="Banda">
+  <button type="button" data-raid="bd" aria-pressed="true">Barrow Deeps</button>
+  <button type="button" data-raid="hs" aria-pressed="false">Hyjal Summit</button>
+  <button type="button" data-raid="ony" aria-pressed="false">Guarida de Onyxia</button>
+</div>
+<div class="raid" data-raid="bd">
+  <div class="rfacts"><div><b>10</b><span>jugadores</span></div><div><b>8</b><span>jefes</span></div><div><b>60</b><span>nivel</span></div><div><b>No</b><span>necesita acceso</span></div></div>
+  <p>Los 5 primeros jefes están abiertos. Cada uno suelta un <b>fragmento del Broche de los Guardianes</b> (<em>Brooch of the Wardens</em>), que solo puede forjar quien tenga reputación suficiente con <b>The Watchers</b>. El broche abre la puerta de los 3 últimos jefes. El orden de los jefes aún no está confirmado.</p>
+  <ul class="check" id="rbd"><li><input type="checkbox" id="rbd1"><label for="rbd1">Chillhowl</label></li><li><input type="checkbox" id="rbd2"><label for="rbd2">Khalith the Dreadspinner</label></li><li><input type="checkbox" id="rbd3"><label for="rbd3">Amethrax</label></li><li><input type="checkbox" id="rbd4"><label for="rbd4">Ravus y Darlissa</label></li><li><input type="checkbox" id="rbd5"><label for="rbd5">Elder Tangleclaw</label></li><li><input type="checkbox" id="rbd6"><label for="rbd6">Well of Sorrow <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd7"><label for="rbd7">Del'lynar Songwood <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd8"><label for="rbd8">Sonya Darkhallow <span class="chip c-new">Tras la puerta</span> (probable jefe final)</label></li></ul>
+</div>
+<div class="raid" data-raid="hs" hidden>
+  <div class="rfacts"><div><b>20</b><span>jugadores</span></div><div><b>13</b><span>jefes</span></div><div><b>60</b><span>nivel</span></div><div><b>No</b><span>acceso anunciado</span></div></div>
+  <p class="note"><b>Sin confirmar.</b> La lista de jefes viene de datos minados y los nombres cambian de una guía a otra. Compruébalos en el juego.</p>
+  <ul>
+    <li><b>Botín oculto:</b> en Forever no se sabe qué suelta cada jefe hasta que alguien lo consigue.</li>
+    <li><b>Conjunto de tier 1:</b> se reparte entre las 3 bandas. La cabeza y el pecho caen en banda; el resto se fabrica.</li>
+    <li><b>Desencantar</b> equipo de Hyjal da <em>Malleable Essence of Nature</em>, que se usa en las piezas fabricadas.</li>
+    <li><b>Legendaria:</b> Blizzard ha anunciado <em>Taldramir, the Whispering Wood</em>; no está confirmado de qué banda sale.</li>
+  </ul>
+  <ul class="check" id="rhs"><li><input type="checkbox" id="rhs1"><label for="rhs1">Bandalar</label></li><li><input type="checkbox" id="rhs2"><label for="rhs2">Ancient of Decay</label></li><li><input type="checkbox" id="rhs3"><label for="rhs3">Time-Lost Battalion</label></li><li><input type="checkbox" id="rhs4"><label for="rhs4">Sylvestris Dusksong</label></li><li><input type="checkbox" id="rhs5"><label for="rhs5">Old Gloomlurker</label></li><li><input type="checkbox" id="rhs6"><label for="rhs6">Gharalis the Abyssal</label></li><li><input type="checkbox" id="rhs7"><label for="rhs7">Kathris the Haunted</label></li><li><input type="checkbox" id="rhs8"><label for="rhs8">Anara Chillwind</label></li><li><input type="checkbox" id="rhs9"><label for="rhs9">Elder Minderel</label></li><li><input type="checkbox" id="rhs10"><label for="rhs10">Tracker Stillwind</label></li><li><input type="checkbox" id="rhs11"><label for="rhs11">Council of Thorns</label></li><li><input type="checkbox" id="rhs12"><label for="rhs12">Nythus the Dreambound</label></li><li><input type="checkbox" id="rhs13"><label for="rhs13">The Wild King</label></li></ul>
+</div>
+<div class="raid" data-raid="ony" hidden>
+  <div class="rfacts"><div><b>40</b><span>jugadores</span></div><div><b>1</b><span>jefe</span></div><div><b>60</b><span>nivel</span></div><div><b>Sí</b><span>Amuleto de Fuego de Draco</span></div></div>
+  <p>Está en el Marjal Revolcafango. Cada jugador necesita el <b>Amuleto de Fuego de Draco</b> en las bolsas (cadena de acceso explicada más arriba).</p>
+  <ul class="check" id="rony"><li><input type="checkbox" id="rony1"><label for="rony1">Onyxia</label></li></ul>
+</div>
 <h3>Hoja de ruta</h3>
 <div class="tbl"><table>
 <thead><tr><th>Cuándo</th><th>Qué llega</th></tr></thead>
@@ -1239,7 +1297,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <tr><td class="lv">Primavera 2027</td><td>2 bandas, 2 mazmorras, zona jugable nueva con misiones, cadena de misiones legendaria y renovación del PvP</td></tr>
 <tr><td class="lv">Verano 2027</td><td>Banda icónica renovada, banda nueva, 2 mazmorras y novedades en profesiones y Legacy</td></tr>
 </tbody></table></div>
-<div class="tip"><b>Prepárate para el 9 de diciembre.</b> Sube a 60, consigue equipo de Blackmaw Hold y Shaper's Terrace, sube tus profesiones para tener pociones y comida, y únete a una hermandad. Barrow Deeps (10 jugadores) es la primera banda más accesible.</div>
+<div class="tip"><b>Antes de tu primera banda.</b> Sube a 60, consigue equipo de Blackmaw Hold y Shaper's Terrace, sube tus profesiones para tener pociones y comida, y únete a una hermandad. Barrow Deeps (10 jugadores) es la primera banda más accesible.</div>
 </section>
 
 <section id="parches" data-title="Últimos parches">
@@ -1254,6 +1312,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <tr><td class="lv">13 nov</td><td>Se desactiva la restauración de objetos mientras se investiga un fallo grave. Menos daño de varios enemigos de Riverglades. Arreglo de las barras de acción con la doble especialización.</td></tr>
 <tr><td class="lv">16–20 nov</td><td>Arreglos del Tótem de Viento furioso, los Guantes del batidor (<em>Outrider's Gloves</em>) y el Violet Tragan, que ya no rompe el control de masas. Ajustes de efectos que se activan al azar en chamán y guerrero.</td></tr>
 <tr><td class="lv">23 nov</td><td>Las monturas raciales de los vendedores pasan a ligarse al recogerlas. La Varita Sparklance hace daño arcano. El set Feralheart se corrige. Ya no se puede usar Golpe mortal sin tener el talento.</td></tr>
+<tr><td class="lv">1 dic</td><td>Los enemigos del mundo abierto hacen un 20 % más de daño.</td></tr>
+<tr><td class="lv">4 dic</td><td>Menos daño del cazador en todas las especializaciones (Disparo arcano, un 30 % menos en todos los rangos). Arreglos de Descarga de fuego y escarcha y del Tótem de Viento furioso.</td></tr>
+<tr><td class="lv">8 dic</td><td>Mascotas con un 25 % más de vida y un 20 % menos de daño de ataque automático; arreglado que tuvieran 0 % de crítico cuerpo a cuerpo. Mucha menos reputación y honor por matar al General enemigo. Criaturas del Valle de Alterac con más vida y daño. Los encargos de Oficial dan 175 de reputación (antes 75) y hasta 1 o.</td></tr>
 </tbody></table></div>
 <p style="font-size:14px;color:var(--muted)">Consulta los cambios completos en las <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026" target="_blank" rel="noopener">noticias de Blizzard</a>.</p>
 </section>
@@ -1567,6 +1628,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v14:</b> explorador de bandas con jefes, parches de diciembre, «Mi personaje» y tema claro/oscuro en la web.</li>
+<li><b>v13:</b> rediseño oscuro con portada, vistas y test de clase.</li>
 <li><b>v12:</b> calculadora de talentos de las 9 clases y sección de mascotas del cazador.</li>
 <li><b>v10–v11:</b> web pública en GitHub Pages; macros por clase con copiar y cliente ES/EN, rotación en vivo, mascotas del cazador y ahorro en el instructor (ideas de guiahunterbm.com).</li>
 <li><b>v8–v9:</b> clases de Skyborne confirmadas, Onyxia de 40, montura del 40, últimos parches y herramientas: «Mi nivel», calculadora de oro, rutina de nivel 60 y enlaces por sección.</li>
@@ -1620,6 +1683,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><a href="https://www.icy-veins.com/wow-forever/news/two-wow-forever-classes-can-skip-the-100-gold-riding-cost/" target="_blank" rel="noopener">Icy Veins: paladín y brujo sin pagar equitación</a></li>
 <li><a href="https://guiahunterbm.com" target="_blank" rel="noopener">Guía Hunter BM (@mishuko.wow)</a></li>
 <li><a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com: datos de talentos (CC BY 4.0)</a></li>
+<li><a href="https://www.warcrafttavern.com/forever/guides/barrow-deeps" target="_blank" rel="noopener">Warcraft Tavern: Barrow Deeps</a></li>
+<li><a href="https://timesaver.gg/blog/wow-forever-barrow-deeps-raid-guide" target="_blank" rel="noopener">Timesaver: Barrow Deeps</a></li>
+<li><a href="https://bald.gg/wow-forever/blog/wow-forever-hyjal-summit-raid-guide" target="_blank" rel="noopener">bald.gg: Hyjal Summit</a></li>
+<li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 8 de diciembre</a></li>
+<li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 4 de diciembre</a></li>
 <li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
 <li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
@@ -1876,18 +1944,65 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     }).catch(function(){sum.textContent='No se pudieron cargar los talentos. Recarga la página.'});
   })();
   // Hitos guardados por navegador
-  document.querySelectorAll('#hitos input, #prep input, #rutina input').forEach(function(c){
+  document.querySelectorAll('#hitos input, #prep input, #rutina input, #rbd input, #rhs input, #rony input').forEach(function(c){
     try{c.checked=localStorage.getItem('wf-'+c.id)==='1'}catch(e){}
     c.addEventListener('change',function(){try{localStorage.setItem('wf-'+c.id,c.checked?'1':'0')}catch(e){}});
   });
   // Barras de progreso de las listas marcables
-  ['hitos','prep','rutina'].forEach(function(id){
+  ['hitos','prep','rutina','rbd','rhs','rony'].forEach(function(id){
     var ul=document.getElementById(id); if(!ul)return;
     var p=document.createElement('div'); p.className='prog'; p.innerHTML='<span></span><div class="bar"><i></i></div>'; ul.parentNode.insertBefore(p,ul);
     var boxes=ul.querySelectorAll('input');
     function upd(){var n=[].filter.call(boxes,function(c){return c.checked}).length; p.firstChild.textContent=n+'/'+boxes.length+' completado'; p.querySelector('i').style.width=(100*n/boxes.length)+'%'}
     boxes.forEach(function(c){c.addEventListener('change',upd)}); upd();
   });
+  // Explorador de bandas
+  var rbtn=document.querySelectorAll('.rtabs button');
+  function setRaid(k){rbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.raid===k))}); document.querySelectorAll('.raid').forEach(function(r){r.hidden=r.dataset.raid!==k}); try{localStorage.setItem('wf-raid',k)}catch(e){}}
+  rbtn.forEach(function(b){b.addEventListener('click',function(){setRaid(b.dataset.raid)})});
+  try{var rk=localStorage.getItem('wf-raid'); if(rk==='bd'||rk==='hs'||rk==='ony')setRaid(rk)}catch(e){}
+  // Mi personaje: reutiliza selector de clase, pestañas de facción, «Mi nivel» y la calculadora
+  var pjC=document.getElementById('pjCls'), pjF=document.getElementById('pjFac'), pjL=document.getElementById('pjLvl'), out=document.getElementById('parati');
+  function cellText(r){return r.querySelector('td:nth-child(2)').textContent.replace(/\s+/g,' ').trim()}
+  function para(){
+    var ci=pjC.value===''?-1:+pjC.value, n=parseInt(pjL.value,10);
+    if(ci>=0)out.style.setProperty('--cc','var(--c-'+CL[ci].id+')'); else out.style.removeProperty('--cc');
+    if(ci<0&&!(n>=1&&n<=60)){out.innerHTML='<p>Elige tu clase y tu nivel para ver qué te toca ahora.</p>';return}
+    var h='';
+    if(ci>=0)h+='<p><b>'+CL[ci].n+'</b> · '+CL[ci].r+' · '+(pjF.value==='h'?'Horda':'Alianza')+(n>=1&&n<=60?' · nivel '+n:'')+'</p>';
+    if(n>=1&&n<=60){
+      var on=lvRows.filter(function(r){return r.classList.contains('inrange')&&!r.closest('[hidden]')});
+      var z=on.filter(function(r){return r.closest('#subir')}).map(cellText), d=on.filter(function(r){return r.closest('#mazmorras')}).map(cellText);
+      h+='<h3>Zonas para tu nivel</h3><div class="pills">'+(z.length?z.slice(0,6).map(function(x){return '<span>'+x+'</span>'}).join(''):'<span>Ninguna en la ruta</span>')+'</div>';
+      h+='<h3>Mazmorras para tu nivel</h3><div class="pills">'+(d.length?d.slice(0,6).map(function(x){return '<span>'+x+'</span>'}).join(''):'<span>Ninguna todavía</span>')+'</div>';
+      var hit=[].filter.call(document.querySelectorAll('#hitos li'),function(li){var v=parseInt(li.querySelector('.lvl').textContent,10);return v>=n&&!li.querySelector('input').checked})[0];
+      if(hit)h+='<h3>Tu siguiente hito</h3><p>Nivel '+hit.querySelector('.lvl').textContent+': '+hit.querySelector('label').textContent+'</p>';
+    }
+    h+='<p class="cta" style="margin-top:12px">'+(ci>=0?'<a class="btn pri" href="#clases" data-pj="cls">Guía del '+CL[ci].n.toLowerCase()+'</a><a class="btn sec" href="#calculadora">Sus talentos</a>':'')+'<a class="btn sec" href="#subir">Mi ruta</a></p>';
+    out.innerHTML=h;
+    var g=out.querySelector('[data-pj="cls"]'); if(g)g.addEventListener('click',function(e){e.preventDefault();openClass(ci)});
+  }
+  var pjKey='';
+  function applyPj(){
+    var k=pjC.value+'|'+pjF.value+'|'+pjL.value; if(k===pjKey)return; pjKey=k; // repintar solo si cambia: un repintado al perder el foco se comería el clic en el botón
+    var ci=pjC.value===''?-1:+pjC.value;
+    if(ci>=0){pick(ci,false); var tb=document.querySelector('#tcClass button:nth-child('+(ci+1)+')'); if(tb)tb.click(); else try{localStorage.setItem('wf-tc-class',ci)}catch(e){}}
+    var fb=document.querySelector('.tabs button[data-fac="'+pjF.value+'"]'); if(fb&&fb.getAttribute('aria-pressed')!=='true')fb.click();
+    lvl.value=pjL.value; mark(); para();
+  }
+  pjC.addEventListener('change',applyPj); pjF.addEventListener('change',applyPj); pjL.addEventListener('input',applyPj);
+  try{var sc=localStorage.getItem('wf-cls'); if(sc!==null&&sc!=='')pjC.value=sc; pjF.value=localStorage.getItem('wf-fac')==='h'?'h':'a'; pjL.value=localStorage.getItem('wf-lvl')||''}catch(e){}
+  pjKey=pjC.value+'|'+pjF.value+'|'+pjL.value; para();
+  // Tema claro/oscuro: solo en la web propia; el visor de artifacts ya tiene su selector
+  var tbtn=document.getElementById('themeBtn'), root=document.documentElement;
+  if(/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:'){
+    tbtn.hidden=false;
+    try{var st=localStorage.getItem('wf-theme'); if(st==='light'||st==='dark')root.setAttribute('data-theme',st)}catch(e){}
+    tbtn.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'), nx=cur==='light'?'dark':'light';
+      root.setAttribute('data-theme',nx); try{localStorage.setItem('wf-theme',nx)}catch(e){}
+    });
+  }
   route(true);
 })();
 </script>
