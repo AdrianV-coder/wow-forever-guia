@@ -248,6 +248,7 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .tal.part .ic,.tal.full .ic{box-shadow:0 0 0 2px var(--cc,var(--gold)),0 0 12px -2px var(--cc,var(--gold))}
 .tctree h4 .ic{--s:24px;vertical-align:middle;margin-right:6px}
 .tcimport{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.tcimport select{flex:1;min-width:0;font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .tcimport input{flex:1;min-width:0;font:inherit;font-family:var(--f-mono);font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .tal span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .tal b{font-family:var(--f-mono);font-size:11px;font-weight:500}
@@ -883,10 +884,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <button type="button" class="live" id="tcCode">Copiar código</button>
   <button type="button" class="live" id="tcReset">Vaciar todo</button>
 </div>
+<div class="tcimport"><select id="tcBuild" aria-label="Builds recomendadas" hidden></select></div>
 <div class="tcimport"><input id="tcIn" type="text" placeholder="Pega aquí el código de una build (WFT1:…)" aria-label="Código de build"><button type="button" class="live" id="tcLoad">Cargar build</button></div>
 <div id="tcTrees" class="tctrees"></div>
 <div id="tcInfo" class="tcinfo" aria-live="polite"><b>Pasa el ratón o pulsa un talento</b> para ver qué hace.</div>
-<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con sus arreglos. <b>Nombres traducidos por esta guía</b>: pueden no coincidir con el cliente en español (el nombre en inglés sale al consultar cada talento). Las descripciones también están traducidas por la guía a partir de la fuente. Iconos © Blizzard Entertainment. «Copiar código» y «Cargar build» sirven para compartir builds con tus amigos. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
+<p style="font-size:14px;color:var(--muted)">Datos de <a href="https://talentsforever.com" target="_blank" rel="noopener">talentsforever.com</a> (licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), sacados del cliente de Forever con sus arreglos. <b>Nombres traducidos por esta guía</b>: pueden no coincidir con el cliente en español (el nombre en inglés sale al consultar cada talento). Las descripciones también están traducidas por la guía a partir de la fuente. Iconos © Blizzard Entertainment. «Copiar código» y «Cargar build» sirven para compartir builds con tus amigos. Las builds recomendadas son de <a href="https://wowhandbook.com" target="_blank" rel="noopener">wowhandbook.com</a>; la guía comprueba que cumplan las reglas de los talentos actuales. <span id="tcGen"></span> Tu build se guarda en este navegador para cada clase.</p>
 </section>
 
 <section id="mascotas" data-title="Mascotas del cazador">
@@ -1356,7 +1358,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <tr><td class="lv">13 nov</td><td>Se desactiva la restauración de objetos mientras se investiga un fallo grave. Menos daño de varios enemigos de Riverglades. Arreglo de las barras de acción con la doble especialización.</td></tr>
 <tr><td class="lv">16–20 nov</td><td>Arreglos del Tótem de Viento furioso, los Guantes del batidor (<em>Outrider's Gloves</em>) y el Violet Tragan, que ya no rompe el control de masas. Ajustes de efectos que se activan al azar en chamán y guerrero.</td></tr>
 <tr><td class="lv">23 nov</td><td>Las monturas raciales de los vendedores pasan a ligarse al recogerlas. La Varita Sparklance hace daño arcano. El set Feralheart se corrige. Ya no se puede usar Golpe mortal sin tener el talento.</td></tr>
-<tr><td class="lv">1 dic</td><td>Los enemigos del mundo abierto hacen un 20 % más de daño.</td></tr>
+<tr><td class="lv">1 dic</td><td>Los enemigos del mundo abierto hacen un 20 % más de daño. Ajustes de equipo antes de abrir las bandas, para que nadie gaste esfuerzo en objetos que luego pierdan valor.</td></tr>
+<tr><td class="lv">3 dic</td><td>El aguante da 15 de salud por punto por encima de 20 (antes 10). Vendas, comida y pociones curan un 25 % más.</td></tr>
 <tr><td class="lv">4 dic</td><td>Menos daño del cazador en todas las especializaciones (Disparo arcano, un 30 % menos en todos los rangos). Arreglos de Descarga de fuego y escarcha y del Tótem de Viento furioso.</td></tr>
 <tr><td class="lv">8 dic</td><td>Mascotas con un 25 % más de vida y un 20 % menos de daño de ataque automático; arreglado que tuvieran 0 % de crítico cuerpo a cuerpo. Mucha menos reputación y honor por matar al General enemigo. Criaturas del Valle de Alterac con más vida y daño. Los encargos de Oficial dan 175 de reputación (antes 75) y hasta 1 o.</td></tr>
 </tbody></table></div>
@@ -1672,6 +1675,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v17:</b> 44 builds recomendadas en la calculadora, parche del 3 de diciembre, carga más ligera y pruebas automáticas antes de publicar.</li>
 <li><b>v16:</b> descripciones de los talentos en español y copia de seguridad del progreso.</li>
 <li><b>v15:</b> talentos con iconos y nombres en español, código para compartir builds, mapa de niveles y atajos de teclado.</li>
 <li><b>v14:</b> explorador de bandas con jefes, parches de diciembre, «Mi personaje» y tema claro/oscuro en la web.</li>
@@ -1734,6 +1738,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><a href="https://bald.gg/wow-forever/blog/wow-forever-hyjal-summit-raid-guide" target="_blank" rel="noopener">bald.gg: Hyjal Summit</a></li>
 <li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 8 de diciembre</a></li>
 <li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 4 de diciembre</a></li>
+<li><a href="https://wowhandbook.com" target="_blank" rel="noopener">wowhandbook.com: builds recomendadas</a></li>
 <li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
 <li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
@@ -1976,10 +1981,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
         el.appendChild(g); box.appendChild(el);
       });
     }
-    function pick(i){ci=i; box.style.setProperty('--cc','var(--c-'+D.classes[i].id+')'); [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
+    function pick(i){ci=i; box.style.setProperty('--cc','var(--c-'+D.classes[i].id+')'); [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); fillBuilds(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
     modeB.addEventListener('click',function(){removing=!removing; modeB.setAttribute('aria-pressed',String(removing))});
-    document.getElementById('tcReset').addEventListener('click',function(){load0(); save(); render()});
-    document.getElementById('tcCopy').addEventListener('click',function(){
+    document.getElementById('tcReset').addEventListener('click',function(){if(!D)return; load0(); save(); render()});
+    document.getElementById('tcCopy').addEventListener('click',function(){if(!D)return; 
       var c=D.classes[ci], lines=[c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+' (WoW Forever)'];
       c.trees.forEach(function(tr,i){var l=tr.talents.filter(function(t,j){return pts[i][j]}).map(function(t){var j=tr.talents.indexOf(t);return t.n+' '+pts[i][j]+'/'+t.m}); if(l.length)lines.push(tr.name+': '+l.join(', '))});
       var txt=lines.join('\n'), b=this;
@@ -1987,13 +1992,13 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     });
     // Código de build: WFT1:<clase>:<rangos árbol 1>-<árbol 2>-<árbol 3> (un dígito por talento, en el orden de los datos)
     function buildCode(){return 'WFT1:'+D.classes[ci].id+':'+pts.map(function(a){return a.join('')}).join('-')}
-    document.getElementById('tcCode').addEventListener('click',function(){
+    document.getElementById('tcCode').addEventListener('click',function(){if(!D)return; 
       var code=buildCode(), b=this;
       var fail=function(){info.innerHTML='<p><b>Copia este código:</b></p><pre style="white-space:pre-wrap;user-select:all">'+esc(code)+'</pre>'};
       try{navigator.clipboard.writeText(code).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1500)},fail)}catch(e){fail()}
     });
-    document.getElementById('tcLoad').addEventListener('click',function(){
-      var raw=document.getElementById('tcIn').value.trim(), m=raw.match(/^WFT1:([a-z]+):([0-9]+(?:-[0-9]+)*)$/);
+    function loadCode(raw,note){
+      var m=raw.match(/^WFT1:([a-z]+):([0-9]+(?:-[0-9]+)*)$/);
       var err=function(t){info.innerHTML='<p><b>No se puede cargar:</b> '+t+'</p>'};
       if(!m)return err('el código no tiene el formato WFT1:clase:rangos.');
       var k=D.classes.findIndex(function(c){return c.id===m[1]}); if(k<0)return err('la clase «'+esc(m[1])+'» no existe.');
@@ -2003,13 +2008,30 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       if(np.some(function(a,i){return a.some(function(v,j){return v>c.trees[i].talents[j].m})}))return err('hay rangos por encima del máximo.');
       var prev=ci; pick(k); var old=pts; pts=np;
       if(!valid()){pts=old; render(); return err('la build no cumple las reglas (puntos por fila, flechas o más de 51 puntos).')}
-      save(); render(); info.innerHTML='<p><b>Build cargada:</b> '+c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+'.</p>';
+      save(); render(); info.innerHTML='<p><b>Build cargada:</b> '+c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+'.</p>'+(note||'');
+    }
+    document.getElementById('tcLoad').addEventListener('click',function(){if(D)loadCode(document.getElementById('tcIn').value.trim())});
+    // Builds recomendadas de la clase activa (vienen en talents.json desde scripts/builds.json)
+    var bsel=document.getElementById('tcBuild');
+    function fillBuilds(){
+      var bs=D.classes[ci].builds||[]; bsel.hidden=!bs.length;
+      var grp=function(t,lab){var l=bs.filter(function(b){return b.t===t}); return l.length?'<optgroup label="'+lab+'">'+l.map(function(b){return '<option value="'+bs.indexOf(b)+'">'+esc(b.n)+'</option>'}).join('')+'</optgroup>':''};
+      bsel.innerHTML='<option value="">Builds recomendadas de '+esc(D.classes[ci].name.toLowerCase())+'…</option>'+grp('subir','Para subir de nivel (reparto a nivel 60)')+grp('nivel60','Nivel 60');
+    }
+    bsel.addEventListener('change',function(){
+      if(bsel.value==='')return; var b=D.classes[ci].builds[+bsel.value];
+      loadCode('WFT1:'+D.classes[ci].id+':'+b.code,'<p>Build recomendada «'+esc(b.n)+'», de <a href="'+b.url+'" target="_blank" rel="noopener">wowhandbook.com</a>.</p>'); bsel.value='';
     });
-    fetch('talents.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+    var asked=false;
+    function loadTalents(){ if(asked)return; asked=true; fetch('talents.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
       D=d; D.icons={cols:d.iconCols||20}; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
       d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.style.setProperty('--cc','var(--c-'+c.id+')');b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
       var s=0; try{s=parseInt(localStorage.getItem('wf-tc-class'),10)||0}catch(e){} pick(s>=0&&s<d.classes.length?s:0);
-    }).catch(function(){sum.textContent='No se pudieron cargar los talentos. Recarga la página.'});
+    }).catch(function(){asked=false; sum.textContent='No se pudieron cargar los talentos. Recarga la página.'}); }
+    // talents.json (unos 200 KB) solo se pide al ver la vista de clases o al buscar
+    var vp=document.getElementById('v-personaje'), mainEl=document.getElementById('content');
+    function need(){if(vp.classList.contains('on')||mainEl.classList.contains('searching'))loadTalents()}
+    var mo=new MutationObserver(need); mo.observe(vp,{attributes:true,attributeFilter:['class']}); mo.observe(mainEl,{attributes:true,attributeFilter:['class']}); need();
   })();
   // Hitos guardados por navegador
   document.querySelectorAll('#hitos input, #prep input, #rutina input, #rbd input, #rhs input, #rony input').forEach(function(c){

@@ -1,0 +1,10 @@
+{
+  "name": "wow-forever-guia",
+  "private": true,
+  "scripts": {
+    "test": "./scripts/build-pages.sh && node tests/guia.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,178 @@
+// Pruebas de la guía: sirve _site/ y la recorre con Playwright.
+// Uso: ./scripts/build-pages.sh && node tests/guia.test.js
+const assert = require('assert');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const SITE = path.join(__dirname, '..', '_site');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp' };
+
+function serve() {
+  return new Promise((ok) => {
+    const srv = http.createServer((req, res) => {
+      const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
+      const file = path.join(SITE, rel);
+      if (!file.startsWith(SITE) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    }).listen(0, () => ok(srv));
+  });
+}
+
+let fails = 0;
+async function check(name, fn) {
+  try { await fn(); console.log('  ok  ', name); }
+  catch (e) { fails++; console.log('  FALLO', name, '\n       ', e.message.split('\n')[0]); }
+}
+
+// Lee lo que la página copiaría al portapapeles (headless no deja leerlo)
+const captureCopy = (p, btn) => p.evaluate((id) => {
+  let t = ''; const o = navigator.clipboard.writeText;
+  navigator.clipboard.writeText = (x) => { t = x; return Promise.resolve(); };
+  document.getElementById(id).click(); navigator.clipboard.writeText = o; return t;
+}, btn);
+
+(async () => {
+  if (!fs.existsSync(path.join(SITE, 'index.html'))) throw new Error('Falta _site/: ejecuta antes ./scripts/build-pages.sh');
+  const srv = await serve();
+  const U = 'http://localhost:' + srv.address().port + '/';
+  const browser = await chromium.launch();
+
+  for (const [w, scheme] of [[1280, 'dark'], [400, 'light']]) {
+    console.log(`\n${w}px · ${scheme}`);
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme });
+    const p = await ctx.newPage();
+    const errs = [], bad = [], got = [];
+    p.on('pageerror', (e) => errs.push(e.message));
+    p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    p.on('response', (r) => { got.push(r.url()); if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+    const view = () => p.evaluate(() => document.querySelector('.view.on').dataset.view);
+    const noOverflow = async () => assert.ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'desborda en horizontal');
+
+    await check('portada sin descargar talentos ni iconos', async () => {
+      await p.goto(U); await p.waitForTimeout(400);
+      assert.strictEqual(await view(), 'inicio');
+      assert.ok(!got.some((u) => /talents\.json|talent-icons/.test(u)), 'la portada descarga datos de la calculadora');
+      await noOverflow();
+    });
+
+    await check('navegación, enlaces directos y Anterior/Siguiente', async () => {
+      await p.click('#vnav a[href="#mundo"]'); await p.waitForTimeout(150);
+      assert.strictEqual(await view(), 'mundo'); await noOverflow();
+      await p.goto(U + '#calculadora'); await p.waitForTimeout(400);
+      assert.strictEqual(await view(), 'personaje');
+      await p.click('#v-personaje .pn a.nx'); await p.waitForTimeout(150);
+      assert.strictEqual(await view(), 'mundo');
+    });
+
+    await check('buscador, / y Esc', async () => {
+      await p.goto(U + '#inicio'); await p.waitForTimeout(150); await p.mouse.click(5, 600);
+      await p.keyboard.press('/');
+      assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'q');
+      await p.keyboard.type('sayaad'); await p.waitForTimeout(100);
+      const ids = await p.evaluate(() => [...document.querySelectorAll('main section')].filter((s) => s.offsetParent).map((s) => s.id));
+      assert.deepStrictEqual(ids, ['clases', 'misiones-clase']);
+      await p.keyboard.press('Escape');
+      assert.ok(!(await p.evaluate(() => document.getElementById('content').classList.contains('searching'))));
+    });
+
+    await check('calculadora: reglas, iconos, español y guardado', async () => {
+      await p.goto(U + '#calculadora'); await p.waitForSelector('#tcClass button');
+      await p.click('#tcClass button:nth-child(8)'); // Brujo
+      assert.strictEqual(await p.locator('#tcTrees .tctree:nth-child(1) h4 span').first().textContent(), 'Aflicción · 0');
+      assert.ok((await p.locator('#tcTrees .tal .ic').count()) > 40, 'faltan iconos');
+      const sel = '#tcTrees .tctree:nth-child(1) .tal', rows = await p.$$eval(sel, (d) => d.map((x) => x.style.gridRow));
+      await p.locator(sel).nth(rows.indexOf('2')).click();
+      assert.match(await p.textContent('#tcSum'), /0\/51/, 'deja poner puntos en la fila 2 sin 5 en la 1');
+      for (let k = 0; k < 2; k++) await p.locator(sel).nth(rows.indexOf('1')).click();
+      await p.locator(sel).nth(rows.indexOf('1')).hover();
+      assert.match(await p.textContent('#tcInfo'), /Transfusión de vida mejorada \(Improved Life Tap\)[\s\S]*Aumenta el maná/);
+      const before = await p.textContent('#tcSum');
+      await p.reload(); await p.waitForSelector('#tcClass button'); await p.waitForTimeout(200);
+      assert.strictEqual(await p.textContent('#tcSum'), before, 'no conserva la build');
+    });
+
+    await check('código de build: ida y vuelta y error', async () => {
+      const code = await captureCopy(p, 'tcCode'), sum = await p.textContent('#tcSum');
+      await p.click('#tcReset'); await p.click('#tcClass button:nth-child(1)');
+      await p.fill('#tcIn', code); await p.click('#tcLoad');
+      assert.strictEqual(await p.textContent('#tcSum'), sum);
+      await p.fill('#tcIn', 'WFT1:warlock:999'); await p.click('#tcLoad');
+      assert.match(await p.textContent('#tcInfo'), /No se puede cargar/);
+    });
+
+    await check('builds recomendadas: todas cargan con 51 puntos', async () => {
+      const n = await p.locator('#tcClass button').count(); let total = 0;
+      for (let i = 1; i <= n; i++) {
+        await p.click(`#tcClass button:nth-child(${i})`);
+        const vals = await p.$$eval('#tcBuild option', (o) => o.map((x) => x.value).filter(Boolean));
+        for (const v of vals) {
+          await p.selectOption('#tcBuild', v);
+          assert.match(await p.textContent('#tcSum'), /51\/51/, 'build ' + v + ' de la clase ' + i);
+          assert.match(await p.textContent('#tcInfo'), /Build recomendada/);
+          total++;
+        }
+      }
+      assert.strictEqual(total, 44);
+    });
+
+    await check('Mi nivel, mapa de niveles y oro', async () => {
+      await p.goto(U + '#subir'); await p.waitForTimeout(200);
+      assert.strictEqual(await p.locator('.zt').count(), 41);
+      await p.fill('#mylvl', '37'); await p.waitForTimeout(100);
+      assert.match(await p.textContent('.lvlmsg'), /\d+ zonas y mazmorras/);
+      assert.ok((await p.locator('.zt.zin').count()) >= 5);
+      await p.goto(U + '#oro'); await p.fill('#gold', '30');
+      assert.strictEqual(await p.textContent('#goldout'), 'Total: 150 o · Te faltan 120 o');
+    });
+
+    await check('macros, test de clase y bandas', async () => {
+      await p.goto(U + '#macros'); await p.click('[data-ml="en"]');
+      assert.strictEqual(await p.evaluate(() => [...document.querySelectorAll('#macrolist pre')].filter((e) => e.offsetParent)[2].textContent), '/startattack\n/cast Charge');
+      await p.goto(U); await p.waitForTimeout(200);
+      for (const [q, a] of [['rol', 'tanque'], ['dist', 'cerca'], ['solo', 'grupo'], ['dif', 'reto']]) await p.click(`[data-q="${q}"][data-a="${a}"]`);
+      assert.strictEqual(await p.textContent('#qres .cn'), 'Guerrero');
+      await p.goto(U + '#bandas'); await p.waitForTimeout(200);
+      for (const i of [1, 2, 3]) await p.check('#rbd' + i);
+      assert.strictEqual(await p.evaluate(() => document.getElementById('rbd').previousElementSibling.textContent), '3/8 completado');
+    });
+
+    await check('Mi personaje configura toda la guía', async () => {
+      await p.goto(U); await p.waitForTimeout(200);
+      await p.selectOption('#pjCls', '7'); await p.selectOption('#pjFac', 'h'); await p.fill('#pjLvl', '37');
+      await p.click('#parati [data-pj="cls"]'); await p.waitForTimeout(400);
+      assert.strictEqual(await view(), 'personaje');
+      assert.strictEqual(await p.evaluate(() => [...document.querySelectorAll('details.cls')].find((d) => d.open).querySelector('summary').textContent.split(' ·')[0]), 'Brujo');
+      await p.waitForSelector('#tcClass button');
+      assert.match(await p.textContent('#tcSum'), /^Brujo/);
+    });
+
+    await check('sin errores de consola ni descargas fallidas', async () => {
+      assert.deepStrictEqual(errs, []); assert.deepStrictEqual(bad, []);
+    });
+    await ctx.close();
+  }
+
+  console.log('\nCopia de seguridad');
+  await check('copiar en un navegador y restaurar en otro', async () => {
+    const A = await browser.newContext(), p = await A.newPage();
+    await p.goto(U + '#subir'); await p.fill('#mylvl', '42'); await p.check('#h10');
+    await p.goto(U + '#copia'); const code = await captureCopy(p, 'bkCopy');
+    assert.match(code, /^WFG1:/);
+    const B = await browser.newContext(), q = await B.newPage();
+    await q.goto(U + '#copia'); await q.fill('#bkIn', 'basura'); await q.click('#bkLoad');
+    assert.match(await q.textContent('#bkInfo'), /no es una copia/);
+    await q.fill('#bkIn', code); await q.click('#bkLoad');
+    await Promise.all([q.waitForNavigation(), q.click('#bkSure')]);
+    await q.goto(U + '#subir'); await q.waitForTimeout(200);
+    assert.strictEqual(await q.inputValue('#mylvl'), '42');
+    assert.ok(await q.isChecked('#h10'));
+    await A.close(); await B.close();
+  });
+
+  await browser.close(); srv.close();
+  console.log(fails ? `\n${fails} prueba(s) fallida(s)` : '\nTodas las pruebas pasan');
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

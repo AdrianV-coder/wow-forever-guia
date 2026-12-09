@@ -56,6 +56,36 @@ for en, es in CLASES.items():
         trees.append({'name': TREES.get(tr['name'], tr['name']), 'i': ICONS.get(tr['icon'], -1), 'talents': tal})
     out['classes'].append({'id': en.lower(), 'name': es, 'source': c.get('source', ''), 'trees': trees})
 
+def check_build(c, pts):
+    """Reglas del juego: rango máximo, 5 puntos por fila, flechas al máximo y 51 puntos."""
+    assert sum(map(sum, pts)) == 51, 'no suma 51'
+    for tr, p in zip(c['trees'], pts):
+        for j, t in enumerate(tr['talents']):
+            if not p[j]:
+                continue
+            assert p[j] <= t['m'], 'rango > máximo en ' + t['en']
+            above = sum(p[k] for k, u in enumerate(tr['talents']) if u['r'] < t['r'])
+            assert above >= (t['r'] - 1) * 5, 'fila sin puntos suficientes: ' + t['en']
+            if t.get('q'):
+                k = [u['n'] for u in tr['talents']].index(t['q'])
+                assert p[k] == tr['talents'][k]['m'], 'flecha incompleta: ' + t['en']
+
+# Builds recomendadas (scripts/builds.json): reparto por nombre en inglés -> código por posición
+BUILDS = json.load(open(os.path.join(here, 'builds.json'), encoding='utf-8'))
+for c in out['classes']:
+    c['builds'] = []
+    for b in BUILDS['classes'].get(c['id'], []):
+        pts = [[b['talents'].get(t['en'], 0) for t in tr['talents']] for tr in c['trees']]
+        unknown = set(b['talents']) - {t['en'] for tr in c['trees'] for t in tr['talents']}
+        if unknown:
+            raise SystemExit('Build «%s» (%s): talentos que ya no existen: %s' % (b['name'], c['id'], ', '.join(sorted(unknown))))
+        try:
+            check_build(c, pts)
+        except AssertionError as e:
+            raise SystemExit('Build «%s» (%s) no cumple las reglas: %s' % (b['name'], c['id'], e))
+        c['builds'].append({'n': b['name'], 't': b['type'], 'url': b['url'], 'code': '-'.join(''.join(map(str, p)) for p in pts)})
+out['buildsSource'] = BUILDS['source']
+
 if missing:
     raise SystemExit('Faltan traducciones en talent-names-es.json: ' + ', '.join(sorted(missing)))
 if missing_desc:
