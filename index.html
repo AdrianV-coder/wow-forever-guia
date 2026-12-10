@@ -164,6 +164,16 @@ h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-weight:500
 .mipj input{min-width:0;width:110px}
 .mipj #pjName{width:170px}
 .pjbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#pjSum .tbl{margin-top:12px}
+#pjSum tr.on td{background:var(--gold-soft)}
+.linkb{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+.lpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 16px}
+.lpgrid ul{list-style:none;padding:0;margin:0}
+.lpp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--surface)}
+.lpp.off{opacity:.65}
+.lpr{display:flex;gap:6px;margin-bottom:4px}
+.lpr .lpa{flex:1;justify-content:space-between;text-transform:none;letter-spacing:0}
+.lpp small{display:block;color:var(--muted)}
 .groute li{margin:4px 0}
 .parati{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--cc,var(--gold));border-radius:12px;padding:14px 18px;background:color-mix(in srgb,var(--cc,var(--gold)) 8%,var(--panel))}
 .parati p{margin:4px 0;max-width:none}
@@ -375,6 +385,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <label>Nivel<input id="pjLvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"></label>
 </div>
 <div class="pjbar"><button type="button" class="btn sec" id="pjNew">Nuevo personaje</button><button type="button" class="btn sec" id="pjDel">Borrar este personaje</button></div>
+<div id="pjSum"></div>
 <div class="parati" id="parati" aria-live="polite"><p>Elige tu clase y tu nivel para ver qué te toca ahora.</p></div>
 </div>
 
@@ -1024,6 +1035,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="toolbar"><label>Clase<select id="hcCls"></select></label><label>Especialización<select id="hcSpec"></select></label><label>Enemigo<select id="hcLvl"><option value="3" selected>Jefe de banda (+3)</option><option value="2">Jefe de mazmorra (+2)</option><option value="1">Un nivel más (+1)</option><option value="0">Tu nivel (+0)</option></select></label><label>Golpe en tu equipo (%)<input id="hcGear" type="number" min="0" max="30" step="0.1" value="0" inputmode="decimal"></label><label class="tchk"><input id="hcTal" type="checkbox" checked>Tengo el talento de golpe</label></div>
 <div id="hcOut" aria-live="polite"></div>
 <p class="tsrc">Topes de <a href="https://wowhandbook.com/hit-cap/" target="_blank" rel="noopener">wowhandbook.com</a> (10 dic 2026). Índice: 10 por cada 1 % de golpe.</p>
+<h3>Defensa de tanque</h3>
+<p>Para guerrero, paladín y druida oso tanques: un jefe de banda (+3) tiene un 5,6 % de crítico contra ti, y cada punto de Defensa por encima de 300 le quita un 0,04 %. Con 440 ya no te hace críticos.</p>
+<div class="toolbar"><label>Tu Defensa<input id="dfIn" type="number" min="0" max="600" value="300" inputmode="numeric"></label></div>
+<div id="dfOut" aria-live="polite"></div>
 <h3>Prioridad de estadísticas por clase</h3>
 <p style="font-size:14px;color:var(--muted)">Mezcla de guías de subida (Mobalytics) y de nivel 60 (Conquest Capped). Las de Forever están <span class="chip c-unv">Sin confirmar</span>; las marcadas <span class="chip c-n">Original</span> no tienen guía de Forever todavía.</p>
 <div class="tbl"><table>
@@ -1383,7 +1398,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="tip"><b>Consejo.</b> Empieza la cadena mientras subes por las Estepas Ardientes o Kargath. Para UBRS necesitas además el Sello de ascensión, que se consigue en LBRS.</div>
 <h3>Explorador de bandas</h3>
 <p>Elige una banda para ver su ficha y marca los jefes que vayas derrotando (se guarda en este navegador).</p>
-<div class="reset"><label for="regSel">Región</label><select id="regSel"><option value="eu">Europa</option><option value="am">Américas</option></select><span id="resetTxt" aria-live="polite"></span></div>
+<div class="reset"><label for="regSel">Región</label><select id="regSel"><option value="eu">Europa</option><option value="am">Américas</option></select><span id="resetTxt" aria-live="polite"></span><button type="button" class="btn sec" id="icsBtn">Añadir al calendario (.ics)</button></div>
 <div class="rtabs" role="group" aria-label="Banda">
   <button type="button" data-raid="bd" aria-pressed="true">Barrow Deeps</button>
   <button type="button" data-raid="hs" aria-pressed="false">Hyjal Summit</button>
@@ -1496,6 +1511,13 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p id="lgNext" aria-live="polite"></p>
 <div id="lgOut"></div>
 <p class="tsrc">Lista de <a href="https://wowhandbook.com/legacy/challenges/" target="_blank" rel="noopener">wowhandbook.com</a>, sacada del cliente 1.60.1 (10 dic 2026). Nombres de desafíos, mazmorras y facciones en inglés, como en el juego.</p>
+<h3>Planificador de ventajas</h3>
+<p>Reparte hasta 16 puntos entre los tres árboles. Las ventajas de 5 y 10 puntos piden haber gastado antes esos puntos en las de arriba del mismo árbol. El reparto se guarda con el personaje elegido en «Mi personaje».</p>
+<p id="lpSum" aria-live="polite"></p>
+<div id="lpOut" class="lpgrid"></div>
+<div class="pjbar"><button type="button" class="btn sec" id="lpLink">Copiar enlace del reparto</button><button type="button" class="btn sec" id="lpReset">Vaciar</button></div>
+<div id="lpInfo" aria-live="polite"></div>
+<p class="tsrc">Ventajas del planificador de <a href="https://wowhandbook.com/legacy/" target="_blank" rel="noopener">wowhandbook.com</a>, sacadas del cliente 1.60.1 (10 dic 2026). Nombres en inglés, como en el juego.</p>
 </section>
 
 <section id="reputaciones" data-title="Reputaciones">
@@ -1786,6 +1808,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v23:</b> planificador de ventajas Legacy, calculadora de defensa de tanque, resumen de tus personajes y reinicio semanal en tu calendario.</li>
 <li><b>v22:</b> progreso de equipo y jefes por personaje, listas de la compra para la subasta, planificador de desafíos Legacy y calculadora de golpe.</li>
 <li><b>v21:</b> ruta de mazmorras para tu equipo, enlace para compartir builds, varios personajes y consumibles de banda.</li>
 <li><b>v20:</b> equipo pre-banda por especialización, ruta de profesiones 1–300 con materiales, seguimiento de reputación y versión en inglés.</li>
@@ -2300,19 +2323,28 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   pjKey=pjC.value+'|'+pjF.value+'|'+pjL.value; para();
   // Varios personajes: cada uno guarda nombre, clase, facción, nivel y profesión (wf-pjs); el activo usa las claves de siempre
   (function(){
-    var pjS=document.getElementById('pjSel'), pjN=document.getElementById('pjName'), pjD=document.getElementById('pjDel'), PJ=[], pjI=0;
+    var pjS=document.getElementById('pjSel'), pjN=document.getElementById('pjName'), pjD=document.getElementById('pjDel'), sum=document.getElementById('pjSum'), PJ=[], pjI=0;
     // Marcas de equipo y jefes de banda: las del personaje activo viven en sus claves de siempre; el resto, en su perfil (k) con la semana de banda (w)
-    var PK=/^wf-(g-(?!sel$)|rbd\d|rhs\d|rony\d)/;
+    var PK=/^wf-(g-(?!sel$)|rbd\d|rhs\d|rony\d|lp$)/;
     function keys(){var r=[]; try{for(var i=0;i<localStorage.length;i++)if(PK.test(localStorage.key(i)))r.push(localStorage.key(i))}catch(e){} return r}
-    function snap(){var k={}; keys().forEach(function(x){if(getLS(x)==='1')k[x]=1}); return k}
+    function snap(){var k={}; keys().forEach(function(x){var v=getLS(x); if(v&&v!=='0')k[x]=v}); return k}
     function restore(p){
       keys().forEach(function(x){try{localStorage.removeItem(x)}catch(e){}});
-      var wk=getLS('wf-raid-week'); Object.keys(p.k||{}).forEach(function(x){if(p.w===wk||!/^wf-r/.test(x))setLS(x,'1')}); // jefes de otra semana: ya reiniciados
+      var wk=getLS('wf-raid-week'); Object.keys(p.k||{}).forEach(function(x){if(p.w===wk||!/^wf-r/.test(x))setLS(x,String(p.k[x]))}); // jefes de otra semana: ya reiniciados
       document.querySelectorAll('#rbd input, #rhs input, #rony input').forEach(function(c){c.checked=getLS('wf-'+c.id)==='1'; c.dispatchEvent(new Event('change'))});
       var gs=document.getElementById('gSpec'); if(gs&&gs.options.length)gs.dispatchEvent(new Event('change'));
+      if(window.wfLpReload)window.wfLpReload();
     }
     function cur(){return {n:pjN.value.trim()||'Personaje '+(pjI+1), c:pjC.value, f:pjF.value, l:pjL.value, pf:getLS('wf-pf')||'', k:snap(), w:getLS('wf-raid-week')}}
-    function fill(){pjS.innerHTML=PJ.map(function(p,i){return '<option value="'+i+'">'+escH(p.n)+'</option>'}).join(''); pjS.value=String(pjI); pjD.disabled=PJ.length<2}
+    function fill(){pjS.innerHTML=PJ.map(function(p,i){return '<option value="'+i+'">'+escH(p.n)+'</option>'}).join(''); pjS.value=String(pjI); pjD.disabled=PJ.length<2; summary()}
+    // Resumen de todos los personajes, desde lo guardado en cada perfil
+    function summary(){
+      if(!sum)return; var wk=getLS('wf-raid-week');
+      sum.innerHTML=PJ.length<2?'':'<div class="tbl" tabindex="0"><table><thead><tr><th>Personaje</th><th>Clase</th><th>Nivel</th><th>Profesión</th><th>Piezas de equipo</th><th>Jefes esta semana</th><th>Legacy</th></tr></thead><tbody>'+PJ.map(function(p,i){
+        var k=p.k||{}, ks=Object.keys(k), g=ks.filter(function(x){return /^wf-g-/.test(x)}).length, b=p.w===wk?ks.filter(function(x){return /^wf-r/.test(x)}).length:0,
+          lp=String(k['wf-lp']||'').replace(/\D/g,'').split('').reduce(function(a,d){return a+ +d},0), pf=(p.pf||'').split('|'), po=pf[0]&&document.querySelector('#pfSel option[value="'+pf[0]+'"]');
+        return '<tr'+(i===pjI?' class="on"':'')+'><td><button type="button" class="linkb" data-pj="'+i+'"'+(i===pjI?' aria-current="true"':'')+'>'+escH(p.n)+'</button></td><td>'+(p.c!==''&&p.c!=null&&CL[+p.c]?CL[+p.c].n:'—')+'</td><td class="lv">'+escH(p.l||'—')+'</td><td>'+(po?po.textContent+' '+escH(pf[1]||'1'):'—')+'</td><td class="lv">'+g+'</td><td class="lv">'+b+'</td><td class="lv">'+lp+'/16</td></tr>'}).join('')+'</tbody></table></div>';
+    }
     function store(){PJ[pjI]=cur(); setLS('wf-pjs',JSON.stringify(PJ)); setLS('wf-pj',String(pjI)); fill()}
     function load(i){
       pjI=i; var p=PJ[i], v=(p.pf||'').split('|'), ps=document.getElementById('pfSel'), pk=document.getElementById('pfSkill'); restore(p);
@@ -2327,6 +2359,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     [pjC,pjF].forEach(function(e){e.addEventListener('change',store)}); pjL.addEventListener('input',store); pjN.addEventListener('input',store);
     ['pfSel','pfSkill'].forEach(function(id){var e=document.getElementById(id); e.addEventListener(id==='pfSel'?'change':'input',function(){setTimeout(store,0)})});
     pjS.addEventListener('change',function(){var i=+pjS.value; store(); load(i)});
+    if(sum)sum.addEventListener('click',function(e){var b=e.target.closest('[data-pj]'); if(b&&+b.dataset.pj!==pjI){var i=+b.dataset.pj; store(); load(i)}});
     document.getElementById('pjNew').addEventListener('click',function(){store(); PJ.push({n:'Personaje '+(PJ.length+1),c:'',f:pjF.value,l:'',pf:'',k:{}}); load(PJ.length-1); pjN.focus()});
     var sure=false;
     pjD.addEventListener('click',function(){
@@ -2400,6 +2433,18 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   }
   try{var sr=localStorage.getItem('wf-region'); if(sr==='am')regSel.value='am'}catch(e){}
   regSel.addEventListener('change',showReset); showReset(); setInterval(showReset,6e4);
+  // Evento semanal para el calendario, en la hora de la región (el cambio de hora no lo mueve)
+  // shortcut: sin bloque VTIMEZONE; Google, Apple y Outlook entienden el TZID de IANA. Añadirlo si algún calendario lo pone en UTC.
+  function ics(r){
+    var R=REG[r], d=new Intl.DateTimeFormat('en-CA',{timeZone:R.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(nextReset(r)).replace(/-/g,'');
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wow-forever-guia//ES','BEGIN:VEVENT','UID:reinicio-'+r+'@wow-forever-guia','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+      'DTSTART;TZID='+R.tz+':'+d+'T'+('0'+R.h).slice(-2)+'0000','DURATION:PT30M','RRULE:FREQ=WEEKLY','SUMMARY:Reinicio semanal de bandas · WoW Forever · '+R.n,'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+  }
+  window.wfIcs=ics; // para las pruebas
+  document.getElementById('icsBtn').addEventListener('click',function(){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics(regSel.value)],{type:'text/calendar'})); a.download='reinicio-wow-forever.ics';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},1e3);
+  });
   // Carga diferida de datos cuando se ve una vista (o se busca)
   function whenView(id,fn){var v=document.getElementById(id), m=document.getElementById('content'), done=false;
     function go(){if(!done&&(v.classList.contains('on')||m.classList.contains('searching'))){done=true;fn()}}
@@ -2509,6 +2554,13 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     hC.value=HIT[v[0]]?v[0]:(ci>=0&&CL[ci]?CL[ci].id:'warrior'); specs(); if(HIT[hC.value][v[1]])hS.value=v[1];
     if(v[2]&&hL.querySelector('option[value="'+v[2]+'"]'))hL.value=v[2]; if(v[3])hG.value=v[3]; if(v[4]==='0')hT.checked=false;
     hC.addEventListener('change',function(){specs();show()}); [hS,hL,hT].forEach(function(e){e.addEventListener('change',show)}); hG.addEventListener('input',show); show();
+    // Defensa: crítico del jefe +3 = 5,6 % − 0,04 % por punto por encima de 300
+    var dI=document.getElementById('dfIn'), dO=document.getElementById('dfOut');
+    function def(d){return {left:Math.max(0,440-d),crit:Math.round(Math.max(0,5.6-0.04*(d-300))*100)/100}}
+    window.wfDef=def; // para las pruebas
+    function showDef(){var d=Math.max(0,parseInt(dI.value,10)||0), r=def(d); setLS('wf-def',String(d));
+      dO.innerHTML='<p class="note">'+(r.left?'<b>Te faltan '+r.left+' de Defensa.</b> Probabilidad de que un jefe de banda te haga crítico: '+pc(r.crit)+'.':'<b>Los jefes de banda ya no te pueden hacer críticos.</b>')+'</p>'}
+    if(getLS('wf-def'))dI.value=getLS('wf-def'); dI.addEventListener('input',showDef); showDef();
   })();
   // Desafíos Legacy: 65, 1 punto cada uno, de toda la cuenta (wf-lg-<id>)
   (function(){
@@ -2538,6 +2590,65 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       N.textContent=(nx?'Siguiente recompensa a los '+nx+' puntos: te faltan '+(nx-n)+'.':'Tienes todas las recompensas por puntos.')+' Cada personaje puede gastar '+Math.min(16,n)+'/16.';
     }
     [].forEach.call(all,function(b){b.checked=getLS('wf-lg-'+b.dataset.lg)==='1'; b.addEventListener('change',function(){setLS('wf-lg-'+b.dataset.lg,b.checked?'1':'0');upd()})}); upd();
+  })();
+  // Ventajas Legacy (wowhandbook.com/legacy): [nombre, máx, puntos previos en el árbol, requiere (índice o -1), texto con {0} {1}, valores por rango]
+  (function(){
+    var o=document.getElementById('lpOut'); if(!o)return;
+    var T=[['Adventure',[['High Alert',2,5,-1,'Detectas a los objetivos en sigilo cercanos como si tuvieras {0} nivel(es) más. No funciona en campos de batalla.',[[1],[2]]],
+        ['Well Rested',5,0,-1,'La experiencia de descanso se acumula un {0} % más rápido y su tope sube un {1} %.',[[4,4],[8,8],[12,12],[16,16],[20,20]]],
+        ['Talented',5,5,1,'Ganas puntos de talento en cada nivel desde el {0} en vez del 10, con un máximo de 51.',[[9],[8],[7],[6],[5]]],
+        ['Thrill of Adventure',5,0,-1,'Recuperas un {0} % de tu vida y maná máximos en 10 s al dar el golpe final a un enemigo que no sea trivial. No funciona en mazmorras, bandas ni campos de batalla.',[[1],[2],[3],[4],[5]]],
+        ['Field Guide',3,5,-1,'Reduce un {0} % la espera para añadir mejoras al campamento.',[[8],[17],[25]]],
+        ['Frequent Flier',1,10,4,'50 % de descuento en todas las rutas de vuelo, y la montura de vuelo va un 20 % más rápida.',[]],
+        ['Field Medicine',2,5,-1,'Al usar una venda, el efecto Recently Bandaged dura {0} s menos. No funciona en mazmorras, bandas ni campos de batalla.',[[5],[10]]]]],
+      ['Resourcefulness',[['For Great Honor',5,5,-1,'Ganas un {0} % más de puntos de honor.',[[2],[4],[6],[8],[10]]],
+        ['Gourmand',3,0,-1,'Los efectos beneficiosos de la comida duran un {0} % más.',[[33],[67],[100]]],
+        ['Permanence',2,5,1,'Tus bufos de clase de larga duración para el grupo o la banda, y lo que ganas al descansar en un campamento, duran un {0} % más.',[[50],[100]]],
+        ['The Quick and the Dead',2,0,-1,'Muerto te mueves un {0} % más rápido y, al resucitar, tus hechizos de ayuda no cuestan recursos durante {1} min o hasta entrar en combate.',[[5,1],[10,2]]],
+        ['Reagent Economy',1,10,3,'Tus habilidades de clase ya no necesitan componentes que se compran a los vendedores.',[]],
+        ['Reinforce',5,0,-1,'Tu equipo pierde un {0} % menos de durabilidad al morir.',[[8],[16],[24],[32],[40]]],
+        ['Diplomat',5,5,-1,'Ganas un {0} % más de reputación.',[[2],[4],[6],[8],[10]]]]],
+      ['Professions',[['Master Chef',5,5,-1,'Tus recetas de cocina tienen un {0} % de probabilidad de dar un resultado extra.',[[10],[20],[30],[40],[50]]],
+        ['Working Overtime',5,0,-1,'Un {0} % más de probabilidad de subir habilidad con cualquier profesión principal, secundaria o de clase.',[[4],[8],[12],[16],[20]]],
+        ['Bartering',2,5,-1,'Los vendedores te cobran un {0} % menos de oro.',[[5],[10]]],
+        ['Dedicated Study',1,10,2,'Sube 1 punto tu profesión principal o secundaria más baja. Si ya tienes las dos principales y las tres secundarias a 300, recibes 2 esencias elementales al azar.',[]],
+        ['Bountiful Harvest',5,0,-1,'Un {0} % más de probabilidad de encontrar materiales escasos con minería, herboristería y desuello.',[[20],[40],[60],[80],[100]]],
+        ['Performance Bonus',3,5,4,'Un {0} % de probabilidad de recibir el doble de Merchant\'s Favor al entregar una caja a la Azeroth Commerce Authority o a Durotar Supply and Logistics.',[[5],[10],[15]]],
+        ['Luremaster',2,5,-1,'Al pescar con un cebo puesto, un {0} % de probabilidad de sacar un pez extra.',[[25],[50]]]]]];
+    // Mismas reglas que el planificador de la fuente
+    function zero(){return T.map(function(t){return t[1].map(function(){return 0})})}
+    function sumA(a){return a.reduce(function(x,y){return x+y},0)}
+    function tot(p){return sumA(p.map(sumA))}
+    function below(ti,p,g){return T[ti][1].reduce(function(a,k,i){return k[2]<g?a+p[ti][i]:a},0)}
+    function isOpen(ti,p,i){var k=T[ti][1][i]; return below(ti,p,k[2])>=k[2]&&(k[3]<0||p[ti][k[3]]>0)}
+    function valid(p){return tot(p)<=16&&T.every(function(t,ti){return t[1].every(function(k,i){return p[ti][i]===0||(p[ti][i]<=k[1]&&isOpen(ti,p,i))})})}
+    function code(p){return p.map(function(t){return t.join('').replace(/0+$/,'')}).join('-').replace(/-+$/,'')}
+    function parse(s){
+      s=s||''; var a=s.split('-'); if(!/^[0-9-]*$/.test(s)||a.length>T.length||T.some(function(t,ti){return (a[ti]||'').length>t[1].length}))return zero();
+      var p=T.map(function(t,ti){return t[1].map(function(k,i){return +((a[ti]||'')[i]||0)})}); return valid(p)?p:zero();
+    }
+    window.wfLp={parse:parse,code:code,valid:valid}; // para las pruebas
+    var PTS, sumEl=document.getElementById('lpSum'), info=document.getElementById('lpInfo');
+    function txt(k,r){var v=k[5][Math.max(0,r-1)]||[]; return k[4].replace(/\{(\d)\}/g,function(m,j){return v[j]})}
+    function draw(){
+      var n=tot(PTS); sumEl.innerHTML='<b>Puntos: '+n+'/16</b>';
+      o.innerHTML=T.map(function(t,ti){return '<div><h4>'+t[0]+' · '+sumA(PTS[ti])+'</h4><ul>'+t[1].map(function(k,i){
+        var p=PTS[ti][i], op=isOpen(ti,PTS,i), why=op?'':below(ti,PTS,k[2])<k[2]?'Necesita '+k[2]+' puntos en este árbol.':'Necesita un punto en '+t[1][k[3]][0]+'.';
+        return '<li class="lpp'+(op?'':' off')+'"><div class="lpr"><button type="button" class="btn sec lpa" data-t="'+ti+'" data-i="'+i+'"'+(op&&p<k[1]&&n<16?'':' aria-disabled="true"')+'>'+k[0]+' <b class="mono">'+p+'/'+k[1]+'</b></button><button type="button" class="btn sec lpm" data-t="'+ti+'" data-i="'+i+'" aria-label="Quitar un punto de '+k[0]+'"'+(p?'':' disabled')+'>−</button></div><small>'+(p||k[1]<2?'':'Rango 1: ')+escH(txt(k,p))+(why?' <b>'+why+'</b>':'')+'</small></li>'}).join('')+'</ul></div>'}).join('');
+    }
+    o.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return; var ti=+b.dataset.t, i=+b.dataset.i, add=b.classList.contains('lpa'), p=PTS.map(function(t){return t.slice()});
+      if(add){if(!(tot(p)<16&&p[ti][i]<T[ti][1][i][1]&&isOpen(ti,p,i)))return; p[ti][i]++}else{p[ti][i]--; if(!valid(p))return}
+      PTS=p; setLS('wf-lp',code(PTS)); info.innerHTML=''; draw();
+      var f=o.querySelector('.'+(add?'lpa':'lpm')+'[data-t="'+ti+'"][data-i="'+i+'"]'); if(f.disabled)f=f.previousSibling; f.focus();
+    });
+    document.getElementById('lpReset').addEventListener('click',function(){PTS=zero(); setLS('wf-lp',''); draw()});
+    document.getElementById('lpLink').addEventListener('click',function(){
+      copyBtn(this,(/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://adrianv-coder.github.io/wow-forever-guia/'+(/^en/.test(document.documentElement.lang)?'en.html':''))+'?lp='+code(PTS)+'#legacy');
+    });
+    window.wfLpReload=function(){PTS=parse(getLS('wf-lp')); draw()};
+    var q=new URLSearchParams(location.search).get('lp'); // un reparto compartido no pisa el guardado hasta que lo cambies
+    PTS=parse(q!==null?q:getLS('wf-lp')); if(q!==null)info.innerHTML='<p class="note">Reparto compartido por enlace. Si lo cambias, se guarda como tuyo.</p>'; draw();
   })();
   // Rutas de profesiones (professions.json)
   whenView('v-economia',function(){
@@ -2584,6 +2695,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     });
   })();
   if(/[?&]b=/.test(location.search)&&!location.hash)history.replaceState(null,'','#calculadora');
+  if(/[?&]lp=/.test(location.search)&&!location.hash)history.replaceState(null,'','#legacy');
   route(true);
 })();
 </script>

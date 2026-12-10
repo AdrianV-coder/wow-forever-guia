@@ -79,11 +79,15 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 34 | Listas para la subasta: copiar los materiales de profesión y los consumibles como lista de la compra o para importar en Auctionator | Profesiones y Consumibles | Hecho |
 | 35 | Planificador de Legacy: los 65 desafíos para marcar, puntos por categoría, siguiente recompensa y puntos que puede gastar un personaje | Sistema Legacy | Hecho |
 | 36 | Calculadora de golpe: tope por especialización y nivel del enemigo (+0 a +3), golpe de talentos y lo que falta en el equipo | Estadísticas y equipo | Hecho |
+| 37 | Planificador de ventajas Legacy: los 3 árboles con las reglas del juego (16 puntos, filas de 5 y 10, requisitos), guardado por personaje y enlace para compartir | Sistema Legacy | Hecho |
+| 38 | Calculadora de defensa de tanque: cuánta Defensa falta para 440 y el crítico que aún te hace un jefe de banda | Estadísticas y equipo | Hecho |
+| 39 | Resumen de tus personajes: clase, nivel, profesión, piezas de equipo, jefes de la semana y puntos Legacy, y cambiar de personaje con un clic | Portada («Mi personaje») | Hecho |
+| 40 | Reinicio semanal en tu calendario: archivo .ics que se repite cada semana en la hora de Europa o de Américas | Bandas (reinicio semanal) | Hecho |
 
 ## Datos y fuentes
 
 - Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página). Iconos © Blizzard Entertainment, descargados de wow.zamimg.com.
-- Builds recomendadas, equipo pre-banda, rutas de profesiones, consumibles de banda, desafíos Legacy y topes de golpe: [wowhandbook.com](https://wowhandbook.com) (citado en la página). Los desafíos Legacy y los topes de golpe están escritos a mano en `index.html`.
+- Builds recomendadas, equipo pre-banda, rutas de profesiones, consumibles de banda, desafíos y ventajas Legacy, y topes de golpe y defensa: [wowhandbook.com](https://wowhandbook.com) (citado en la página). Los datos de Legacy, golpe y defensa están escritos a mano en `index.html`.
 - Reputación de The Watchers: [bald.gg](https://bald.gg) (citado en la página).
 - Mascotas del cazador: [guiahunterbm.com](https://guiahunterbm.com) (citado en la página).
 - Resto: guías de la comunidad y noticias de Blizzard, enlazadas al pie de la página.

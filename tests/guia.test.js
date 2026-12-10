@@ -455,6 +455,78 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
     await c.close();
   });
 
+  console.log('\nVentajas Legacy, defensa, resumen de personajes y calendario');
+  await check('ventajas Legacy: reglas, enlace y por personaje', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#legacy'); await p.waitForSelector('#lpOut .lpa');
+    const v = (s) => p.evaluate((s) => window.wfLp.code(window.wfLp.parse(s)), s);
+    assert.strictEqual(await v('1'), '', 'High Alert sin 5 puntos previos');
+    assert.strictEqual(await v('05'), '05');
+    assert.strictEqual(await v('001'), '', 'Talented sin Well Rested');
+    assert.strictEqual(await v('0510'), '051');
+    assert.strictEqual(await v('050331'), '050331', 'Frequent Flier con Field Guide y 10 previos');
+    assert.strictEqual(await v('050501'), '', 'Frequent Flier sin Field Guide');
+    assert.strictEqual(await v('05551-05'), '', 'más de 16');
+    const add = (t, i) => p.click(`.lpa[data-t="${t}"][data-i="${i}"]`, { force: true }); // las bloqueadas llevan aria-disabled
+    await add(0, 0); assert.match(await p.textContent('#lpSum'), /0\/16/);
+    for (let k = 0; k < 5; k++) await add(0, 1);
+    await add(0, 0);
+    assert.match(await p.textContent('#lpSum'), /6\/16/);
+    await p.click('.lpm[data-t="0"][data-i="1"]', { force: true });
+    assert.match(await p.textContent('#lpSum'), /6\/16/, 'deja quitar un punto que rompe el reparto');
+    const url = await captureCopy(p, 'lpLink');
+    assert.strictEqual(url, 'https://adrianv-coder.github.io/wow-forever-guia/?lp=15#legacy');
+    const q = await (await browser.newContext()).newPage();
+    await q.goto(U + '?lp=15'); await q.waitForSelector('#lpOut .lpa');
+    assert.match(q.url(), /#legacy$/); assert.match(await q.textContent('#lpSum'), /6\/16/);
+    assert.strictEqual(await q.evaluate(() => localStorage.getItem('wf-lp')), null);
+    await q.context().close();
+    await p.goto(U + '#inicio'); await p.click('#pjNew'); await p.goto(U + '#legacy');
+    assert.match(await p.textContent('#lpSum'), /0\/16/, 'el personaje nuevo hereda ventajas');
+    await p.goto(U + '#inicio'); await p.selectOption('#pjSel', '0'); await p.goto(U + '#legacy');
+    assert.match(await p.textContent('#lpSum'), /6\/16/);
+    await c.close();
+  });
+
+  await check('defensa de tanque: lo que falta para 440', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#estadisticas'); await p.waitForSelector('#dfOut p');
+    assert.deepStrictEqual(await p.evaluate(() => window.wfDef(400)), { left: 40, crit: 1.6 });
+    assert.deepStrictEqual(await p.evaluate(() => window.wfDef(460)), { left: 0, crit: 0 });
+    await p.fill('#dfIn', '420'); assert.match(await p.textContent('#dfOut'), /Te faltan 20 de Defensa/);
+    await p.fill('#dfIn', '440'); assert.match(await p.textContent('#dfOut'), /ya no te pueden hacer críticos/);
+    await c.close();
+  });
+
+  await check('resumen de personajes: una fila por personaje y cambia al pulsar', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U); await p.waitForTimeout(200);
+    assert.strictEqual(await p.locator('#pjSum tr').count(), 0, 'con un solo personaje no hace falta');
+    await p.fill('#pjName', 'Main'); await p.selectOption('#pjCls', '7'); await p.fill('#pjLvl', '60');
+    await p.click('#pjNew'); await p.fill('#pjName', 'Alt'); await p.selectOption('#pjCls', '0'); await p.fill('#pjLvl', '20');
+    const rows = await p.locator('#pjSum tbody tr').allTextContents();
+    assert.strictEqual(rows.length, 2); assert.match(rows[0], /Main.*Brujo.*60/); assert.match(rows[1], /Alt.*Guerrero.*20/);
+    await p.click('#pjSum [data-pj="0"]');
+    assert.strictEqual(await p.inputValue('#pjName'), 'Main');
+    assert.strictEqual(await p.getAttribute('#pjSum [data-pj="0"]', 'aria-current'), 'true');
+    await c.close();
+  });
+
+  await check('calendario: evento semanal en la hora de la región', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#bandas'); await p.waitForSelector('#icsBtn');
+    for (const [r, tz, h, wd] of [['eu', 'Europe/Paris', '05', 3], ['am', 'America/Los_Angeles', '07', 2]]) {
+      const t = await p.evaluate((r) => window.wfIcs(r), r);
+      assert.match(t, /RRULE:FREQ=WEEKLY/); assert.match(t, /^BEGIN:VCALENDAR\r\n/);
+      const m = t.match(new RegExp('DTSTART;TZID=' + tz + ':(\\d{4})(\\d\\d)(\\d\\d)T' + h + '0000'));
+      assert.ok(m, 'falta DTSTART en ' + tz);
+      assert.strictEqual(new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).getUTCDay(), wd);
+    }
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#icsBtn')]);
+    assert.strictEqual(dl.suggestedFilename(), 'reinicio-wow-forever.ics');
+    await c.close();
+  });
+
   await check('página en inglés: textos, calculadora, herramientas y sin errores', async () => {
     const c = await browser.newContext({ viewport: { width: 400, height: 900 } }), p = await c.newPage(), errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
