@@ -248,6 +248,16 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .tal.part .ic,.tal.full .ic{box-shadow:0 0 0 2px var(--cc,var(--gold)),0 0 12px -2px var(--cc,var(--gold))}
 .tctree h4 .ic{--s:24px;vertical-align:middle;margin-right:6px}
 .tcimport{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.tac{margin:6px 0 2px;padding:6px 10px;flex-basis:100%;font-size:14.5px}
+.tac summary{font-size:14px;color:var(--cyan)}
+.tac ul{margin:6px 0;padding-left:18px}
+.check .tac li{display:list-item;border:0;padding:2px 0}
+.check li:has(.tac){flex-wrap:wrap}
+.tsrc{font-size:13px;color:var(--muted);margin:6px 0}
+.reset{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0;font-size:14.5px}
+.reset select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.reset label{font-weight:600}
+.cmp td.a{color:var(--gold)} .cmp td.b{color:var(--cyan)}
 .tcsteps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}
 .tcsteps label{font-weight:600}
 .tcsteps input[type=range]{width:100%;accent-color:var(--cc,var(--gold));margin:8px 0}
@@ -907,6 +917,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <button type="button" class="live" id="tcReset">Vaciar todo</button>
 </div>
 <div class="tcimport"><select id="tcBuild" aria-label="Builds recomendadas" hidden></select></div>
+<div class="tcsteps" id="tcCmp" hidden>
+  <b>Comparar builds</b>
+  <div class="tcimport"><select id="cmpA" aria-label="Build A"></select><select id="cmpB" aria-label="Build B"></select></div>
+  <div id="cmpOut"></div>
+</div>
 <div class="tcsteps" id="tcSteps" hidden>
   <label for="tcLvl">Orden por nivel: <b id="tcLvlOut"></b></label>
   <input type="range" id="tcLvl" min="0" max="0" step="1" value="0">
@@ -1333,6 +1348,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="tip"><b>Consejo.</b> Empieza la cadena mientras subes por las Estepas Ardientes o Kargath. Para UBRS necesitas además el Sello de ascensión, que se consigue en LBRS.</div>
 <h3>Explorador de bandas</h3>
 <p>Elige una banda para ver su ficha y marca los jefes que vayas derrotando (se guarda en este navegador).</p>
+<div class="reset"><label for="regSel">Región</label><select id="regSel"><option value="eu">Europa</option><option value="am">Américas</option></select><span id="resetTxt" aria-live="polite"></span></div>
 <div class="rtabs" role="group" aria-label="Banda">
   <button type="button" data-raid="bd" aria-pressed="true">Barrow Deeps</button>
   <button type="button" data-raid="hs" aria-pressed="false">Hyjal Summit</button>
@@ -1342,7 +1358,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <div class="rfacts"><div><b>10</b><span>jugadores</span></div><div><b>8</b><span>jefes</span></div><div><b>60</b><span>nivel</span></div><div><b>No</b><span>necesita acceso</span></div></div>
   <p>Los 5 primeros jefes están abiertos. Cada uno suelta un <b>fragmento del Broche de los Guardianes</b> (<em>Brooch of the Wardens</em>), que solo puede forjar quien tenga reputación suficiente con <b>The Watchers</b>. El broche abre la puerta de los 3 últimos jefes.</p>
   <p class="note"><b>Primeras partidas.</b> Según los registros de los primeros días (no oficial), Chillhowl siempre cae primero, y después se han visto Well of Sorrow, Khalith, Elder Tangleclaw y Amethrax. Eso pone en duda que Well of Sorrow esté tras la puerta del broche: compruébalo en el juego. Una fuente llama «Deepscar Matriarch» al primer jefe.</p>
-  <ul class="check" id="rbd"><li><input type="checkbox" id="rbd1"><label for="rbd1">Chillhowl</label></li><li><input type="checkbox" id="rbd2"><label for="rbd2">Khalith the Dreadspinner</label></li><li><input type="checkbox" id="rbd3"><label for="rbd3">Amethrax</label></li><li><input type="checkbox" id="rbd4"><label for="rbd4">Ravus y Darlissa</label></li><li><input type="checkbox" id="rbd5"><label for="rbd5">Elder Tangleclaw</label></li><li><input type="checkbox" id="rbd6"><label for="rbd6">Well of Sorrow <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd7"><label for="rbd7">Del'lynar Songwood <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd8"><label for="rbd8">Sonya Darkhallow <span class="chip c-new">Tras la puerta</span> (probable jefe final)</label></li></ul>
+  <p class="tsrc">Solo hay táctica fiable de Khalith; del resto, las guías dicen que aún no se conocen.</p>
+  <ul class="check" id="rbd"><li><input type="checkbox" id="rbd1"><label for="rbd1">Chillhowl</label></li><li><input type="checkbox" id="rbd2"><label for="rbd2">Khalith the Dreadspinner</label><details class="tac"><summary>Táctica</summary><ul><li><b>Vida compartida:</b> Khalith y la araña Broodweaver Arrax comparten la vida; el daño a cualquiera cuenta para las dos.</li><li><b>Khalith ignora la amenaza:</b> elige a un jugador y lo persigue por una sala con telarañas que ralentizan. El perseguido corre por suelo despejado y lejos del grupo.</li><li><b>La araña pequeña no se puede tanquear:</b> fija a un jugador y lo envuelve en un capullo; el grupo debe liberarlo.</li></ul><p class="tsrc">Fuente: <a href="https://umbralmarket.com/forever/guides/barrow-deeps/khalith-the-dreadspinner" target="_blank" rel="noopener">Umbral Market</a> · 10 dic 2026. Puede cambiar con los arreglos.</p></details></li><li><input type="checkbox" id="rbd3"><label for="rbd3">Amethrax</label></li><li><input type="checkbox" id="rbd4"><label for="rbd4">Ravus y Darlissa</label></li><li><input type="checkbox" id="rbd5"><label for="rbd5">Elder Tangleclaw</label></li><li><input type="checkbox" id="rbd6"><label for="rbd6">Well of Sorrow <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd7"><label for="rbd7">Del'lynar Songwood <span class="chip c-new">Tras la puerta</span></label></li><li><input type="checkbox" id="rbd8"><label for="rbd8">Sonya Darkhallow <span class="chip c-new">Tras la puerta</span> (probable jefe final)</label></li></ul>
 </div>
 <div class="raid" data-raid="hs" hidden>
   <div class="rfacts"><div><b>20</b><span>jugadores</span></div><div><b>13</b><span>jefes</span></div><div><b>60</b><span>nivel</span></div><div><b>No</b><span>acceso anunciado</span></div></div>
@@ -1353,12 +1370,13 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     <li><b>Desencantar</b> equipo de Hyjal da <em>Malleable Essence of Nature</em>, que se usa en las piezas fabricadas.</li>
     <li><b>Legendaria:</b> Blizzard ha anunciado <em>Taldramir, the Whispering Wood</em>; no está confirmado de qué banda sale.</li>
   </ul>
-  <ul class="check" id="rhs"><li><input type="checkbox" id="rhs1"><label for="rhs1">Bandalar</label></li><li><input type="checkbox" id="rhs2"><label for="rhs2">Ancient of Decay</label></li><li><input type="checkbox" id="rhs3"><label for="rhs3">Time-Lost Battalion</label></li><li><input type="checkbox" id="rhs4"><label for="rhs4">Sylvestris Dusksong</label></li><li><input type="checkbox" id="rhs5"><label for="rhs5">Old Gloomlurker</label></li><li><input type="checkbox" id="rhs6"><label for="rhs6">Gharalis the Abyssal</label></li><li><input type="checkbox" id="rhs7"><label for="rhs7">Kathris the Haunted</label></li><li><input type="checkbox" id="rhs8"><label for="rhs8">Anara Chillwind</label></li><li><input type="checkbox" id="rhs9"><label for="rhs9">Elder Minderel</label></li><li><input type="checkbox" id="rhs10"><label for="rhs10">Tracker Stillwind</label></li><li><input type="checkbox" id="rhs11"><label for="rhs11">Council of Thorns</label></li><li><input type="checkbox" id="rhs12"><label for="rhs12">Nythus the Dreambound</label></li><li><input type="checkbox" id="rhs13"><label for="rhs13">The Wild King</label></li></ul>
+  <p class="tsrc">Solo hay táctica fiable de Bandalar; del resto, las guías dicen que aún no se conocen.</p>
+  <ul class="check" id="rhs"><li><input type="checkbox" id="rhs1"><label for="rhs1">Bandalar</label><details class="tac"><summary>Táctica</summary><ul><li><b>Grupo:</b> 2 tanques y 4–5 sanadores. Unos 1,88 millones de vida.</li><li><b>Tajo salvaje:</b> golpe en cono delante de él; solo el tanque principal se pone delante.</li><li><b>Fuerza de la naturaleza:</b> a los ~20 s y luego cada minuto invoca 7 ents; el segundo tanque los recoge y los lleva a cuerpo a cuerpo para que caigan con el daño en área.</li><li><b>Raíces enredadoras:</b> inmovilizan; los sanadores las disipan.</li><li><b>Cólera del cielo:</b> marca a 3 jugadores para recibir rayos: separaos del grupo y entre vosotros.</li></ul><p class="tsrc">Fuente: <a href="https://www.warcrafttavern.com/forever/guides/bandalar" target="_blank" rel="noopener">Warcraft Tavern</a> · 10 dic 2026. Puede cambiar con los arreglos.</p></details></li><li><input type="checkbox" id="rhs2"><label for="rhs2">Ancient of Decay</label></li><li><input type="checkbox" id="rhs3"><label for="rhs3">Time-Lost Battalion</label></li><li><input type="checkbox" id="rhs4"><label for="rhs4">Sylvestris Dusksong</label></li><li><input type="checkbox" id="rhs5"><label for="rhs5">Old Gloomlurker</label></li><li><input type="checkbox" id="rhs6"><label for="rhs6">Gharalis the Abyssal</label></li><li><input type="checkbox" id="rhs7"><label for="rhs7">Kathris the Haunted</label></li><li><input type="checkbox" id="rhs8"><label for="rhs8">Anara Chillwind</label></li><li><input type="checkbox" id="rhs9"><label for="rhs9">Elder Minderel</label></li><li><input type="checkbox" id="rhs10"><label for="rhs10">Tracker Stillwind</label></li><li><input type="checkbox" id="rhs11"><label for="rhs11">Council of Thorns</label></li><li><input type="checkbox" id="rhs12"><label for="rhs12">Nythus the Dreambound</label></li><li><input type="checkbox" id="rhs13"><label for="rhs13">The Wild King</label></li></ul>
 </div>
 <div class="raid" data-raid="ony" hidden>
   <div class="rfacts"><div><b>40</b><span>jugadores</span></div><div><b>1</b><span>jefe</span></div><div><b>60</b><span>nivel</span></div><div><b>Sí</b><span>Amuleto de Fuego de Draco</span></div></div>
   <p>Está en el Marjal Revolcafango. Cada jugador necesita el <b>Amuleto de Fuego de Draco</b> en las bolsas (cadena de acceso explicada más arriba).</p>
-  <ul class="check" id="rony"><li><input type="checkbox" id="rony1"><label for="rony1">Onyxia</label></li></ul>
+  <ul class="check" id="rony"><li><input type="checkbox" id="rony1"><label for="rony1">Onyxia</label><details class="tac"><summary>Táctica</summary><ul><li><b>Más dura que la original:</b> Blizzard la ha ajustado al poder de los jugadores de Forever y ha cambiado Aliento profundo.</li><li><b>Fase 1:</b> el tanque la gira para que el aliento y la cola no den al grupo; nadie detrás ni delante de ella.</li><li><b>Fase 2 (65 %):</b> despega y salen dragonantes. Los tanques recogen los dragonantes; el resto la ataca a distancia y se aparta de la línea de Aliento profundo.</li><li><b>Fase 3:</b> vuelve al suelo, parecida a la fase 1.</li></ul><p class="tsrc">Fuente: <a href="https://www.icy-veins.com/wow-forever/onyxia-boss-guide" target="_blank" rel="noopener">Icy Veins</a> · 10 dic 2026. Puede cambiar con los arreglos.</p></details></li></ul>
 </div>
 <h3>Hoja de ruta</h3>
 <div class="tbl"><table>
@@ -1704,6 +1722,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v19:</b> instalable en el móvil y sin conexión (web), tácticas de Bandalar, Khalith y Onyxia, reinicio semanal con cuenta atrás y comparador de builds.</li>
 <li><b>v18:</b> orden de talentos por nivel en 19 builds de subir (6 nuevas), bandas tras la apertura, parche del 9 de diciembre, accesibilidad revisada y vista para imprimir.</li>
 <li><b>v17:</b> 44 builds recomendadas en la calculadora, parche del 3 de diciembre, carga más ligera y pruebas automáticas antes de publicar.</li>
 <li><b>v16:</b> descripciones de los talentos en español y copia de seguridad del progreso.</li>
@@ -1771,6 +1790,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><a href="https://wowhandbook.com" target="_blank" rel="noopener">wowhandbook.com: builds recomendadas</a></li>
 <li><a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026" target="_blank" rel="noopener">Blizzard: hotfixes del 9 de diciembre</a></li>
 <li><a href="https://timesaver.gg/guides/wow-forever/raids" target="_blank" rel="noopener">Timesaver: bandas en directo</a></li>
+<li><a href="https://www.warcrafttavern.com/forever/guides/bandalar" target="_blank" rel="noopener">Warcraft Tavern: Bandalar</a></li>
+<li><a href="https://umbralmarket.com/forever/guides/barrow-deeps/khalith-the-dreadspinner" target="_blank" rel="noopener">Umbral Market: Khalith</a></li>
+<li><a href="https://www.icy-veins.com/wow-forever/onyxia-boss-guide" target="_blank" rel="noopener">Icy Veins: Onyxia</a></li>
+<li><a href="https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live" target="_blank" rel="noopener">Blizzard: bandas abiertas y reinicios</a></li>
 <li><a href="https://maxroll.gg/wow-forever/news/wow-forever-class-deep-dives-whats-changing-for-all-nine-classes" target="_blank" rel="noopener">Maxroll: cambios de clases</a></li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/skyborne/" target="_blank" rel="noopener">Warcraft Tavern: Skyborne</a></li>
 <li><a href="https://www.windowscentral.com/gaming/blizzard/world-of-warcraft-forever-is-blizzards-take-on-classic-revamping-vanilla-azeroth" target="_blank" rel="noopener">Windows Central: anuncio</a></li>
@@ -1814,7 +1837,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   (function(){
     var open=new Date(2026,11,9), now=new Date(), e=document.getElementById('evt'); if(!e)return;
     var p=e.querySelector('p');
-    if(now>=open){p.innerHTML='<b>Bandas abiertas desde el 9 de diciembre:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). Primera victoria en Hyjal el 9 y primera banda completa el 10. <a href="#bandas">Ver bandas</a>'}
+    if(now>=open){p.innerHTML='<b>Bandas abiertas desde el 9 de diciembre:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). Primera victoria en Hyjal el 9 y primera banda completa el 10. <span id="evtReset"></span> <a href="#bandas">Ver bandas</a>'}
     else{var d=Math.ceil((open-now)/864e5); p.innerHTML='<b>Faltan '+d+(d===1?' día':' días')+' para las bandas</b> (9 de diciembre): Barrow Deeps, Hyjal Summit y Guarida de Onyxia. <a href="#bandas">Ver bandas</a>'}
   })();
   // Portada: tarjetas de clase y test
@@ -2011,6 +2034,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
         });
         el.appendChild(g); box.appendChild(el);
       });
+      if(typeof renderCmp==='function'&&D.classes[ci].builds)renderCmp();
     }
     function pick(i){ci=i; box.style.setProperty('--cc','var(--c-'+D.classes[i].id+')'); [].forEach.call(cbar.children,function(b,k){b.setAttribute('aria-pressed',String(k===i))}); load(); render(); fillBuilds(); hideSteps(); try{localStorage.setItem('wf-tc-class',i)}catch(e){}}
     modeB.addEventListener('click',function(){removing=!removing; modeB.setAttribute('aria-pressed',String(removing))});
@@ -2044,9 +2068,22 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     document.getElementById('tcLoad').addEventListener('click',function(){if(D)hideSteps(),loadCode(document.getElementById('tcIn').value.trim())});
     // Builds recomendadas de la clase activa (vienen en talents.json desde scripts/builds.json)
     var bsel=document.getElementById('tcBuild');
+    var cmpBox=document.getElementById('tcCmp'), cmpA=document.getElementById('cmpA'), cmpB=document.getElementById('cmpB'), cmpOut=document.getElementById('cmpOut');
+    function cmpPts(v){return v==='cur'?pts:D.classes[ci].builds[+v].code.split('-').map(function(p){return p.split('').map(Number)})}
+    function renderCmp(){
+      if(cmpBox.hidden)return;
+      var tr=D.classes[ci].trees, A=cmpPts(cmpA.value), B=cmpPts(cmpB.value), rows=[];
+      tr.forEach(function(t,ti){t.talents.forEach(function(u,j){if(A[ti][j]!==B[ti][j])rows.push('<tr><td>'+esc(u.n)+'</td><td class="a">'+A[ti][j]+'/'+u.m+'</td><td class="b">'+B[ti][j]+'/'+u.m+'</td></tr>')})});
+      var tot=function(X){return X.map(function(a){return a.reduce(function(x,y){return x+y},0)}).join('/')};
+      cmpOut.innerHTML='<p>A: <b>'+tot(A)+'</b> · B: <b>'+tot(B)+'</b> · '+rows.length+' talentos distintos</p>'+(rows.length?'<div class="tbl" tabindex="0"><table class="cmp"><thead><tr><th>Talento</th><th>A</th><th>B</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<p>Son iguales.</p>');
+    }
+    [cmpA,cmpB].forEach(function(x){x.addEventListener('change',renderCmp)});
     function fillBuilds(){
       var bs=D.classes[ci].builds||[]; bsel.hidden=!bs.length;
       var grp=function(t,lab){var l=bs.filter(function(b){return b.t===t}); return l.length?'<optgroup label="'+lab+'">'+l.map(function(b){return '<option value="'+bs.indexOf(b)+'">'+esc(b.n)+'</option>'}).join('')+'</optgroup>':''};
+      cmpBox.hidden=!bs.length;
+      var opts='<option value="cur">Tu build actual</option>'+bs.map(function(b,k){return '<option value="'+k+'">'+esc(b.n)+'</option>'}).join('');
+      cmpA.innerHTML=opts; cmpB.innerHTML=opts; if(bs.length)cmpB.value='0'; renderCmp();
       bsel.innerHTML='<option value="">Builds recomendadas de '+esc(D.classes[ci].name.toLowerCase())+'…</option>'+grp('subir','Para subir de nivel (reparto a nivel 60)')+grp('nivel60','Nivel 60');
     }
     // Orden por nivel de las builds de subir: cada paso es el código acumulado en ese nivel
@@ -2188,6 +2225,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   var tbtn=document.getElementById('themeBtn'), root=document.documentElement;
   if(/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:'){
     tbtn.hidden=false;
+    if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});
     var pb=document.getElementById('printBtn'); pb.hidden=false; pb.addEventListener('click',function(){window.print()});
     try{var st=localStorage.getItem('wf-theme'); if(st==='light'||st==='dark')root.setAttribute('data-theme',st)}catch(e){}
     tbtn.addEventListener('click',function(){
@@ -2224,6 +2262,30 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   addEventListener('afterprint',function(){closedForPrint.forEach(function(d){d.open=false}); closedForPrint=[]});
   // Zonas con desplazamiento (tablas, pasos): enfocables para poder moverlas con el teclado
   document.querySelectorAll('.tbl, #tcStepList').forEach(function(el){el.tabIndex=0});
+  // Reinicio semanal de bandas (Blizzard): Europa mié 05:00 hora de París; Américas mar 07:00 hora de Los Ángeles
+  var REG={eu:{tz:'Europe/Paris',wd:'Wed',h:5,n:'Europa'},am:{tz:'America/Los_Angeles',wd:'Tue',h:7,n:'Américas'}};
+  function nextReset(r,from){
+    var R=REG[r], f=new Intl.DateTimeFormat('en-US',{timeZone:R.tz,weekday:'short',hour:'numeric',hourCycle:'h23'}), t=new Date(from||Date.now()); t.setUTCMinutes(0,0,0);
+    for(var i=1;i<=24*8;i++){var d=new Date(t.getTime()+i*36e5), p=f.formatToParts(d), w=p.filter(function(x){return x.type==='weekday'})[0].value, hh=+p.filter(function(x){return x.type==='hour'})[0].value; if(w===R.wd&&hh===R.h)return d}
+  }
+  window.wfNextReset=nextReset; // para las pruebas
+  var regSel=document.getElementById('regSel'), resetTxt=document.getElementById('resetTxt'), evtReset=document.getElementById('evtReset');
+  function showReset(){
+    var r=regSel.value, R=REG[r], nx=nextReset(r), ms=nx-Date.now(), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5);
+    var fmt=function(o){return nx.toLocaleString('es-ES',Object.assign({weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'},o))};
+    var txt='Próximo reinicio ('+R.n+'): '+fmt({timeZone:R.tz})+' hora de '+(r==='eu'?'París':'Los Ángeles')+' · en tu hora: '+fmt({})+' · faltan '+d+' d '+h+' h.';
+    resetTxt.textContent=txt; if(evtReset)evtReset.textContent='Próximo reinicio ('+R.n+'): faltan '+d+' d '+h+' h.';
+    // Si ha pasado un reinicio desde la última visita, se desmarcan los jefes (las demás listas no)
+    var last=new Date(nx.getTime()-7*864e5).toISOString(), key=r+'|'+last, prev=null; // shortcut: en la semana del cambio de hora el reinicio anterior puede desviarse 1 h
+    try{prev=localStorage.getItem('wf-raid-week')}catch(e){}
+    if(prev&&prev.split('|')[0]===r&&prev.split('|')[1]<last){
+      document.querySelectorAll('#rbd input:checked, #rhs input:checked, #rony input:checked').forEach(function(c){c.checked=false; c.dispatchEvent(new Event('change'))});
+      resetTxt.textContent=txt+' Reinicio semanal: marcas de jefes vaciadas.';
+    }
+    try{localStorage.setItem('wf-raid-week',key); localStorage.setItem('wf-region',r)}catch(e){}
+  }
+  try{var sr=localStorage.getItem('wf-region'); if(sr==='am')regSel.value='am'}catch(e){}
+  regSel.addEventListener('change',showReset); showReset(); setInterval(showReset,6e4);
   route(true);
 })();
 </script>

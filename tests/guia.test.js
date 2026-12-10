@@ -7,7 +7,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const SITE = path.join(__dirname, '..', '_site');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
 function serve() {
   return new Promise((ok) => {
@@ -214,6 +214,75 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
     assert.strictEqual(await q.inputValue('#mylvl'), '42');
     assert.ok(await q.isChecked('#h10'));
     await A.close(); await B.close();
+  });
+
+  console.log('\nBandas, comparador y app');
+  await check('tácticas de Bandalar, Khalith y Onyxia sin romper las marcas', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#bandas'); await p.waitForTimeout(200);
+    await p.click('.rtabs button[data-raid="hs"]');
+    await p.click('#rhs li:first-child .tac summary');
+    assert.match(await p.textContent('#rhs li:first-child .tac'), /Tajo salvaje/);
+    await p.check('#rhs1');
+    assert.strictEqual(await p.evaluate(() => document.getElementById('rhs').previousElementSibling.textContent), '1/13 completado');
+    await p.click('.rtabs button[data-raid="bd"]');
+    assert.match(await p.textContent('#rbd li:nth-child(2) .tac'), /Broodweaver Arrax/);
+    assert.match(await p.textContent('#rony li .tac'), /65 %/);
+    await c.close();
+  });
+
+  await check('reinicio semanal: fechas por región y horario de verano', async () => {
+    const c = await browser.newContext(), p = await c.newPage(); await p.goto(U);
+    const r = await p.evaluate(() => [
+      wfNextReset('eu', Date.UTC(2026, 11, 10, 12)).toISOString(),
+      wfNextReset('am', Date.UTC(2026, 11, 10, 12)).toISOString(),
+      wfNextReset('eu', Date.UTC(2027, 5, 1, 12)).toISOString(),
+      wfNextReset('am', Date.UTC(2027, 5, 1, 12)).toISOString()]);
+    assert.deepStrictEqual(r, ['2026-12-16T04:00:00.000Z', '2026-12-15T15:00:00.000Z', '2027-06-02T03:00:00.000Z', '2027-06-01T14:00:00.000Z']);
+    assert.match(await p.textContent('#evtReset'), /Próximo reinicio \(Europa\): faltan/);
+    await c.close();
+  });
+
+  await check('reinicio semanal: vacía las marcas de jefes y nada más', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.clock.install({ time: new Date('2026-12-15T12:00:00Z') });
+    await p.goto(U + '#bandas'); await p.waitForTimeout(200);
+    await p.check('#rbd1'); await p.goto(U + '#subir'); await p.check('#h10');
+    await p.clock.setSystemTime(new Date('2026-12-16T06:00:00Z'));
+    await p.goto(U + '#bandas'); await p.reload(); await p.waitForTimeout(200);
+    assert.ok(!(await p.isChecked('#rbd1')), 'no vacía las marcas de jefes');
+    assert.match(await p.textContent('#resetTxt'), /marcas de jefes vaciadas/);
+    await p.goto(U + '#subir'); assert.ok(await p.isChecked('#h10'), 'vacía otras listas');
+    await p.reload(); await p.goto(U + '#bandas'); await p.check('#rbd1'); await p.reload(); await p.waitForTimeout(200);
+    assert.ok(await p.isChecked('#rbd1'), 'vacía las marcas en la misma semana');
+    await c.close();
+  });
+
+  await check('comparar builds: solo las diferencias y totales correctos', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#calculadora'); await p.waitForSelector('#tcClass button');
+    await p.click('#tcClass button:nth-child(8)'); // Brujo
+    assert.ok(await p.isVisible('#tcCmp'));
+    await p.selectOption('#cmpA', '0'); await p.selectOption('#cmpB', '1');
+    const rows = await p.$$eval('#cmpOut tbody tr', (t) => t.map((r) => [...r.cells].map((x) => x.textContent)));
+    assert.ok(rows.length > 0 && rows.every((r) => r[1] !== r[2]), 'muestra filas iguales');
+    const tot = await p.textContent('#cmpOut p');
+    await p.selectOption('#tcBuild', '0'); const s0 = (await p.textContent('#tcSum')).match(/Brujo (\S+)/)[1];
+    assert.ok(tot.includes('A: ' + s0), `totales A (${tot}) vs ${s0}`);
+    await p.selectOption('#cmpA', 'cur'); await p.selectOption('#cmpB', '0');
+    assert.match(await p.textContent('#cmpOut'), /Son iguales/);
+    await c.close();
+  });
+
+  await check('app instalable: manifiesto, service worker y sin conexión', async () => {
+    assert.ok(!fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').includes('rel="manifest"'), 'el artifact no debe llevar manifiesto');
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U); assert.ok(await p.$('link[rel="manifest"]'));
+    await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(300);
+    await c.setOffline(true);
+    await p.goto(U + '#calculadora'); await p.waitForSelector('#tcClass button', { timeout: 5000 });
+    assert.match(await p.textContent('#tcSum'), /\/51 puntos/);
+    await c.close();
   });
 
   await browser.close(); srv.close();

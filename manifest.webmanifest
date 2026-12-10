@@ -1,0 +1,15 @@
+{
+  "name": "Guía de WoW Forever",
+  "short_name": "WoW Forever",
+  "description": "Guía en español para aprender a jugar a World of Warcraft: Forever.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1016",
+  "theme_color": "#0a1016",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

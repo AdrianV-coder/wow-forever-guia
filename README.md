@@ -20,6 +20,7 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 | `tests/guia.test.js` | Pruebas de la web con Playwright (navegación, buscador, calculadora, builds y orden por nivel, herramientas, copia de seguridad, impresión) y accesibilidad con axe-core en las 8 vistas, en escritorio oscuro y móvil claro. |
 | `package.json` | Solo para las pruebas: Playwright 1.63.0 y axe-core 4.14.1. |
 | `scripts/talent-desc-es.json` | Traducción propia de las descripciones: frase en inglés con huecos `{0}`, `{1}`… → frase en español con los mismos huecos. |
+| `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | App instalable y sin conexión, solo en la web (los iconos se generan con `scripts/build-app-icons.py`). Al publicar cambios importantes, sube la versión de `CACHE` en `sw.js`. |
 | `.github/workflows/pages.yml` | En cada push a `main` ejecuta las pruebas y, si pasan, publica la web en GitHub Pages. |
 
 ## Cómo trabajar
@@ -55,6 +56,10 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 18 | Bandas tras la apertura: orden visto en los registros, Hyjal de orden libre, primeras victorias y hotfix del 9 de diciembre | Bandas, Últimos parches, portada | Hecho |
 | 19 | Accesibilidad: contrastes, nombres accesibles, tablas desplazables con teclado; axe-core sin fallos graves en las pruebas | Toda la página | Hecho |
 | 20 | Vista para imprimir: solo la vista activa, sin controles, con desplegables abiertos y URLs de los enlaces; botón «Imprimir» en la web | Toda la página | Hecho |
+| 21 | Instalable en el móvil y usable sin conexión (manifiesto + service worker, red primero), solo en la web | Web de GitHub | Hecho |
+| 22 | Tácticas de Bandalar, Khalith y Onyxia en el explorador de bandas, con fuente; del resto aún no hay tácticas fiables | Bandas | Hecho |
+| 23 | Reinicio semanal por región (Europa/Américas) con cuenta atrás, respetando el horario de verano; las marcas de jefes se vacían solas tras cada reinicio | Bandas y portada | Hecho |
+| 24 | Comparar dos builds (o tu build actual) y ver solo los talentos que cambian | Calculadora | Hecho |
 
 ## Datos y fuentes
 
