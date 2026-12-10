@@ -5,6 +5,7 @@
     "test": "./scripts/build-pages.sh && node tests/guia.test.js"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "axe-core": "4.14.1"
   }
 }

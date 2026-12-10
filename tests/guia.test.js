@@ -115,7 +115,7 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
           total++;
         }
       }
-      assert.strictEqual(total, 44);
+      assert.strictEqual(total, 50);
     });
 
     await check('Mi nivel, mapa de niveles y oro', async () => {
@@ -147,6 +147,50 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
       assert.strictEqual(await p.evaluate(() => [...document.querySelectorAll('details.cls')].find((d) => d.open).querySelector('summary').textContent.split(' ·')[0]), 'Brujo');
       await p.waitForSelector('#tcClass button');
       assert.match(await p.textContent('#tcSum'), /^Brujo/);
+    });
+
+    await check('orden de talentos por nivel', async () => {
+      await p.goto(U + '#calculadora'); await p.waitForSelector('#tcClass button');
+      await p.click('#tcClass button:nth-child(3)'); // Cazador
+      const v = await p.$$eval('#tcBuild option', (o) => o.filter((x) => x.textContent === 'Dominio de bestias').map((x) => x.value));
+      await p.selectOption('#tcBuild', v[0]);
+      assert.ok(await p.isVisible('#tcSteps'), 'no aparece la barra de nivel');
+      assert.match(await p.textContent('#tcSum'), /51\/51/);
+      const steps = await p.$$eval('#tcStepList li b', (l) => l.map((x) => +x.textContent.replace(/\D/g, '')));
+      for (const [i, lvl] of steps.entries()) {
+        await p.$eval('#tcLvl', (el, x) => { el.value = x; el.dispatchEvent(new Event('input')); }, i);
+        const n = +(await p.textContent('#tcSum')).match(/(\d+)\/51/)[1];
+        assert.ok(n <= lvl - 9 && n > 0, `nivel ${lvl}: ${n} puntos`);
+        assert.ok(await p.isVisible('#tcSteps'), 'la barra desaparece al moverla');
+      }
+      await p.click('#tcClass button:nth-child(1)');
+      assert.ok(!(await p.isVisible('#tcSteps')), 'la barra sigue al cambiar de clase');
+    });
+
+    await check('accesibilidad (axe) sin fallos graves en las 8 vistas', async () => {
+      const found = [];
+      for (const v of ['inicio', 'empezar', 'personaje', 'mundo', 'contenido', 'economia', 'jcj', 'comunidad']) {
+        await p.goto(U + '#' + v); await p.waitForTimeout(500);
+        if (v === 'personaje') await p.waitForSelector('#tcTrees .tal');
+        await p.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+        const res = await p.evaluate(async () => (await axe.run(document.querySelector('.view.on'), { resultTypes: ['violations'] })).violations
+          .filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ' (' + x.nodes.length + ')'));
+        if (res.length) found.push(v + ': ' + res.join(', '));
+      }
+      assert.ok(!found.length, found.join(' | '));
+    });
+
+    await check('impresión: solo la vista activa, sin controles y con desplegables abiertos', async () => {
+      await p.goto(U + '#clases'); await p.waitForTimeout(300);
+      await p.emulateMedia({ media: 'print' });
+      assert.ok(!(await p.isVisible('.topbar')), 'la barra superior sale al imprimir');
+      assert.ok(await p.isVisible('#clases'));
+      assert.ok(!(await p.isVisible('#v-inicio .hero')));
+      await p.evaluate(() => dispatchEvent(new Event('beforeprint')));
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('.view.on details')].every((d) => d.open)));
+      await p.evaluate(() => dispatchEvent(new Event('afterprint')));
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('.view.on details.cls')].filter((d) => d.open).length <= 1), 'no restaura los desplegables');
+      await p.emulateMedia({ media: 'screen' });
     });
 
     await check('sin errores de consola ni descargas fallidas', async () => {

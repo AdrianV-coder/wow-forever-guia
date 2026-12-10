@@ -56,9 +56,10 @@ for en, es in CLASES.items():
         trees.append({'name': TREES.get(tr['name'], tr['name']), 'i': ICONS.get(tr['icon'], -1), 'talents': tal})
     out['classes'].append({'id': en.lower(), 'name': es, 'source': c.get('source', ''), 'trees': trees})
 
-def check_build(c, pts):
+def check_build(c, pts, limit=51, exact=True):
     """Reglas del juego: rango máximo, 5 puntos por fila, flechas al máximo y 51 puntos."""
-    assert sum(map(sum, pts)) == 51, 'no suma 51'
+    n = sum(map(sum, pts))
+    assert n == limit if exact else n <= limit, '%d puntos (límite %d)' % (n, limit)
     for tr, p in zip(c['trees'], pts):
         for j, t in enumerate(tr['talents']):
             if not p[j]:
@@ -83,7 +84,22 @@ for c in out['classes']:
             check_build(c, pts)
         except AssertionError as e:
             raise SystemExit('Build «%s» (%s) no cumple las reglas: %s' % (b['name'], c['id'], e))
-        c['builds'].append({'n': b['name'], 't': b['type'], 'url': b['url'], 'code': '-'.join(''.join(map(str, p)) for p in pts)})
+        code = '-'.join(''.join(map(str, p)) for p in pts)
+        x = {'n': b['name'], 't': b['type'], 'url': b['url'], 'code': code}
+        if b.get('steps'):
+            # orden por nivel: cada paso cumple las reglas con, como mucho, nivel - 9 puntos
+            for lvl, sc in b['steps']:
+                sp = [[int(d) for d in part] for part in sc.split('-')]
+                if [len(p) for p in sp] != [len(tr['talents']) for tr in c['trees']]:
+                    raise SystemExit('Build «%s» (%s): el paso de nivel %d no encaja con los talentos actuales' % (b['name'], c['id'], lvl))
+                try:
+                    check_build(c, sp, lvl - 9, exact=False)
+                except AssertionError as e:
+                    raise SystemExit('Build «%s» (%s), nivel %d: %s' % (b['name'], c['id'], lvl, e))
+            if b['steps'][-1][1] != code:
+                raise SystemExit('Build «%s» (%s): el último paso no es la build final' % (b['name'], c['id']))
+            x['s'] = b['steps']
+        c['builds'].append(x)
 out['buildsSource'] = BUILDS['source']
 
 if missing:

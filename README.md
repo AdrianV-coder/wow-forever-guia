@@ -16,9 +16,9 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 | `scripts/update-talents.py` | Regenera `talents.json` desde talentsforever.com. |
 | `scripts/build-icons.py` | Descarga los iconos de wow.zamimg.com y genera `talent-icons.webp` y `scripts/talent-icons.json`. |
 | `scripts/talent-names-es.json` | Traducción propia de los nombres de talentos y árboles (inglés → español). |
-| `scripts/builds.json` | Builds recomendadas (de wowhandbook.com): reparto por nombre de talento en inglés. `update-talents.py` comprueba que cumplan las reglas. |
-| `tests/guia.test.js` | Pruebas de la web con Playwright (navegación, buscador, calculadora, builds, herramientas, copia de seguridad), en escritorio oscuro y móvil claro. |
-| `package.json` | Solo para las pruebas: Playwright fijado a 1.63.0. |
+| `scripts/builds.json` | Builds recomendadas (de wowhandbook.com): reparto por nombre de talento en inglés y, en las de subir, los pasos por nivel (`steps`). `update-talents.py` comprueba que la build y cada paso cumplan las reglas. |
+| `tests/guia.test.js` | Pruebas de la web con Playwright (navegación, buscador, calculadora, builds y orden por nivel, herramientas, copia de seguridad, impresión) y accesibilidad con axe-core en las 8 vistas, en escritorio oscuro y móvil claro. |
+| `package.json` | Solo para las pruebas: Playwright 1.63.0 y axe-core 4.14.1. |
 | `scripts/talent-desc-es.json` | Traducción propia de las descripciones: frase en inglés con huecos `{0}`, `{1}`… → frase en español con los mismos huecos. |
 | `.github/workflows/pages.yml` | En cada push a `main` ejecuta las pruebas y, si pasan, publica la web en GitHub Pages. |
 
@@ -51,6 +51,10 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 14 | 44 builds recomendadas de las 9 clases (subir y nivel 60), validadas contra las reglas de los talentos | Calculadora | Hecho |
 | 15 | Datos al día: hotfix del 3 de diciembre (aguante y sanación de consumibles) y talentos del 8 de diciembre | Últimos parches | Hecho |
 | 16 | Carga más ligera: la portada ya no descarga `talents.json` (213 KB) ni los iconos (214 KB) | Calculadora | Hecho |
+| 17 | Orden de talentos por nivel en las 19 builds de subir (6 recuperadas): barra de nivel y lista de pasos, con reinicios marcados | Calculadora | Hecho |
+| 18 | Bandas tras la apertura: orden visto en los registros, Hyjal de orden libre, primeras victorias y hotfix del 9 de diciembre | Bandas, Últimos parches, portada | Hecho |
+| 19 | Accesibilidad: contrastes, nombres accesibles, tablas desplazables con teclado; axe-core sin fallos graves en las pruebas | Toda la página | Hecho |
+| 20 | Vista para imprimir: solo la vista activa, sin controles, con desplegables abiertos y URLs de los enlaces; botón «Imprimir» en la web | Toda la página | Hecho |
 
 ## Datos y fuentes
 
