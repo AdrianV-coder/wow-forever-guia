@@ -1,5 +1,5 @@
 // Service worker de la web (GitHub Pages): red primero y, sin conexión, lo último guardado.
-const CACHE = 'wf-guia-v4'; // cambiarlo hace que todos los visitantes descarten la caché anterior
+const CACHE = 'wf-guia-v5'; // cambiarlo hace que todos los visitantes descarten la caché anterior
 const FILES = ['./', 'index.html', 'talents.json', 'en.html', 'talents.en.json', 'gear.json', 'professions.json', 'consumables.json', 'talent-icons.webp', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

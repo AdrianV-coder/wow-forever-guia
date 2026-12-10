@@ -394,6 +394,67 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
     await c.close();
   });
 
+  console.log('\nProgreso por personaje, listas de la compra, Legacy y golpe');
+  await check('progreso por personaje: equipo y jefes de cada uno', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#equipo'); await p.waitForSelector('#gOut tbody input');
+    await p.locator('#gOut tbody input').nth(0).check();
+    await p.evaluate(() => { const b = document.getElementById('rbd1'); b.checked = true; b.dispatchEvent(new Event('change')); });
+    const state = () => p.evaluate(() => [document.querySelector('#gOut tbody input').checked, document.getElementById('rbd1').checked]);
+    await p.goto(U + '#inicio'); await p.fill('#pjName', 'Main'); await p.click('#pjNew');
+    assert.deepStrictEqual(await state(), [false, false], 'el personaje nuevo hereda marcas');
+    await p.selectOption('#pjSel', '0');
+    assert.deepStrictEqual(await state(), [true, true]);
+    await p.reload(); await p.goto(U + '#equipo'); await p.waitForSelector('#gOut tbody input');
+    assert.deepStrictEqual(await state(), [true, true], 'se pierde al recargar');
+    await c.close();
+  });
+
+  await check('listas de la compra: texto y Auctionator', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#profesiones'); await p.waitForSelector('#pfShop');
+    await p.selectOption('#pfSel', 'alchemy'); await p.fill('#pfSkill', '1');
+    const txt = await captureCopy(p, 'pfShop'), auc = await captureCopy(p, 'pfAuc');
+    assert.match(txt, /^Alquimia 1-300\n\d+ × \S/);
+    assert.match(auc, /^Alquimia 1-300\^"[^"]+"(\^"[^"]+")*$/);
+    assert.strictEqual(auc.split('^').length - 1, txt.split('\n').length - 1, 'faltan objetos en una de las dos');
+    await p.goto(U + '#consumibles'); await p.waitForSelector('#ccShop');
+    await p.selectOption('#ccRole', 'tank'); await p.selectOption('#ccRaid', 'onyxias-lair'); await p.selectOption('#ccHours', '3');
+    assert.match(await captureCopy(p, 'ccShop'), /\n6 × Greater Fire Protection Potion/);
+    await c.close();
+  });
+
+  await check('Legacy: 65 desafíos, siguiente recompensa y guardado', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#legacy'); await p.waitForSelector('#lgOut input');
+    assert.strictEqual(await p.locator('#lgOut input').count(), 65);
+    assert.strictEqual(await p.locator('#lgOut .lgt tr').count(), 15);
+    const boxes = p.locator('#lgOut input');
+    for (let i = 0; i < 16; i++) await boxes.nth(i).check();
+    assert.match(await p.textContent('#lgProg'), /^16\/65/);
+    assert.strictEqual(await p.textContent('#lgNext'), 'Siguiente recompensa a los 25 puntos: te faltan 9. Cada personaje puede gastar 16/16.');
+    await p.reload(); await p.waitForSelector('#lgOut input');
+    assert.match(await p.textContent('#lgProg'), /^16\/65/);
+    await c.close();
+  });
+
+  await check('calculadora de golpe: topes por especialización y nivel', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#estadisticas'); await p.waitForSelector('#hcCls option', { state: 'attached' });
+    const h = (...a) => p.evaluate((a) => window.wfHit(...a), a);
+    assert.deepStrictEqual(await h('rogue', 'combat', 3, 2, true), { cap: 8, t: 3, need: 5, left: 3, over: 0 });
+    assert.strictEqual((await h('mage', 'frost', 3, 0, true)).need, 11);
+    assert.strictEqual((await h('mage', 'frost', 3, 0, false)).need, 17);
+    assert.strictEqual((await h('warrior', 'arms', 2, 0, true)).need, 6);
+    assert.strictEqual(await h('priest', 'holy', 3, 0, true), null);
+    await p.selectOption('#hcCls', 'warrior'); await p.selectOption('#hcSpec', 'fury'); await p.selectOption('#hcLvl', '3'); await p.fill('#hcGear', '6');
+    const out = await p.textContent('#hcOut');
+    assert.match(out, /Te faltan 2 % de golpe \(20 de índice\)/); assert.match(out, /27 %/);
+    await p.fill('#hcGear', '9');
+    assert.match(await p.textContent('#hcOut'), /Te sobran 1 %/);
+    await c.close();
+  });
+
   await check('página en inglés: textos, calculadora, herramientas y sin errores', async () => {
     const c = await browser.newContext({ viewport: { width: 400, height: 900 } }), p = await c.newPage(), errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

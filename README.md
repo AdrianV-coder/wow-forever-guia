@@ -75,11 +75,15 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 30 | Enlace para compartir builds: abre la calculadora con la build cargada, sin pisar la build guardada de quien lo abre | Calculadora | Hecho |
 | 31 | Varios personajes: nombre, clase, facción, nivel y profesión de cada uno; la guía se adapta al que elijas | Portada («Mi personaje») | Hecho |
 | 32 | Consumibles de banda por rol, banda y duración (2–4 h), con lista completa o básica y las cantidades de la fuente | Mazmorras y bandas (`#consumibles`) | Hecho |
+| 33 | Progreso por personaje: las marcas de equipo pre-banda y de jefes de banda se guardan para cada personaje (los jefes de otra semana se vacían) | Equipo pre-banda y Bandas | Hecho |
+| 34 | Listas para la subasta: copiar los materiales de profesión y los consumibles como lista de la compra o para importar en Auctionator | Profesiones y Consumibles | Hecho |
+| 35 | Planificador de Legacy: los 65 desafíos para marcar, puntos por categoría, siguiente recompensa y puntos que puede gastar un personaje | Sistema Legacy | Hecho |
+| 36 | Calculadora de golpe: tope por especialización y nivel del enemigo (+0 a +3), golpe de talentos y lo que falta en el equipo | Estadísticas y equipo | Hecho |
 
 ## Datos y fuentes
 
 - Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página). Iconos © Blizzard Entertainment, descargados de wow.zamimg.com.
-- Builds recomendadas, equipo pre-banda, rutas de profesiones y consumibles de banda: [wowhandbook.com](https://wowhandbook.com) (citado en la página).
+- Builds recomendadas, equipo pre-banda, rutas de profesiones, consumibles de banda, desafíos Legacy y topes de golpe: [wowhandbook.com](https://wowhandbook.com) (citado en la página). Los desafíos Legacy y los topes de golpe están escritos a mano en `index.html`.
 - Reputación de The Watchers: [bald.gg](https://bald.gg) (citado en la página).
 - Mascotas del cazador: [guiahunterbm.com](https://guiahunterbm.com) (citado en la página).
 - Resto: guías de la comunidad y noticias de Blizzard, enlazadas al pie de la página.

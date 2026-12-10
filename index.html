@@ -296,6 +296,9 @@ li.now{background:var(--gold-soft);border-radius:4px;outline:2px solid var(--gol
 .check{list-style:none;padding:0}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
 .check input{margin-top:5px;accent-color:var(--gold);width:17px;height:17px;flex:none}
+.toolbar label.tchk{flex-direction:row;align-items:center;gap:6px;padding-bottom:8px}
+.lgt td label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lgt input,.toolbar label.tchk input{accent-color:var(--gold);width:17px;height:17px}
 .check .lvl{font-family:var(--f-mono);font-size:13px;color:var(--gold);min-width:42px;padding-top:2px}
 dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:12px 0}
 dl.gloss dt{font-weight:700;font-family:var(--f-mono);font-size:14px;padding-top:2px}
@@ -1016,6 +1019,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <li><b>Equipo de sanación</b> ahora también lleva daño con hechizos, así que los híbridos pueden hacer daño al subir sin cambiar de ropa.</li>
 <li>Una fuente habla de <span class="mono">3.916</span> objetos nuevos y <span class="mono">2.055</span> revisados <span class="chip c-unv">Sin confirmar</span>. Las recompensas de misiones y mazmorras se han rehecho.</li>
 </ul>
+<h3>Calculadora de golpe</h3>
+<p>Cuánto golpe te falta en el equipo para no fallar, según tu especialización y el nivel del enemigo. En Forever el golpe es uno solo para hechizos, cuerpo a cuerpo y a distancia, y el de talentos cuenta para el tope.</p>
+<div class="toolbar"><label>Clase<select id="hcCls"></select></label><label>Especialización<select id="hcSpec"></select></label><label>Enemigo<select id="hcLvl"><option value="3" selected>Jefe de banda (+3)</option><option value="2">Jefe de mazmorra (+2)</option><option value="1">Un nivel más (+1)</option><option value="0">Tu nivel (+0)</option></select></label><label>Golpe en tu equipo (%)<input id="hcGear" type="number" min="0" max="30" step="0.1" value="0" inputmode="decimal"></label><label class="tchk"><input id="hcTal" type="checkbox" checked>Tengo el talento de golpe</label></div>
+<div id="hcOut" aria-live="polite"></div>
+<p class="tsrc">Topes de <a href="https://wowhandbook.com/hit-cap/" target="_blank" rel="noopener">wowhandbook.com</a> (10 dic 2026). Índice: 10 por cada 1 % de golpe.</p>
 <h3>Prioridad de estadísticas por clase</h3>
 <p style="font-size:14px;color:var(--muted)">Mezcla de guías de subida (Mobalytics) y de nivel 60 (Conquest Capped). Las de Forever están <span class="chip c-unv">Sin confirmar</span>; las marcadas <span class="chip c-n">Original</span> no tienen guía de Forever todavía.</p>
 <div class="tbl"><table>
@@ -1039,7 +1047,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section id="equipo" data-title="Equipo pre-banda">
 <h2><span class="n">13</span>Equipo pre-banda</h2>
-<p class="intro">El mejor equipo de nivel 60 antes de las bandas para cada especialización, sin piezas que solo puede llevar quien las fabrica. Marca lo que ya tienes: se guarda en este navegador.</p>
+<p class="intro">El mejor equipo de nivel 60 antes de las bandas para cada especialización, sin piezas que solo puede llevar quien las fabrica. Marca lo que ya tienes: se guarda para el personaje elegido en «Mi personaje».</p>
 <div class="toolbar"><label>Clase<select id="gCls"></select></label><label>Especialización<select id="gSpec"></select></label><label>Facción<select id="gFac"><option value="alliance">Alianza</option><option value="horde">Horda</option></select></label></div>
 <div id="gProg" class="prog"><span></span><div class="bar"><i></i></div></div>
 <div id="gOut"><p>Cargando el equipo…</p></div>
@@ -1475,13 +1483,19 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <h2><span class="n">25</span>Sistema Legacy</h2>
 <p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
 <ul>
-<li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
+<li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 5 de rangos de PvP, 4 de reputación de campos de batalla, 3 del Season Journey, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
 <li><b>Ventajas:</b> cada personaje gasta hasta <span class="mono">16</span> puntos en tres árboles: <em>Professions</em>, <em>Adventure</em> y <em>Resourcefulness</em>. Dos personajes pueden tener ventajas distintas.</li>
 <li><b>Recompensas:</b> cuentan todos los puntos ganados, no los gastados. Hitos a los 15, 25, 40 y 55 puntos (p. ej., mascota Spectral Bear Cub y tabardo Spectral Bear). Se recogen con el posadero <b>Wiley</b>, en Trinquete (Ratchet).</li>
 <li><b>No se pueden comprar</b>: los puntos solo salen de los desafíos.</li>
 <li>Hardcore traerá 12 desafíos propios, y verano de 2027 traerá más novedades.</li>
 </ul>
 <div class="tip"><b>Por qué subir más de un personaje.</b> Los 27 desafíos de clase solo se hacen con varias clases. Con un único personaje no llegas a los hitos altos.</div>
+<h3>Planificador de desafíos</h3>
+<p>Marca los desafíos que ya tiene tu cuenta. Son de toda la cuenta, así que no cambian al elegir otro personaje.</p>
+<div id="lgProg" class="prog"><span></span><div class="bar"><i></i></div></div>
+<p id="lgNext" aria-live="polite"></p>
+<div id="lgOut"></div>
+<p class="tsrc">Lista de <a href="https://wowhandbook.com/legacy/challenges/" target="_blank" rel="noopener">wowhandbook.com</a>, sacada del cliente 1.60.1 (10 dic 2026). Nombres de desafíos, mazmorras y facciones en inglés, como en el juego.</p>
 </section>
 
 <section id="reputaciones" data-title="Reputaciones">
@@ -1772,6 +1786,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v22:</b> progreso de equipo y jefes por personaje, listas de la compra para la subasta, planificador de desafíos Legacy y calculadora de golpe.</li>
 <li><b>v21:</b> ruta de mazmorras para tu equipo, enlace para compartir builds, varios personajes y consumibles de banda.</li>
 <li><b>v20:</b> equipo pre-banda por especialización, ruta de profesiones 1–300 con materiales, seguimiento de reputación y versión en inglés.</li>
 <li><b>v19:</b> instalable en el móvil y sin conexión (web), tácticas de Bandalar, Khalith y Onyxia, reinicio semanal con cuenta atrás y comparador de builds.</li>
@@ -2286,11 +2301,21 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   // Varios personajes: cada uno guarda nombre, clase, facción, nivel y profesión (wf-pjs); el activo usa las claves de siempre
   (function(){
     var pjS=document.getElementById('pjSel'), pjN=document.getElementById('pjName'), pjD=document.getElementById('pjDel'), PJ=[], pjI=0;
-    function cur(){return {n:pjN.value.trim()||'Personaje '+(pjI+1), c:pjC.value, f:pjF.value, l:pjL.value, pf:getLS('wf-pf')||''}}
+    // Marcas de equipo y jefes de banda: las del personaje activo viven en sus claves de siempre; el resto, en su perfil (k) con la semana de banda (w)
+    var PK=/^wf-(g-(?!sel$)|rbd\d|rhs\d|rony\d)/;
+    function keys(){var r=[]; try{for(var i=0;i<localStorage.length;i++)if(PK.test(localStorage.key(i)))r.push(localStorage.key(i))}catch(e){} return r}
+    function snap(){var k={}; keys().forEach(function(x){if(getLS(x)==='1')k[x]=1}); return k}
+    function restore(p){
+      keys().forEach(function(x){try{localStorage.removeItem(x)}catch(e){}});
+      var wk=getLS('wf-raid-week'); Object.keys(p.k||{}).forEach(function(x){if(p.w===wk||!/^wf-r/.test(x))setLS(x,'1')}); // jefes de otra semana: ya reiniciados
+      document.querySelectorAll('#rbd input, #rhs input, #rony input').forEach(function(c){c.checked=getLS('wf-'+c.id)==='1'; c.dispatchEvent(new Event('change'))});
+      var gs=document.getElementById('gSpec'); if(gs&&gs.options.length)gs.dispatchEvent(new Event('change'));
+    }
+    function cur(){return {n:pjN.value.trim()||'Personaje '+(pjI+1), c:pjC.value, f:pjF.value, l:pjL.value, pf:getLS('wf-pf')||'', k:snap(), w:getLS('wf-raid-week')}}
     function fill(){pjS.innerHTML=PJ.map(function(p,i){return '<option value="'+i+'">'+escH(p.n)+'</option>'}).join(''); pjS.value=String(pjI); pjD.disabled=PJ.length<2}
     function store(){PJ[pjI]=cur(); setLS('wf-pjs',JSON.stringify(PJ)); setLS('wf-pj',String(pjI)); fill()}
     function load(i){
-      pjI=i; var p=PJ[i], v=(p.pf||'').split('|'), ps=document.getElementById('pfSel'), pk=document.getElementById('pfSkill');
+      pjI=i; var p=PJ[i], v=(p.pf||'').split('|'), ps=document.getElementById('pfSel'), pk=document.getElementById('pfSkill'); restore(p);
       pjN.value=p.n; pjC.value=p.c; pjF.value=p.f; pjL.value=p.l; setLS('wf-pf',p.pf||'');
       if(v[0]&&ps.querySelector('option[value="'+v[0]+'"]')){ps.value=v[0]; pk.value=v[1]||''; pk.dispatchEvent(new Event('input'))}
       applyPj(); store();
@@ -2301,8 +2326,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     store();
     [pjC,pjF].forEach(function(e){e.addEventListener('change',store)}); pjL.addEventListener('input',store); pjN.addEventListener('input',store);
     ['pfSel','pfSkill'].forEach(function(id){var e=document.getElementById(id); e.addEventListener(id==='pfSel'?'change':'input',function(){setTimeout(store,0)})});
-    pjS.addEventListener('change',function(){load(+pjS.value)});
-    document.getElementById('pjNew').addEventListener('click',function(){store(); PJ.push({n:'Personaje '+(PJ.length+1),c:'',f:pjF.value,l:'',pf:''}); load(PJ.length-1); pjN.focus()});
+    pjS.addEventListener('change',function(){var i=+pjS.value; store(); load(i)});
+    document.getElementById('pjNew').addEventListener('click',function(){store(); PJ.push({n:'Personaje '+(PJ.length+1),c:'',f:pjF.value,l:'',pf:'',k:{}}); load(PJ.length-1); pjN.focus()});
     var sure=false;
     pjD.addEventListener('click',function(){
       if(PJ.length<2)return;
@@ -2381,6 +2406,20 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
     var o=new MutationObserver(go); o.observe(v,{attributes:true,attributeFilter:['class']}); o.observe(m,{attributes:true,attributeFilter:['class']}); go()}
   function escH(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function getLS(k){try{return localStorage.getItem(k)}catch(e){return null}} function setLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  // Copia texto; si el navegador no deja, lo enseña debajo para copiarlo a mano
+  function copyBtn(b,txt){
+    var l=b.textContent, bar=b.parentNode;
+    function fail(){var p=bar.nextElementSibling; if(!p||p.tagName!=='PRE'){p=document.createElement('pre'); p.style.whiteSpace='pre-wrap'; bar.parentNode.insertBefore(p,bar.nextSibling)} p.textContent=txt}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent=l},1500)},fail)}catch(e){fail()}
+  }
+  // Lista de la compra [[objeto, cantidad]]: texto con cantidades, o importación de Auctionator (Lista^"Objeto"^…, búsqueda exacta)
+  function shopBar(el,id,name,items){
+    var d=document.createElement('div'); d.className='pjbar';
+    d.innerHTML='<button type="button" class="btn sec">Copiar lista de la compra</button><button type="button" class="btn sec">Copiar para Auctionator</button>';
+    d.firstChild.id=id+'Shop'; d.lastChild.id=id+'Auc'; el.appendChild(d);
+    d.firstChild.addEventListener('click',function(){copyBtn(this,name+'\n'+items.map(function(x){return x[1]+' × '+x[0]}).join('\n'))});
+    d.lastChild.addEventListener('click',function(){copyBtn(this,name.replace(/[\^"]/g,'')+'^'+items.map(function(x){return '"'+x[0]+'"'}).join('^'))});
+  }
   // Equipo pre-banda (gear.json)
   var SLOT={Head:'Cabeza',Neck:'Cuello',Shoulder:'Hombros',Back:'Espalda',Chest:'Pecho',Wrist:'Muñecas',Hands:'Manos',Waist:'Cintura',Legs:'Piernas',Feet:'Pies',Ring:'Anillo',Trinket:'Abalorio',Weapon:'Arma','Off Hand':'Mano izquierda',Ranged:'A distancia',Relic:'Reliquia'};
   var SRC={Crafted:'Fabricado',Drop:'Botín',Quest:'Misión','T0.5 quest':'Misión del conjunto T0.5',Vendor:'Vendedor'};
@@ -2430,6 +2469,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       var rows=C.filter(function(t){return t.r.indexOf(r)>=0&&(!t.raids||t.raids.indexOf(ra)>=0)&&!(eco&&t.t==='push')});
       cO.innerHTML='<div class="tbl" tabindex="0"><table><thead><tr><th>Consumible</th><th>Cantidad</th><th>Tipo</th><th>Efecto</th></tr></thead><tbody>'+rows.map(function(t){
         return '<tr><td><b>'+escH(t.n)+'</b>'+(t.new?' <span class="chip c-new">Nuevo</span>':'')+'</td><td class="lv">'+qty(t,ra,h)+'</td><td>'+CAT[t.c]+' · '+(t.d?(t.d>=60?t.d/60+' h':t.d+' min'):'en combate')+'</td><td>'+escH(t.fx[L])+(t.nt?'<br><small>'+escH(t.nt[L])+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+      shopBar(cO,'cc',cRa.options[cRa.selectedIndex].text+' · '+cR.options[cR.selectedIndex].text,rows.map(function(t){return [t.n,qty(t,ra,h)]}));
       setLS('wf-cc',[r,ra,h,cS.value].join('|'));
     }
     fetch('consumables.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
@@ -2437,6 +2477,68 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       [cR,cRa,cH,cS].forEach(function(e,i){if(v[i]&&e.querySelector('option[value="'+v[i]+'"]'))e.value=v[i]; e.addEventListener('change',show)}); show();
     }).catch(function(){cO.innerHTML='<p>No se pudieron cargar los consumibles. Recarga la página.</p>'});
   });
+  // Calculadora de golpe (wowhandbook.com/hit-cap): por especialización [tipo m/r/s/n, golpe de talento, extra dw/hyb/tank]
+  (function(){
+    var HIT={warrior:{arms:['m',0],fury:['m',0,'dw'],protection:['m',0,'tank']},paladin:{holy:['n'],protection:['m',3,'tank'],retribution:['m',0,'hyb']},
+      hunter:{'beast-mastery':['r',0],marksmanship:['r',0],survival:['r',3]},rogue:{assassination:['m',0,'dw'],combat:['m',3,'dw'],subtlety:['m',0,'dw']},
+      priest:{discipline:['n'],holy:['n'],shadow:['s',5]},shaman:{elemental:['s',0],enhancement:['m',0,'hyb'],restoration:['n']},
+      mage:{arcane:['s',0],fire:['s',0],frost:['s',6]},warlock:{affliction:['s',5],demonology:['s',0],destruction:['s',0]},
+      druid:{balance:['s',4],'feral-cat':['m',0],'feral-bear':['m',0,'tank'],restoration:['n']}};
+    var CAP={m:[5,5.5,6,8],r:[5,5.5,6,8],s:[4,5,6,17]}, KIND={m:'cuerpo a cuerpo',r:'a distancia',s:'hechizos'}; // índice = enemigo +0…+3
+    var hC=document.getElementById('hcCls'), hS=document.getElementById('hcSpec'), hL=document.getElementById('hcLvl'), hG=document.getElementById('hcGear'), hT=document.getElementById('hcTal'), hO=document.getElementById('hcOut');
+    if(!hO)return;
+    function pc(x){return (Math.round(x*10)/10).toLocaleString('es-ES')+' %'}
+    function hit(c,sp,lv,gear,tal){var h=HIT[c][sp]; if(h[0]==='n')return null; var cap=CAP[h[0]][lv], t=tal?h[1]:0, need=Math.max(0,cap-t); return {cap:cap,t:t,need:need,left:Math.max(0,need-gear),over:Math.max(0,gear-need)}}
+    window.wfHit=hit; // para las pruebas
+    function show(){
+      var c=hC.value, sp=hS.value, lv=+hL.value, g=Math.max(0,parseFloat(String(hG.value).replace(',','.'))||0), h=HIT[c][sp], r=hit(c,sp,lv,g,hT.checked), x;
+      setLS('wf-hc',[c,sp,lv,hG.value,hT.checked?1:0].join('|'));
+      if(!r){hO.innerHTML='<p class="note">Los sanadores no necesitan golpe para curar. Si haces daño de vez en cuando, el tope de hechizos es '+pc(CAP.s[lv])+'.</p>'; return}
+      x='<p><b>Tope de '+KIND[h[0]]+':</b> '+pc(r.cap)+(h[1]?' · <b>talento:</b> '+pc(r.t):'')+' · <b>en el equipo:</b> '+pc(r.need)+' ('+Math.round(r.need*10)+' de índice)</p>';
+      x+=r.left?'<p class="note"><b>Te faltan '+pc(r.left)+' de golpe</b> ('+Math.ceil(r.left*10-1e-9)+' de índice).</p>':'<p class="note"><b>Tienes el tope.</b>'+(r.over?' Te sobran '+pc(r.over)+(h[2]==='dw'||h[2]==='hyb'?'; aún sirven (mira la nota).':': cámbialo por otra estadística.'):'')+'</p>';
+      var n=[];
+      if(h[2]==='dw')n.push('Con dos armas, los ataques automáticos fallan más: su tope es '+pc(r.cap+19)+'. El golpe por encima del tope sigue ayudando a esos ataques.');
+      if(c==='warrior'&&sp==='fury')n.push('El talento Furious Precision (+10 %) solo cuenta para la mano izquierda.');
+      if(h[2]==='hyb')n.push('Tus hechizos (Sentencia, Choques…) llegan al tope con '+pc(CAP.s[lv])+': el golpe de más sigue sirviendo para ellos.');
+      if(h[2]==='tank')n.push('Tanque: con 440 de Defensa (+140) los jefes de banda dejan de hacerte críticos.');
+      hO.innerHTML=x+(n.length?'<ul>'+n.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'');
+    }
+    function specs(){hS.innerHTML=Object.keys(HIT[hC.value]).map(function(x){return '<option value="'+x+'">'+escH(SPEC[x]||x)+'</option>'}).join('')}
+    hC.innerHTML=CL.map(function(c){return '<option value="'+c.id+'">'+c.n+'</option>'}).join('');
+    var v=(getLS('wf-hc')||'').split('|'), ci=parseInt(getLS('wf-cls'),10);
+    hC.value=HIT[v[0]]?v[0]:(ci>=0&&CL[ci]?CL[ci].id:'warrior'); specs(); if(HIT[hC.value][v[1]])hS.value=v[1];
+    if(v[2]&&hL.querySelector('option[value="'+v[2]+'"]'))hL.value=v[2]; if(v[3])hG.value=v[3]; if(v[4]==='0')hT.checked=false;
+    hC.addEventListener('change',function(){specs();show()}); [hS,hL,hT].forEach(function(e){e.addEventListener('change',show)}); hG.addEventListener('input',show); show();
+  })();
+  // Desafíos Legacy: 65, 1 punto cada uno, de toda la cuenta (wf-lg-<id>)
+  (function(){
+    var o=document.getElementById('lgOut'); if(!o)return;
+    var PRO=[['alchemy','Alquimia','Alchemist'],['blacksmithing','Herrería','Blacksmith'],['enchanting','Encantamiento','Enchanter'],['engineering','Ingeniería','Engineer'],['leatherworking','Peletería','Leatherworker'],['tailoring','Sastrería','Tailor']];
+    var C=[
+      {t:'Subir clases',d:'Un punto la primera vez que un personaje de tu cuenta llega a 25, 45 y 60 con cada clase.',g:CL.map(function(c){return [c.n,[25,45,60].map(function(l,i){return ['c-'+c.id+'-'+l,l,['Novice','Experienced','Master'][i]+' '+c.id[0].toUpperCase()+c.id.slice(1)]})]})},
+      {t:'Profesiones',d:'Solo las 6 de fabricación, a 150, 225 y 300. Recolección y secundarias no dan puntos.',g:PRO.map(function(p){return [p[1],[150,225,300].map(function(l,i){return ['p-'+p[0]+'-'+l,l,['Journeyman','Expert','Artisan'][i]+' '+p[2]]})]})},
+      {t:'Mazmorras',it:[['d1','Novice Spelunker','Ragefire Chasm o The Hall of Thanes, Ruins of Lordaeron, Wailing Caverns, The Deadmines, Shadowfang Keep y Excavation Site: Wetlands.'],
+        ['d2','Experienced Spelunker','City of Dalaran, Blackfathom Deeps, Gnomeregan, The Drowned City, las 4 alas de Scarlet Monastery, Razorfen Kraul y Krol\'dok Stronghold.'],
+        ['d3','Master Spelunker','Razorfen Downs, Uldaman, Zul\'Farrak, Maraudon, Alcaz Prison, The Temple of Atal\'Hakkar, Blackrock Depths, Blackmaw Hold, Lower y Upper Blackrock Spire, Scholomance, Stratholme (Live y Dead), las 3 alas de Dire Maul y The Shaper\'s Terrace.']]},
+      {t:'Bandas',it:[['r1','Conqueror of the Wilds','Los 13 jefes de Hyjal Summit.'],['r2','Conqueror of the Deeps','Los 8 jefes de Barrow Deeps.'],['r3','Conqueror of the Lair','Derrota a Onyxia.']]},
+      {t:'Rangos de PvP',it:[['v3','Rank 3','Sergeant.'],['v7','Rank 7','Knight-Lieutenant o Blood Guard.'],['v10','Rank 10','Lieutenant Commander o Champion.'],['v13','Rank 13','Field Marshal o Warlord.'],['v14','Rank 14','Grand Marshal o High Warlord.']]},
+      {t:'Reputación de campos de batalla',it:[['b1','Master of Alterac Valley','Exaltado con Frostwolf Clan o Stormpike Guard.'],['b2','Master of Arathi Basin','Exaltado con The Defilers o The League of Arathor.'],['b3','Master of Warsong Gulch','Exaltado con Warsong Outriders o Silverwing Sentinels.'],['b4','Master of Darkspear Islands','Exaltado con Darkspear Raiders o Theramore Expeditionary Force.']]},
+      {t:'Season Journey',it:[['s4','Field of Honor: Week 4','Completa la semana 4 del Field of Honor Journey.'],['s7','Field of Honor: Week 7','Completa la semana 7 del Field of Honor Journey.'],['s10','Field of Honor: Week 10','Completa la semana 10 del Field of Honor Journey.']]},
+      {t:'Aventura',it:[['a1','Lord Valthalak Laid to Rest','La cadena de misiones de An Earnest Proposition a Saving the Best for Last.'],['a2','Explorer','Un personaje con el logro Explore Azeroth.']]}];
+    function box(id,aria){return '<input type="checkbox" id="lg-'+id+'" data-lg="'+id+'"'+(aria?' aria-label="'+escH(aria)+'"':'')+'>'}
+    o.innerHTML=C.map(function(c,i){
+      return '<h4>'+c.t+' · <span data-lgc="'+i+'"></span></h4>'+(c.d?'<p class="tsrc">'+c.d+'</p>':'')+(c.g
+        ?'<div class="tbl"><table class="lgt"><tbody>'+c.g.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r[1].map(function(x){return '<td><label title="'+x[2]+'">'+box(x[0],r[0]+' · '+x[1]+' ('+x[2]+')')+x[1]+'</label></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
+        :'<ul class="check">'+c.it.map(function(x){return '<li>'+box(x[0])+'<label for="lg-'+x[0]+'"><b>'+x[1]+'</b>: '+escH(x[2])+'</label></li>'}).join('')+'</ul>')}).join('');
+    var all=o.querySelectorAll('input'), P=document.getElementById('lgProg'), N=document.getElementById('lgNext');
+    function upd(){
+      var n=0; [].forEach.call(o.querySelectorAll('[data-lgc]'),function(s){var h=s.parentNode, bx=[], e=h.nextElementSibling; while(e&&e.tagName!=='H4'){bx=bx.concat([].slice.call(e.querySelectorAll('input')));e=e.nextElementSibling} var k=bx.filter(function(b){return b.checked}).length; n+=k; s.textContent=k+'/'+bx.length});
+      P.firstChild.textContent=n+'/'+all.length+' puntos Legacy'; P.querySelector('i').style.width=(100*n/all.length)+'%';
+      var nx=[15,25,40,55].filter(function(m){return m>n})[0];
+      N.textContent=(nx?'Siguiente recompensa a los '+nx+' puntos: te faltan '+(nx-n)+'.':'Tienes todas las recompensas por puntos.')+' Cada personaje puede gastar '+Math.min(16,n)+'/16.';
+    }
+    [].forEach.call(all,function(b){b.checked=getLS('wf-lg-'+b.dataset.lg)==='1'; b.addEventListener('change',function(){setLS('wf-lg-'+b.dataset.lg,b.checked?'1':'0');upd()})}); upd();
+  })();
   // Rutas de profesiones (professions.json)
   whenView('v-economia',function(){
     var pS=document.getElementById('pfSel'), pK=document.getElementById('pfSkill'), pO=document.getElementById('pfOut'), P;
@@ -2450,6 +2552,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       });
       var ml=Object.keys(mats).sort(function(a,b){return mats[b]-mats[a]});
       pO.innerHTML=rows.length?'<div class="tbl" tabindex="0"><table><thead><tr><th>Habilidad</th><th>Receta</th><th>Veces</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><h4>Materiales que te faltan</h4><ul class="mats">'+ml.map(function(k){return '<li><b class="mono">'+mats[k]+'</b> × '+escH(k)+'</li>'}).join('')+'</ul>':'<p>Ya estás en 300. ¡Enhorabuena!</p>';
+      if(ml.length)shopBar(pO,'pf',pS.options[pS.selectedIndex].text+' '+sk+'-300',ml.map(function(k){return [k,mats[k]]}));
       setLS('wf-pf',pS.value+'|'+sk);
     }
     fetch('professions.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
