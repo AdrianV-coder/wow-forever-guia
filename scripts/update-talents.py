@@ -29,7 +29,9 @@ def desc_es(text):
         missing_desc.add(key)
         return text
     # decimales con coma, como se escriben en español
-    s = DESC[key].format(*[n.replace('.', ',') for n in nums])
+    return norm(DESC[key].format(*[n.replace('.', ',') for n in nums]))
+
+def norm(s):
     # la fuente corta líneas a mitad de frase: se juntan, pero se respetan párrafos y listas numeradas
     s = re.sub(r'\n\s*\n+', '\0', s)
     s = re.sub(r' *\n(?! ?\d) *', ' ', s)
@@ -49,12 +51,13 @@ for en, es in CLASES.items():
             assert t.get('req') in (None, *names), (en, t['name'], t.get('req'))
             if t['name'] not in ES:
                 missing.add(t['name'])
-            x = {'n': ES.get(t['name'], t['name']), 'en': t['name'], 'm': t['max'], 'r': t['row'], 'c': t['col'], 'd': [desc_es(d) for d in t['desc']], 'i': ICONS.get(t['icon'], -1)}
+            x = {'n': ES.get(t['name'], t['name']), 'en': t['name'], 'm': t['max'], 'r': t['row'], 'c': t['col'], 'd': [desc_es(d) for d in t['desc']], 'i': ICONS.get(t['icon'], -1), '_den': [norm(d) for d in t['desc']]}
             if t.get('req'):
                 x['q'] = ES.get(t['req'], t['req'])
+                x['_qen'] = t['req']
             tal.append(x)
-        trees.append({'name': TREES.get(tr['name'], tr['name']), 'i': ICONS.get(tr['icon'], -1), 'talents': tal})
-    out['classes'].append({'id': en.lower(), 'name': es, 'source': c.get('source', ''), 'trees': trees})
+        trees.append({'name': TREES.get(tr['name'], tr['name']), 'i': ICONS.get(tr['icon'], -1), 'talents': tal, '_en': tr['name']})
+    out['classes'].append({'id': en.lower(), 'name': es, 'source': c.get('source', ''), 'trees': trees, '_en': en})
 
 def check_build(c, pts, limit=51, exact=True):
     """Reglas del juego: rango máximo, 5 puntos por fila, flechas al máximo y 51 puntos."""
@@ -85,7 +88,7 @@ for c in out['classes']:
         except AssertionError as e:
             raise SystemExit('Build «%s» (%s) no cumple las reglas: %s' % (b['name'], c['id'], e))
         code = '-'.join(''.join(map(str, p)) for p in pts)
-        x = {'n': b['name'], 't': b['type'], 'url': b['url'], 'code': code}
+        x = {'n': b['name'], 't': b['type'], 'url': b['url'], 'code': code, '_nen': b['name_en']}
         if b.get('steps'):
             # orden por nivel: cada paso cumple las reglas con, como mucho, nivel - 9 puntos
             for lvl, sc in b['steps']:
@@ -111,7 +114,25 @@ for c in out['classes']:
     for tr in c['trees']:
         ns = [t['n'] for t in tr['talents']]
         assert len(ns) == len(set(ns)), (c['id'], tr['name'], 'nombres repetidos')
+# Versión inglesa (talents.en.json) para la página en inglés: nombres y textos originales de la fuente
+import copy
+en = copy.deepcopy(out)
+for c in en['classes']:
+    c['name'] = c['_en']
+    for tr in c['trees']:
+        tr['name'] = tr['_en']
+        for t in tr['talents']:
+            t['n'], t['d'] = t['en'], t['_den']
+            if 'q' in t:
+                t['q'] = t['_qen']
+    for b in c['builds']:
+        b['n'] = b['_nen']
+def strip(o):
+    if isinstance(o, dict):
+        return {k: strip(v) for k, v in o.items() if not k.startswith('_')}
+    return [strip(v) for v in o] if isinstance(o, list) else o
+for data, name in [(out, 'talents.json'), (en, 'talents.en.json')]:
+    json.dump(strip(data), open(os.path.join(here, '..', name), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 dst = os.path.join(here, '..', 'talents.json')
-json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sin_icono = sum(1 for c in out['classes'] for tr in c['trees'] for t in tr['talents'] if t['i'] < 0)
 print('OK', sum(len(t['talents']) for c in out['classes'] for t in c['trees']), 'talentos,', sin_icono, 'sin icono,', os.path.getsize(dst), 'bytes')

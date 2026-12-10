@@ -6,10 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p _site
-{
-  cat <<'HEAD'
+wrap() {  # $1: idioma, $2: página en formato artifact
+  cat <<HEAD
 <!doctype html>
-<html lang="es">
+<html lang="$1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,12 +18,13 @@ mkdir -p _site
 <meta name="theme-color" content="#0a1016">
 <link rel="apple-touch-icon" href="icon-192.png">
 HEAD
-  cat index.html
-  cat <<'TAIL'
-</html>
-TAIL
-} > _site/index.html
-cp talents.json talent-icons.webp manifest.webmanifest sw.js icon-192.png icon-512.png _site/
+  cat "$2"
+  echo '</html>'
+}
+wrap es index.html > _site/index.html
+python3 -I scripts/build-en.py _site/en.body.html
+wrap en _site/en.body.html > _site/en.html && rm _site/en.body.html
+cp talents.json talents.en.json gear.json professions.json talent-icons.webp manifest.webmanifest sw.js icon-192.png icon-512.png _site/
 touch _site/.nojekyll
 grep -q '<meta charset="utf-8">' _site/index.html  # comprobación mínima del resultado
 echo "OK: _site/index.html ($(wc -c < _site/index.html) bytes)"

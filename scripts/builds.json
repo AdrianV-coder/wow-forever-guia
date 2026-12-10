@@ -104,7 +104,8 @@
       60,
       "05000000000000000-051000000000000000-250533120331021351"
      ]
-    ]
+    ],
+    "name_en": "Protection Leveling"
    },
    {
     "name": "Armas (banda)",
@@ -130,7 +131,8 @@
      "Enrage": 5,
      "Improved Execute": 2,
      "Improved Bloodrage": 2
-    }
+    },
+    "name_en": "Arms PvE"
    },
    {
     "name": "Protección (tanque)",
@@ -153,7 +155,8 @@
      "Focused Rage": 3,
      "Bastion": 5,
      "Shield Slam": 1
-    }
+    },
+    "name_en": "Protection PvE"
    },
    {
     "name": "Furia con dos armas",
@@ -257,7 +260,8 @@
       60,
       "31303010000000000-050530355122120231-000000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Dual-Wield Fury Leveling"
    },
    {
     "name": "Furia con arma de dos manos",
@@ -361,7 +365,8 @@
       60,
       "03303213032000000-050500350022120231-000000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Two-Handed Fury Leveling"
    },
    {
     "name": "Protección y luego Armas (reinicio al 30)",
@@ -497,7 +502,8 @@
       60,
       "02313213032215201-055000350020000000-000000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Protection to Arms Leveling"
    }
   ],
   "paladin": [
@@ -602,7 +608,8 @@
       60,
       "05025000000000000-50300000000000000-51233001201301351"
      ]
-    ]
+    ],
+    "name_en": "Retribution Leveling"
    },
    {
     "name": "Sagrado y Reprensión (para sanar mazmorras)",
@@ -720,7 +727,8 @@
       60,
       "53025010220021000-00000000000000000-05233001201311330"
      ]
-    ]
+    ],
+    "name_en": "Holy and Retribution Hybrid Leveling"
    },
    {
     "name": "Protección",
@@ -824,7 +832,8 @@
       60,
       "00000000000000000-05302102313501531-05233000201000000"
      ]
-    ]
+    ],
+    "name_en": "Protection Leveling"
    },
    {
     "name": "Sagrado (banda)",
@@ -850,7 +859,8 @@
      "Conviction": 3,
      "Sanctified Judgement": 3,
      "Pursuit of Justice": 2
-    }
+    },
+    "name_en": "Holy PvE"
    },
    {
     "name": "Protección (tanque)",
@@ -876,7 +886,8 @@
      "Sanctified Judgement": 3,
      "Pursuit of Justice": 2,
      "Sacred Arbiter": 1
-    }
+    },
+    "name_en": "Protection PvE"
    },
    {
     "name": "Reprensión (banda)",
@@ -901,7 +912,8 @@
      "Vengeance": 3,
      "Champion of the Light": 5,
      "Unsealed Wrath": 1
-    }
+    },
+    "name_en": "Retribution PvE"
    },
    {
     "name": "Reprensión (PvP)",
@@ -926,7 +938,8 @@
      "Vengeance": 3,
      "Champion of the Light": 5,
      "Unsealed Wrath": 1
-    }
+    },
+    "name_en": "Retribution PvP"
    },
    {
     "name": "Sagrado (PvP)",
@@ -952,7 +965,8 @@
      "Improved Judgement": 2,
      "Conviction": 3,
      "Pursuit of Justice": 2
-    }
+    },
+    "name_en": "Holy PvP"
    }
   ],
   "hunter": [
@@ -1038,7 +1052,8 @@
       60,
       "5000000000000000-0053452511522051-500000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Marksmanship Leveling"
    },
    {
     "name": "Supervivencia",
@@ -1137,7 +1152,8 @@
       60,
       "0000000000000000-0053050111400000-500230230050220151"
      ]
-    ]
+    ],
+    "name_en": "Survival Leveling"
    },
    {
     "name": "Puntería (banda)",
@@ -1158,7 +1174,8 @@
      "Ranged Weapon Specialization": 5,
      "Sniper Shot": 1,
      "Improved Tracking": 5
-    }
+    },
+    "name_en": "Marksmanship PvE"
    },
    {
     "name": "Supervivencia cuerpo a cuerpo (banda)",
@@ -1182,7 +1199,8 @@
      "Resourcefulness": 2,
      "Expose Prey": 2,
      "Strider Kick": 1
-    }
+    },
+    "name_en": "Survival Melee-Weave PvE"
    },
    {
     "name": "Puntería (PvP)",
@@ -1204,7 +1222,8 @@
      "Improved Tracking": 5,
      "Survivalist": 5,
      "Deterrence": 1
-    }
+    },
+    "name_en": "Marksmanship PvP"
    },
    {
     "name": "Dominio de bestias",
@@ -1312,7 +1331,8 @@
       60,
       "0503221515121241-0053052001000000-000000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Beast Mastery Leveling"
    }
   ],
   "rogue": [
@@ -1343,7 +1363,8 @@
      "Flawless Execution": 1,
      "Aggression": 3,
      "Opportunity": 1
-    }
+    },
+    "name_en": "Assassination Mutilate PvE"
    },
    {
     "name": "Sutileza de sangrados (banda)",
@@ -1371,7 +1392,8 @@
      "Hemorrhage": 1,
      "Boot Knife": 5,
      "Death Mark": 1
-    }
+    },
+    "name_en": "Subtlety Bleed PvE"
    },
    {
     "name": "Sangre fría y Preparación (PvP)",
@@ -1402,7 +1424,8 @@
      "Elusiveness": 2,
      "Quick Getaway": 1,
      "Preparation": 1
-    }
+    },
+    "name_en": "Cold Blood Preparation PvP"
    },
    {
     "name": "Combate",
@@ -1533,7 +1556,8 @@
       60,
       "02510320201000000-3200330112012321551-000000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Combat Leveling"
    }
   ],
   "priest": [
@@ -1652,7 +1676,8 @@
       60,
       "025003000330010000-30000000000000000-50512201201312051"
      ]
-    ]
+    ],
+    "name_en": "Shadow Leveling"
    },
    {
     "name": "Sombra (banda)",
@@ -1676,7 +1701,8 @@
      "Devouring Contagion": 2,
      "Darkness": 5,
      "Shadowform": 1
-    }
+    },
+    "name_en": "Shadow PvE"
    },
    {
     "name": "Sombra (PvP)",
@@ -1702,7 +1728,8 @@
      "Devouring Contagion": 2,
      "Darkness": 5,
      "Shadowform": 1
-    }
+    },
+    "name_en": "Shadow PvP"
    },
    {
     "name": "Disciplina (PvP)",
@@ -1727,7 +1754,8 @@
      "Inspiration": 3,
      "Holy Binding": 1,
      "Blackout": 5
-    }
+    },
+    "name_en": "Discipline PvP"
    }
   ],
   "shaman": [
@@ -1842,7 +1870,8 @@
       60,
       "0510000000000000-052030311051212251-0530200010000000"
      ]
-    ]
+    ],
+    "name_en": "Enhancement Leveling"
    },
    {
     "name": "Elemental (banda)",
@@ -1868,7 +1897,8 @@
      "Totemic Focus": 5,
      "Water Shield": 1,
      "Mana Tide Totem": 1
-    }
+    },
+    "name_en": "Elemental PvE"
    },
    {
     "name": "Restauración (banda)",
@@ -1893,7 +1923,8 @@
      "Nature's Swiftness": 1,
      "Purification": 5,
      "Riptide": 1
-    }
+    },
+    "name_en": "Restoration PvE"
    },
    {
     "name": "Elemental con Presteza de la naturaleza (PvP)",
@@ -1920,7 +1951,8 @@
      "Tidal Mastery": 4,
      "Mana Tide Totem": 1,
      "Nature's Swiftness": 1
-    }
+    },
+    "name_en": "Elemental Nature's Swiftness PvP"
    }
   ],
   "mage": [
@@ -2094,7 +2126,8 @@
       60,
       "050205200100300000-00000000000000000-052500031101331251"
      ]
-    ]
+    ],
+    "name_en": "Arcane to Frost Leveling"
    },
    {
     "name": "Escarcha en área",
@@ -2210,7 +2243,8 @@
       60,
       "000000000000000000-05023030000000000-253502333121331001"
      ]
-    ]
+    ],
+    "name_en": "Frost AoE Leveling"
    },
    {
     "name": "Arcano y Fuego",
@@ -2325,7 +2359,8 @@
       60,
       "250205203100311531-55020030000000000-002000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Arcane and Fire Leveling"
    },
    {
     "name": "Arcano y Fuego (banda)",
@@ -2351,7 +2386,8 @@
      "Improved Fire Blast": 2,
      "Heating Up": 1,
      "Precision": 3
-    }
+    },
+    "name_en": "Arcane Fire PvE"
    },
    {
     "name": "Fuego y Arcano (banda)",
@@ -2376,7 +2412,8 @@
      "Fire Power": 3,
      "Combustion": 1,
      "Precision": 3
-    }
+    },
+    "name_en": "Fire Arcane PvE"
    },
    {
     "name": "Escarcha (banda)",
@@ -2402,7 +2439,8 @@
      "Fingers of Frost": 2,
      "Winter's Chill": 5,
      "Ice Barrier": 1
-    }
+    },
+    "name_en": "Frost PvE"
    },
    {
     "name": "Escarcha (PvP)",
@@ -2429,7 +2467,8 @@
      "Fingers of Frost": 2,
      "Winter's Chill": 4,
      "Ice Barrier": 1
-    }
+    },
+    "name_en": "Frost PvP"
    }
   ],
   "warlock": [
@@ -2534,7 +2573,8 @@
       60,
       "20502303000000000-2005203231000301351-0050000000000000"
      ]
-    ]
+    ],
+    "name_en": "Demonology Leveling"
    },
    {
     "name": "Aflicción con Tormento (banda)",
@@ -2558,7 +2598,8 @@
      "Fel Vitality": 3,
      "Demonic Sacrifice": 1,
      "Improved Shadow Bolt": 5
-    }
+    },
+    "name_en": "Affliction Wrack PvE"
    },
    {
     "name": "Demonología con Pacto demoníaco (banda)",
@@ -2583,7 +2624,8 @@
      "Aftermath": 5,
      "Ruin": 5,
      "Agonizing Flames": 3
-    }
+    },
+    "name_en": "Demonology Demonic Pact PvE"
    },
    {
     "name": "Destrucción (banda)",
@@ -2607,7 +2649,8 @@
      "Fire and Brimstone": 3,
      "Shadow and Flame": 5,
      "Incinerate": 1
-    }
+    },
+    "name_en": "Destruction PvE"
    },
    {
     "name": "Aflicción (aguantando con Drenar vida)",
@@ -2701,7 +2744,8 @@
       60,
       "25500323135201351-0035000200000000000-0000000000000000"
      ]
-    ]
+    ],
+    "name_en": "Affliction Drain Tank Leveling"
    }
   ],
   "druid": [
@@ -2815,7 +2859,8 @@
       60,
       "0500220000000000-45200002123012125001-0550100000000000"
      ]
-    ]
+    ],
+    "name_en": "Feral Leveling"
    },
    {
     "name": "Oso (tanque)",
@@ -2840,7 +2885,8 @@
      "Natural Reaction": 5,
      "Primal Bite": 1,
      "Heart of the Wild": 5
-    }
+    },
+    "name_en": "Feral Bear PvE"
    },
    {
     "name": "Felino (banda)",
@@ -2865,7 +2911,8 @@
      "Shifting Power": 1,
      "Heart of the Wild": 5,
      "Naturalist": 5
-    }
+    },
+    "name_en": "Feral Cat PvE"
    },
    {
     "name": "Restauración (banda)",
@@ -2889,7 +2936,8 @@
      "Living Spirit": 3,
      "Improved Regrowth": 5,
      "Wild Growth": 1
-    }
+    },
+    "name_en": "Restoration PvE"
    },
    {
     "name": "Equilibrio (banda)",
@@ -2913,7 +2961,8 @@
      "Heart of the Wild": 5,
      "Naturalist": 5,
      "Reflection": 3
-    }
+    },
+    "name_en": "Balance PvE"
    },
    {
     "name": "Híbrido portador de bandera (PvP)",
@@ -2940,7 +2989,8 @@
      "Bloom": 1,
      "Swiftmend": 1,
      "Nature's Swiftness": 1
-    }
+    },
+    "name_en": "Hybrid Flag-Carrier PvP"
    }
   ]
  }

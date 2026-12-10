@@ -285,6 +285,67 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
     await c.close();
   });
 
+  console.log('\nEquipo, profesiones y reputación');
+  await check('equipo pre-banda: lista por especialización y marcas guardadas', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#equipo'); await p.waitForSelector('#gOut table');
+    await p.selectOption('#gCls', 'warlock'); await p.selectOption('#gSpec', 'affliction'); await p.selectOption('#gFac', 'horde');
+    const rows = await p.locator('#gOut tbody tr').count();
+    assert.ok(rows >= 14, 'pocas piezas: ' + rows);
+    await p.locator('#gOut tbody input').nth(0).check(); await p.locator('#gOut tbody input').nth(3).check();
+    assert.match(await p.textContent('#gProg'), new RegExp('^2/' + rows + ' piezas'));
+    await p.reload(); await p.waitForSelector('#gOut table');
+    assert.strictEqual(await p.inputValue('#gCls'), 'warlock');
+    assert.match(await p.textContent('#gProg'), /^2\//);
+    await p.selectOption('#gCls', 'rogue'); await p.selectOption('#gFac', 'horde');
+    assert.match(await p.textContent('#gOut'), /Sin lista de Horda/);
+    await c.close();
+  });
+
+  await check('profesiones: pasos que faltan y materiales', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#profesiones'); await p.waitForSelector('#pfOut table');
+    const full = await p.locator('#pfOut tbody tr').count();
+    await p.fill('#pfSkill', '150');
+    const half = await p.locator('#pfOut tbody tr').count();
+    assert.ok(half < full && half > 0, `${full} -> ${half}`);
+    assert.match(await p.textContent('#pfOut tbody tr:first-child td'), /^150–/);
+    assert.ok((await p.locator('#pfOut .mats li').count()) > 0);
+    await p.fill('#pfSkill', '300'); assert.match(await p.textContent('#pfOut'), /Ya estás en 300/);
+    await c.close();
+  });
+
+  await check('reputación: lo que falta para el siguiente rango y para Exaltado', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#reputaciones'); await p.waitForTimeout(200);
+    const row = p.locator('#repBody tr[data-f="watchers"]');
+    await row.locator('select').selectOption('3'); await row.locator('input').fill('1000');
+    assert.strictEqual(await row.locator('.rleft').textContent(), '5000 para Honorable · 38.000 hasta Exaltado'.replace('5000', (5000).toLocaleString('es-ES')));
+    await row.locator('input').fill('99999'); assert.strictEqual(await row.locator('input').inputValue(), '5999');
+    await row.locator('select').selectOption('6'); assert.match(await row.locator('.rleft').textContent(), /Exaltado/);
+    await c.close();
+  });
+
+  await check('página en inglés: textos, calculadora, herramientas y sin errores', async () => {
+    const c = await browser.newContext({ viewport: { width: 400, height: 900 } }), p = await c.newPage(), errs = [];
+    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto(U + 'en.html'); await p.waitForTimeout(300);
+    assert.strictEqual(await p.getAttribute('html', 'lang'), 'en');
+    assert.match(await p.textContent('#vnav'), /Dungeons and raids/);
+    assert.strictEqual(await p.getAttribute('.langl', 'href'), './');
+    await p.goto(U + 'en.html#calculadora'); await p.waitForSelector('#tcClass button');
+    await p.locator('#tcClass button', { hasText: 'Warlock' }).click();
+    assert.match(await p.textContent('#tcTrees'), /Improved Life Tap/);
+    await p.goto(U + 'en.html#equipo'); await p.waitForSelector('#gOut table');
+    assert.match(await p.textContent('#gOut thead'), /Slot/);
+    await p.goto(U + 'en.html#reputaciones'); await p.waitForTimeout(200);
+    const row = p.locator('#repBody tr[data-f="watchers"]');
+    await row.locator('select').selectOption('3'); await row.locator('input').fill('1000');
+    assert.strictEqual(await row.locator('.rleft').textContent(), '5,000 to Honored · 38,000 to Exalted');
+    assert.deepStrictEqual(errs, []);
+    await c.close();
+  });
+
   await browser.close(); srv.close();
   console.log(fails ? `\n${fails} prueba(s) fallida(s)` : '\nTodas las pruebas pasan');
   process.exit(fails ? 1 : 0);
