@@ -326,6 +326,74 @@ const captureCopy = (p, btn) => p.evaluate((id) => {
     await c.close();
   });
 
+  console.log('\nRuta de equipo, enlace de build, personajes y consumibles');
+  await check('equipo: piezas que faltan agrupadas por sitio', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#equipo'); await p.waitForSelector('#gRoute li');
+    await p.selectOption('#gCls', 'warlock'); await p.selectOption('#gSpec', 'affliction'); await p.selectOption('#gFac', 'horde');
+    const total = async () => (await p.locator('#gRoute li').allTextContents()).reduce((a, t) => a + +t.match(/· (\d+) piezas?:/)[1], 0);
+    const rows = await p.locator('#gOut tbody tr').count();
+    assert.strictEqual(await total(), rows);
+    const counts = (await p.locator('#gRoute li').allTextContents()).map((t) => +t.match(/· (\d+) pieza/)[1]);
+    assert.deepStrictEqual(counts, [...counts].sort((a, b) => b - a), 'no está ordenado');
+    await p.locator('#gOut tbody input').nth(0).check();
+    assert.strictEqual(await total(), rows - 1);
+    await c.close();
+  });
+
+  await check('enlace de build: copia la URL y la abre sin pisar la build guardada', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#calculadora'); await p.waitForSelector('#tcClass button');
+    await p.locator('#tcClass button', { hasText: 'Brujo' }).click();
+    await p.locator('#tcBuild').selectOption({ index: 1 });
+    const code = await captureCopy(p, 'tcCode'), url = await captureCopy(p, 'tcLink');
+    assert.strictEqual(url, 'https://adrianv-coder.github.io/wow-forever-guia/?b=' + code + '#calculadora');
+    const q = await (await browser.newContext()).newPage();
+    await q.goto(U + '?b=' + code); await q.waitForSelector('#tcClass button');
+    assert.match(q.url(), /#calculadora$/);
+    assert.strictEqual(await captureCopy(q, 'tcCode'), code);
+    assert.match(await q.textContent('#tcInfo'), /compartida por enlace/);
+    assert.strictEqual(await q.evaluate(() => localStorage.getItem('wf-tc-warlock')), null);
+    await c.close(); await q.context().close();
+  });
+
+  await check('varios personajes: crear, cambiar y borrar', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U); await p.waitForTimeout(200);
+    await p.fill('#pjName', 'Main'); await p.selectOption('#pjCls', '7'); await p.fill('#pjLvl', '42');
+    await p.click('#pjNew'); await p.fill('#pjName', 'Alt'); await p.selectOption('#pjCls', '0'); await p.fill('#pjLvl', '12');
+    assert.deepStrictEqual(await p.locator('#pjSel option').allTextContents(), ['Main', 'Alt']);
+    await p.reload(); await p.waitForTimeout(200);
+    assert.strictEqual(await p.inputValue('#pjName'), 'Alt');
+    await p.selectOption('#pjSel', '0');
+    assert.strictEqual(await p.inputValue('#pjCls'), '7'); assert.strictEqual(await p.inputValue('#pjLvl'), '42');
+    assert.match(await p.textContent('#parati'), /Brujo/);
+    await p.click('#pjDel'); assert.strictEqual(await p.locator('#pjSel option').count(), 2, 'borra sin confirmar');
+    await p.click('#pjDel');
+    assert.deepStrictEqual(await p.locator('#pjSel option').allTextContents(), ['Alt']);
+    assert.ok(await p.isDisabled('#pjDel'));
+    await c.close();
+  });
+
+  await check('consumibles: lista por rol y banda con las cantidades de la fuente', async () => {
+    const c = await browser.newContext(), p = await c.newPage();
+    await p.goto(U + '#consumibles'); await p.waitForSelector('#ccOut table');
+    await p.selectOption('#ccRole', 'tank'); await p.selectOption('#ccRaid', 'onyxias-lair'); await p.selectOption('#ccHours', '3');
+    const fire = p.locator('#ccOut tr', { hasText: 'Greater Fire Protection Potion' });
+    assert.strictEqual((await fire.locator('td').nth(1).textContent()), '6');
+    await p.selectOption('#ccRaid', 'barrow-deeps');
+    assert.strictEqual(await fire.count(), 0, 'protección de fuego fuera de Onyxia');
+    const q = (t, raid, h) => p.evaluate(([t, raid, h]) => window.wfConsQty(t, raid, h), [t, raid, h]);
+    assert.strictEqual(await q({ c: 'elixir', d: 30 }, 'onyxias-lair', 3), 7);
+    assert.strictEqual(await q({ c: 'food', d: 15 }, 'onyxias-lair', 3), 14);
+    assert.strictEqual(await q({ c: 'flask', d: 120 }, 'hyjal-summit', 3), 2);
+    assert.strictEqual(await q({ c: 'potion', d: 0, ph: 2, mq: 4 }, 'onyxias-lair', 2), 4);
+    const full = await p.locator('#ccOut tbody tr').count();
+    await p.selectOption('#ccSet', 'economy');
+    assert.ok(await p.locator('#ccOut tbody tr').count() < full);
+    await c.close();
+  });
+
   await check('página en inglés: textos, calculadora, herramientas y sin errores', async () => {
     const c = await browser.newContext({ viewport: { width: 400, height: 900 } }), p = await c.newPage(), errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

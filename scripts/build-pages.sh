@@ -24,7 +24,7 @@ HEAD
 wrap es index.html > _site/index.html
 python3 -I scripts/build-en.py _site/en.body.html
 wrap en _site/en.body.html > _site/en.html && rm _site/en.body.html
-cp talents.json talents.en.json gear.json professions.json talent-icons.webp manifest.webmanifest sw.js icon-192.png icon-512.png _site/
+cp talents.json talents.en.json gear.json professions.json consumables.json talent-icons.webp manifest.webmanifest sw.js icon-192.png icon-512.png _site/
 touch _site/.nojekyll
 grep -q '<meta charset="utf-8">' _site/index.html  # comprobación mínima del resultado
 echo "OK: _site/index.html ($(wc -c < _site/index.html) bytes)"

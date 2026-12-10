@@ -162,6 +162,9 @@ h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--gold);font-weight:500
 .mipj label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .mipj select,.mipj input{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:150px}
 .mipj input{min-width:0;width:110px}
+.mipj #pjName{width:170px}
+.pjbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.groute li{margin:4px 0}
 .parati{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--cc,var(--gold));border-radius:12px;padding:14px 18px;background:color-mix(in srgb,var(--cc,var(--gold)) 8%,var(--panel))}
 .parati p{margin:4px 0;max-width:none}
 .parati h3{margin:10px 0 4px}
@@ -360,18 +363,21 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </div>
 <div class="evt" id="evt"><span class="pulse" aria-hidden="true"></span><p><b>Bandas el 9 de diciembre de 2026:</b> Barrow Deeps (10), Hyjal Summit (20) y Guarida de Onyxia (40). <a href="#bandas">Ver bandas</a></p></div>
 
-<div class="hsec" id="mi-personaje"><h2>Mi personaje</h2><p class="intro">Dinos tu clase, facción y nivel y la guía se adapta: abre tu clase, tu ruta y lo que te toca ahora.</p>
+<div class="hsec" id="mi-personaje"><h2>Mi personaje</h2><p class="intro">Dinos tu clase, facción y nivel y la guía se adapta: abre tu clase, tu ruta y lo que te toca ahora. Si tienes varios personajes, guarda cada uno y cambia entre ellos: también se recuerda su profesión.</p>
 <div class="mipj">
+  <label>Personaje<select id="pjSel"></select></label>
+  <label>Nombre<input id="pjName" maxlength="24" autocomplete="off"></label>
   <label>Clase<select id="pjCls"><option value="">Elige…</option><option value="0">Guerrero</option><option value="1">Paladín</option><option value="2">Cazador</option><option value="3">Pícaro</option><option value="4">Sacerdote</option><option value="5">Chamán</option><option value="6">Mago</option><option value="7">Brujo</option><option value="8">Druida</option></select></label>
   <label>Facción<select id="pjFac"><option value="a">Alianza</option><option value="h">Horda</option></select></label>
   <label>Nivel<input id="pjLvl" type="number" min="1" max="60" inputmode="numeric" placeholder="1–60"></label>
 </div>
+<div class="pjbar"><button type="button" class="btn sec" id="pjNew">Nuevo personaje</button><button type="button" class="btn sec" id="pjDel">Borrar este personaje</button></div>
 <div class="parati" id="parati" aria-live="polite"><p>Elige tu clase y tu nivel para ver qué te toca ahora.</p></div>
 </div>
 
 <div class="hsec"><h2>Empieza aquí</h2><p class="intro">¿Nunca has jugado? Sigue este orden. El resto, cuando lo necesites.</p><ol class="steps"><li><a href="#que-es">Qué es Forever</a></li><li><a href="#primeros-pasos">Primeros pasos</a></li><li><a href="#controles">Controles</a></li><li><a href="#combate">Combate básico</a></li><li><a href="#test">Elige clase</a></li><li><a href="#subir">Sube del 1 al 60</a></li></ol></div>
 
-<div class="hsec"><h2>Explora la guía</h2><div class="vgrid"><a class="vcard" href="#empezar"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg><b>Empezar</b><span>Qué es Forever, tus primeros pasos, controles, combate, roles, reglas y seguridad.</span><small>7 secciones →</small></a><a class="vcard" href="#personaje"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><b>Clases y talentos</b><span>Razas, las 9 clases, calculadora de talentos, mascotas, estadísticas y macros.</span><small>7 secciones →</small></a><a class="vcard" href="#mundo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><b>Subir y explorar</b><span>La ruta del 1 al 60, viajes, ciudades y consejos para subir.</span><small>4 secciones →</small></a><a class="vcard" href="#contenido"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg><b>Mazmorras y bandas</b><span>Mazmorras, bandas, últimos parches, nivel 60, Legacy y reputaciones.</span><small>6 secciones →</small></a><a class="vcard" href="#economia"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg><b>Economía</b><span>Profesiones, oro, gastos y cómo ganarlo.</span><small>2 secciones →</small></a><a class="vcard" href="#jcj"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg><b>PvP</b><span>Campos de batalla, honor y consejos para luchar contra jugadores.</span><small>1 secciones →</small></a><a class="vcard" href="#comunidad"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Comunidad</b><span>Grupos y hermandades, addons, glosario y preguntas frecuentes.</span><small>4 secciones →</small></a></div></div>
+<div class="hsec"><h2>Explora la guía</h2><div class="vgrid"><a class="vcard" href="#empezar"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg><b>Empezar</b><span>Qué es Forever, tus primeros pasos, controles, combate, roles, reglas y seguridad.</span><small>7 secciones →</small></a><a class="vcard" href="#personaje"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg><b>Clases y talentos</b><span>Razas, las 9 clases, calculadora de talentos, mascotas, estadísticas y macros.</span><small>7 secciones →</small></a><a class="vcard" href="#mundo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><b>Subir y explorar</b><span>La ruta del 1 al 60, viajes, ciudades y consejos para subir.</span><small>4 secciones →</small></a><a class="vcard" href="#contenido"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg><b>Mazmorras y bandas</b><span>Mazmorras, bandas, consumibles, últimos parches, nivel 60, Legacy y reputaciones.</span><small>7 secciones →</small></a><a class="vcard" href="#economia"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg><b>Economía</b><span>Profesiones, oro, gastos y cómo ganarlo.</span><small>2 secciones →</small></a><a class="vcard" href="#jcj"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg><b>PvP</b><span>Campos de batalla, honor y consejos para luchar contra jugadores.</span><small>1 secciones →</small></a><a class="vcard" href="#comunidad"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Comunidad</b><span>Grupos y hermandades, addons, glosario y preguntas frecuentes.</span><small>4 secciones →</small></a></div></div>
 
 <div class="hsec"><h2>Las 9 clases</h2><p class="intro">Pulsa una clase para ver su guía: talentos, rotaciones y consejos.</p><div class="cgrid" id="ccards"></div></div>
 
@@ -924,6 +930,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   <button type="button" class="live" id="tcMode" aria-pressed="false">Modo quitar</button>
   <button type="button" class="live" id="tcCopy">Copiar build</button>
   <button type="button" class="live" id="tcCode">Copiar código</button>
+  <button type="button" class="live" id="tcLink">Copiar enlace de la build</button>
   <button type="button" class="live" id="tcReset">Vaciar todo</button>
 </div>
 <div class="tcimport"><select id="tcBuild" aria-label="Builds recomendadas" hidden></select></div>
@@ -1036,6 +1043,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="toolbar"><label>Clase<select id="gCls"></select></label><label>Especialización<select id="gSpec"></select></label><label>Facción<select id="gFac"><option value="alliance">Alianza</option><option value="horde">Horda</option></select></label></div>
 <div id="gProg" class="prog"><span></span><div class="bar"><i></i></div></div>
 <div id="gOut"><p>Cargando el equipo…</p></div>
+<div id="gRoute" aria-live="polite"></div>
 <p class="tsrc">Datos de <a href="https://wowhandbook.com/bis/" target="_blank" rel="noopener">wowhandbook.com</a> (10 dic 2026). Los nombres de objetos, jefes y misiones están en inglés, como en la fuente.</p>
 </section>
 
@@ -1286,8 +1294,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </div>
 
 <div class="view" id="v-contenido" data-view="contenido" data-label="Mazmorras y bandas">
-<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Mazmorras y bandas</h1><p class="vdesc">Mazmorras, bandas, últimos parches, nivel 60, Legacy y reputaciones.</p></div></div>
-<nav class="chips" aria-label="Secciones de Mazmorras y bandas"><a href="#mazmorras">Mazmorras</a><a href="#bandas">Bandas y hoja de ruta</a><a href="#parches">Últimos parches</a><a href="#nivel-60">Qué hacer a nivel 60</a><a href="#legacy">Sistema Legacy</a><a href="#reputaciones">Reputaciones</a></nav>
+<div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11l2 2 4-4"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Mazmorras y bandas</h1><p class="vdesc">Mazmorras, bandas, consumibles, últimos parches, nivel 60, Legacy y reputaciones.</p></div></div>
+<nav class="chips" aria-label="Secciones de Mazmorras y bandas"><a href="#mazmorras">Mazmorras</a><a href="#bandas">Bandas y hoja de ruta</a><a href="#consumibles">Consumibles de banda</a><a href="#parches">Últimos parches</a><a href="#nivel-60">Qué hacer a nivel 60</a><a href="#legacy">Sistema Legacy</a><a href="#reputaciones">Reputaciones</a></nav>
 <section id="mazmorras" data-title="Mazmorras">
 <h2><span class="n">20</span>Mazmorras</h2>
 <p class="intro">Forever salió con unas 35 mazmorras y alas entre los niveles 13 y 60, de las que 9 son nuevas.</p>
@@ -1411,8 +1419,22 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="tip"><b>Antes de tu primera banda.</b> Sube a 60, consigue equipo de Blackmaw Hold y Shaper's Terrace, sube tus profesiones para tener pociones y comida, y únete a una hermandad. Barrow Deeps (10 jugadores) es la primera banda más accesible.</div>
 </section>
 
+<section id="consumibles" data-title="Consumibles de banda">
+<h2><span class="n">22</span>Consumibles de banda</h2>
+<p class="intro">Qué llevar en las bolsas según tu rol, la banda y cuánto dura la noche, con repuestos para después de los wipes.</p>
+<ul>
+<li>Los elixires nuevos de Forever duran <b>30 min</b> y las comidas de cocina 280+, <b>15 min</b>: hace falta el doble que con los de 1 hora.</li>
+<li>Los <b>bufos de mundo no funcionan</b> dentro de las bandas: tus estadísticas salen de frascos, elixires, pociones y comida.</li>
+<li>Un frasco se acumula con varios elixires si suben estadísticas distintas. Los frascos duran 2 h y se mantienen al morir.</li>
+<li>Todas las pociones de combate comparten 2 min de espera; las runas y las piedras de salud tienen otra aparte.</li>
+</ul>
+<div class="toolbar"><label>Rol<select id="ccRole"><option value="tank">Tanque</option><option value="healer">Sanador</option><option value="physical">Daño físico</option><option value="caster">Daño con hechizos</option></select></label><label>Banda<select id="ccRaid"><option value="onyxias-lair">Guarida de Onyxia (40)</option><option value="barrow-deeps">Barrow Deeps (10)</option><option value="hyjal-summit">Hyjal Summit (20)</option></select></label><label>Duración<select id="ccHours"><option value="2">2 h</option><option value="3" selected>3 h</option><option value="4">4 h</option></select></label><label>Lista<select id="ccSet"><option value="full">Completa</option><option value="economy">Básica (ahorro)</option></select></label></div>
+<div id="ccOut"><p>Cargando consumibles…</p></div>
+<p class="tsrc">Datos del planificador de <a href="https://wowhandbook.com/raids/consumables/" target="_blank" rel="noopener">wowhandbook.com</a> (10 dic 2026). La fuente los recomienda por rol, no por clase; las notas dicen a qué clases va mejor cada uno. Nombres de objetos en inglés, como en la fuente.</p>
+</section>
+
 <section id="parches" data-title="Últimos parches">
-<h2><span class="n">22</span>Últimos parches</h2>
+<h2><span class="n">23</span>Últimos parches</h2>
 <p class="intro">Resumen de los arreglos (hotfixes) de noviembre de 2026. Las fechas de algunas fuentes no coinciden; lo oficial está en las noticias de Blizzard.</p>
 <div class="tbl"><table>
 <thead><tr><th>Fecha</th><th>Cambios destacados</th></tr></thead>
@@ -1433,7 +1455,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="nivel-60" data-title="Qué hacer a nivel 60">
-<h2><span class="n">23</span>Qué hacer a nivel 60</h2>
+<h2><span class="n">24</span>Qué hacer a nivel 60</h2>
 <p class="intro">A nivel 60 se acaba la experiencia y empieza la mejora del personaje. Rutina para las primeras semanas (se guarda en este navegador):</p>
 <ul class="check" id="rutina">
 <li><input type="checkbox" id="r1"><label for="r1"><b>Equipo de mazmorra:</b> Blackmaw Hold y Shaper's Terrace (nuevas), Stratholme, Scholomance, Cumbre de Roca Negra, La Masacre y Profundidades de Roca Negra (la más larga: hazla en varias partes).</label></li>
@@ -1450,7 +1472,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="legacy" data-title="Sistema Legacy">
-<h2><span class="n">24</span>Sistema Legacy</h2>
+<h2><span class="n">25</span>Sistema Legacy</h2>
 <p class="intro">Una progresión de cuenta: completas desafíos, ganas puntos para toda la cuenta y cada personaje los gasta en ventajas.</p>
 <ul>
 <li><b>Desafíos de lanzamiento:</b> 65, a 1 punto cada uno: 27 de clases, 18 de profesiones, 12 de PvP, 3 de mazmorras, 3 de bandas y 2 de aventura.</li>
@@ -1463,7 +1485,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="reputaciones" data-title="Reputaciones">
-<h2><span class="n">25</span>Reputaciones útiles</h2>
+<h2><span class="n">26</span>Reputaciones útiles</h2>
 <p class="intro">Facciones del mundo original que dan recompensas a nivel 60 <span class="chip c-n">Original</span>. Forever puede añadir facciones nuevas en las zonas nuevas.</p>
 <div class="tbl"><table>
 <thead><tr><th>Facción</th><th>Dónde</th><th>Por qué</th></tr></thead>
@@ -1487,7 +1509,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Economía</h1><p class="vdesc">Profesiones, oro, gastos y cómo ganarlo.</p></div></div>
 <nav class="chips" aria-label="Secciones de Economía"><a href="#profesiones">Profesiones</a><a href="#oro">Oro y economía</a></nav>
 <section id="profesiones" data-title="Profesiones">
-<h2><span class="n">26</span>Profesiones</h2>
+<h2><span class="n">27</span>Profesiones</h2>
 <p class="intro">Puedes tener 2 profesiones principales más las secundarias (cocina, primeros auxilios y pesca). El tope sigue en <span class="mono">300</span>. Legacy tiene 18 desafíos de profesiones y un árbol de ventajas «Professions». La tabla de abajo es <span class="chip c-n">Original</span>.</p>
 <div class="tbl"><table>
 <thead><tr><th>Profesión</th><th>Tipo</th><th>Para qué sirve</th><th>Pareja natural</th></tr></thead>
@@ -1556,7 +1578,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="oro" data-title="Oro y economía">
-<h2><span class="n">27</span>Oro y economía</h2>
+<h2><span class="n">28</span>Oro y economía</h2>
 <h3>Calculadora de oro</h3>
 <div class="calc">
 <label for="gold">Oro que tienes</label>
@@ -1602,7 +1624,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>PvP</h1><p class="vdesc">Campos de batalla, honor y consejos para luchar contra jugadores.</p></div></div>
 <nav class="chips" aria-label="Secciones de PvP"><a href="#pvp">PvP</a></nav>
 <section id="pvp" data-title="PvP">
-<h2><span class="n">28</span>PvP</h2>
+<h2><span class="n">29</span>PvP</h2>
 <h3>Campos de batalla</h3>
 <ul>
 <li><b>Darkspear Islands</b> <span class="chip c-new">Nueva</span>: 15 contra 15, frente a la costa de Kalimdor. Mezcla captura de bandera y defensa (estilo Arathi) con puntos de control.</li>
@@ -1635,7 +1657,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="vhead"><div class="vic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><p class="eyebrow">WoW Forever · guía</p><h1>Comunidad</h1><p class="vdesc">Grupos y hermandades, addons, glosario y preguntas frecuentes.</p></div></div>
 <nav class="chips" aria-label="Secciones de Comunidad"><a href="#grupos">Grupos y comunidad</a><a href="#addons">Addons e interfaz</a><a href="#glosario">Glosario</a><a href="#faq">Preguntas frecuentes</a></nav>
 <section id="grupos" data-title="Grupos y comunidad">
-<h2><span class="n">29</span>Grupos y comunidad</h2>
+<h2><span class="n">30</span>Grupos y comunidad</h2>
 <h3>Cómo buscar grupo</h3>
 <ul>
 <li><b>No hay buscador automático</b> ni teletransporte a las mazmorras: tienes que ir andando.</li>
@@ -1677,7 +1699,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="addons" data-title="Addons e interfaz">
-<h2><span class="n">30</span>Addons e interfaz</h2>
+<h2><span class="n">31</span>Addons e interfaz</h2>
 <p class="intro">Instálalos con CurseForge o WowUp y elige la versión de Forever. Las versiones para Forever aún se están actualizando, así que comprueba la compatibilidad.</p>
 <div class="tbl"><table>
 <thead><tr><th>Addon</th><th>Para qué</th><th>¿Necesario?</th></tr></thead>
@@ -1696,7 +1718,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="glosario" data-title="Glosario">
-<h2><span class="n">31</span>Glosario</h2>
+<h2><span class="n">32</span>Glosario</h2>
 <dl class="gloss">
 <dt>Aggro</dt><dd>Amenaza: a quién está atacando el enemigo.</dd>
 <dt>Tanque</dt><dd>Quien recibe los golpes y mantiene el aggro.</dd>
@@ -1733,7 +1755,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 </section>
 
 <section id="faq" data-title="Preguntas frecuentes">
-<h2><span class="n">32</span>Preguntas frecuentes</h2>
+<h2><span class="n">33</span>Preguntas frecuentes</h2>
 <details><summary>¿Necesito comprar algo aparte de la suscripción?</summary><p>No. Forever está incluido. Solo la raza Skyborne necesita el Heroic Pack o una edición superior.</p></details>
 <details><summary>¿Puedo traer un personaje que ya tengo?</summary><p>No hay traspasos anunciados. Todo el mundo empieza en nivel 1.</p></details>
 <details><summary>¿Subirá el nivel máximo algún día?</summary><p>Blizzard dice que no: el contenido crecerá en horizontal a nivel 60.</p></details>
@@ -1750,6 +1772,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <footer>
 <details><summary>Historial de la guía</summary>
 <ul>
+<li><b>v21:</b> ruta de mazmorras para tu equipo, enlace para compartir builds, varios personajes y consumibles de banda.</li>
 <li><b>v20:</b> equipo pre-banda por especialización, ruta de profesiones 1–300 con materiales, seguimiento de reputación y versión en inglés.</li>
 <li><b>v19:</b> instalable en el móvil y sin conexión (web), tácticas de Bandalar, Khalith y Onyxia, reinicio semanal con cuenta atrás y comparador de builds.</li>
 <li><b>v18:</b> orden de talentos por nivel en 19 builds de subir (6 nuevas), bandas tras la apertura, parche del 9 de diciembre, accesibilidad revisada y vista para imprimir.</li>
@@ -2081,7 +2104,15 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       var fail=function(){info.innerHTML='<p><b>Copia este código:</b></p><pre style="white-space:pre-wrap;user-select:all">'+esc(code)+'</pre>'};
       try{navigator.clipboard.writeText(code).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1500)},fail)}catch(e){fail()}
     });
-    function loadCode(raw,note){
+    // Enlace que abre la calculadora con esta build: siempre a la web pública (el visor de artifacts no pasa ?b=)
+    var PUB='https://adrianv-coder.github.io/wow-forever-guia/';
+    function buildLink(){var en=document.querySelector('.langl').getAttribute('href')==='./'; return (/github\.io$/.test(location.hostname)?location.origin+location.pathname:PUB+(en?'en.html':''))+'?b='+buildCode()+'#calculadora'}
+    document.getElementById('tcLink').addEventListener('click',function(){if(!D)return;
+      var url=buildLink(), b=this;
+      var fail=function(){info.innerHTML='<p><b>Copia este enlace:</b></p><pre style="white-space:pre-wrap;user-select:all">'+esc(url)+'</pre>'};
+      try{navigator.clipboard.writeText(url).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar enlace de la build'},1500)},fail)}catch(e){fail()}
+    });
+    function loadCode(raw,note,keep){
       var m=raw.match(/^WFT1:([a-z]+):([0-9]+(?:-[0-9]+)*)$/);
       var err=function(t){info.innerHTML='<p><b>No se puede cargar:</b> '+t+'</p>'};
       if(!m)return err('el código no tiene el formato WFT1:clase:rangos.');
@@ -2092,7 +2123,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       if(np.some(function(a,i){return a.some(function(v,j){return v>c.trees[i].talents[j].m})}))return err('hay rangos por encima del máximo.');
       if(k!==ci)pick(k); var old=pts; pts=np; // misma clase: sin pick(), que ocultaría el orden por nivel
       if(!valid()){pts=old; render(); return err('la build no cumple las reglas (puntos por fila, flechas o más de 51 puntos).')}
-      save(); render(); info.innerHTML='<p><b>Build cargada:</b> '+c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+'.</p>'+(note||'');
+      if(!keep)save(); render(); info.innerHTML='<p><b>Build cargada:</b> '+c.name+' '+pts.map(function(a,i){return treeSum(i)}).join('/')+'.</p>'+(note||'');
     }
     document.getElementById('tcLoad').addEventListener('click',function(){if(D)hideSteps(),loadCode(document.getElementById('tcIn').value.trim())});
     // Builds recomendadas de la clase activa (vienen en talents.json desde scripts/builds.json)
@@ -2144,6 +2175,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       D=d; D.icons={cols:d.iconCols||20}; document.getElementById('tcGen').textContent='Datos generados el '+d.generated+'.';
       d.classes.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.style.setProperty('--cc','var(--c-'+c.id+')');b.addEventListener('click',function(){pick(i)});cbar.appendChild(b)});
       var s=0; try{s=parseInt(localStorage.getItem('wf-tc-class'),10)||0}catch(e){} pick(s>=0&&s<d.classes.length?s:0);
+      // ?b=WFT1:… : build compartida por enlace; no se guarda hasta que la toques, para no pisar la tuya
+      var sb=new URLSearchParams(location.search).get('b'); if(sb)loadCode(sb,'<p>Build compartida por enlace. Tu build guardada de esta clase no cambia hasta que toques un talento.</p>',true);
     }).catch(function(){asked=false; sum.textContent='No se pudieron cargar los talentos. Recarga la página.'}); }
     // talents.json (unos 200 KB) solo se pide al ver la vista de clases o al buscar
     var vp=document.getElementById('v-personaje'), mainEl=document.getElementById('content');
@@ -2250,6 +2283,33 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   pjC.addEventListener('change',applyPj); pjF.addEventListener('change',applyPj); pjL.addEventListener('input',applyPj);
   try{var sc=localStorage.getItem('wf-cls'); if(sc!==null&&sc!=='')pjC.value=sc; pjF.value=localStorage.getItem('wf-fac')==='h'?'h':'a'; pjL.value=localStorage.getItem('wf-lvl')||''}catch(e){}
   pjKey=pjC.value+'|'+pjF.value+'|'+pjL.value; para();
+  // Varios personajes: cada uno guarda nombre, clase, facción, nivel y profesión (wf-pjs); el activo usa las claves de siempre
+  (function(){
+    var pjS=document.getElementById('pjSel'), pjN=document.getElementById('pjName'), pjD=document.getElementById('pjDel'), PJ=[], pjI=0;
+    function cur(){return {n:pjN.value.trim()||'Personaje '+(pjI+1), c:pjC.value, f:pjF.value, l:pjL.value, pf:getLS('wf-pf')||''}}
+    function fill(){pjS.innerHTML=PJ.map(function(p,i){return '<option value="'+i+'">'+escH(p.n)+'</option>'}).join(''); pjS.value=String(pjI); pjD.disabled=PJ.length<2}
+    function store(){PJ[pjI]=cur(); setLS('wf-pjs',JSON.stringify(PJ)); setLS('wf-pj',String(pjI)); fill()}
+    function load(i){
+      pjI=i; var p=PJ[i], v=(p.pf||'').split('|'), ps=document.getElementById('pfSel'), pk=document.getElementById('pfSkill');
+      pjN.value=p.n; pjC.value=p.c; pjF.value=p.f; pjL.value=p.l; setLS('wf-pf',p.pf||'');
+      if(v[0]&&ps.querySelector('option[value="'+v[0]+'"]')){ps.value=v[0]; pk.value=v[1]||''; pk.dispatchEvent(new Event('input'))}
+      applyPj(); store();
+    }
+    try{PJ=JSON.parse(getLS('wf-pjs')||'[]')}catch(e){PJ=[]}
+    pjI=Math.min(parseInt(getLS('wf-pj'),10)||0,Math.max(PJ.length-1,0));
+    if(PJ.length)pjN.value=PJ[pjI].n; else pjN.value='Personaje 1';
+    store();
+    [pjC,pjF].forEach(function(e){e.addEventListener('change',store)}); pjL.addEventListener('input',store); pjN.addEventListener('input',store);
+    ['pfSel','pfSkill'].forEach(function(id){var e=document.getElementById(id); e.addEventListener(id==='pfSel'?'change':'input',function(){setTimeout(store,0)})});
+    pjS.addEventListener('change',function(){load(+pjS.value)});
+    document.getElementById('pjNew').addEventListener('click',function(){store(); PJ.push({n:'Personaje '+(PJ.length+1),c:'',f:pjF.value,l:'',pf:''}); load(PJ.length-1); pjN.focus()});
+    var sure=false;
+    pjD.addEventListener('click',function(){
+      if(PJ.length<2)return;
+      if(!sure){sure=true; pjD.textContent='¿Seguro? Pulsa otra vez'; setTimeout(function(){sure=false; pjD.textContent='Borrar este personaje'},4000); return}
+      sure=false; pjD.textContent='Borrar este personaje'; PJ.splice(pjI,1); load(Math.max(0,pjI-1));
+    });
+  })();
   // Tema claro/oscuro: solo en la web propia; el visor de artifacts ya tiene su selector
   var tbtn=document.getElementById('themeBtn'), root=document.documentElement;
   if(/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:'){
@@ -2326,7 +2386,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   var SRC={Crafted:'Fabricado',Drop:'Botín',Quest:'Misión','T0.5 quest':'Misión del conjunto T0.5',Vendor:'Vendedor'};
   var SPEC={arms:'Armas',fury:'Furia',protection:'Protección',holy:'Sagrado',retribution:'Reprensión','beast-mastery':'Dominio de bestias',marksmanship:'Puntería',survival:'Supervivencia',assassination:'Asesinato',combat:'Combate',subtlety:'Sutileza',discipline:'Disciplina',shadow:'Sombra',elemental:'Elemental',enhancement:'Mejora',restoration:'Restauración',arcane:'Arcano',fire:'Fuego',frost:'Escarcha',affliction:'Aflicción',demonology:'Demonología',destruction:'Destrucción',balance:'Equilibrio','feral-cat':'Feral (felino)','feral-bear':'Feral (oso)'};
   whenView('v-personaje',function(){
-    var gC=document.getElementById('gCls'), gS=document.getElementById('gSpec'), gF=document.getElementById('gFac'), gO=document.getElementById('gOut'), gP=document.getElementById('gProg'), G;
+    var gC=document.getElementById('gCls'), gS=document.getElementById('gSpec'), gF=document.getElementById('gFac'), gO=document.getElementById('gOut'), gP=document.getElementById('gProg'), gR=document.getElementById('gRoute'), G;
     function show(){
       var c=gC.value, sp=gS.value, f=gF.value, lists=G[c][sp], list=lists[f], note='';
       if(!list){var other=f==='alliance'?'horde':'alliance'; list=lists[other]; note='<p class="note"><b>Sin lista de '+(f==='alliance'?'Alianza':'Horda')+'.</b> La fuente solo publica la de '+(other==='alliance'?'Alianza':'Horda')+'; casi todas las piezas valen para las dos facciones.</p>'}
@@ -2334,7 +2394,14 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       gO.innerHTML=note+'<div class="tbl" tabindex="0"><table class="gear"><thead><tr><th>Hueco</th><th>Objeto</th><th>Cómo se consigue</th><th>Lo tengo</th></tr></thead><tbody>'+list.map(function(x,i){
         return '<tr><td>'+escH(SLOT[x[0]]||x[0])+'</td><td class="q-'+escH(x[2])+'"><b>'+escH(x[1])+'</b></td><td>'+escH(SRC[x[3]]||x[3])+' · '+escH(x[4])+'</td><td><input type="checkbox" data-k="'+key+'-'+i+'" aria-label="Lo tengo: '+escH(x[1])+'"></td></tr>'}).join('')+'</tbody></table></div>';
       var boxes=gO.querySelectorAll('input[type=checkbox]');
-      function upd(){var n=[].filter.call(boxes,function(b){return b.checked}).length; gP.firstChild.textContent=n+'/'+boxes.length+' piezas conseguidas'; gP.querySelector('i').style.width=(100*n/boxes.length)+'%'}
+      function upd(){var n=[].filter.call(boxes,function(b){return b.checked}).length; gP.firstChild.textContent=n+'/'+boxes.length+' piezas conseguidas'; gP.querySelector('i').style.width=(100*n/boxes.length)+'%'; gRoute()}
+      // Piezas que faltan agrupadas por sitio (mazmorra, zona o profesión), primero donde más hay
+      function gRoute(){
+        var m={};
+        list.forEach(function(x,i){if(boxes[i].checked)return; var p=x[4].split(' · '), k=x[3]==='Crafted'?SRC.Crafted+': '+p[0].replace(/\s*\(\d+\)$/,''):p.length>2?p[1]:p.length>1?p[1]:(SRC[x[3]]||x[3])+': '+p[0]; (m[k]=m[k]||[]).push(x[1])});
+        var ks=Object.keys(m).sort(function(a,b){return m[b].length-m[a].length||(a<b?-1:1)});
+        gR.innerHTML=ks.length?'<h4>Dónde ir primero</h4><ol class="groute">'+ks.map(function(k){return '<li><b>'+escH(k)+'</b> · '+m[k].length+(m[k].length===1?' pieza':' piezas')+': '+m[k].map(escH).join(', ')+'</li>'}).join('')+'</ol>':'<p><b>Tienes todo el equipo de la lista.</b></p>';
+      }
       boxes.forEach(function(b){b.checked=getLS(b.dataset.k)==='1'; b.addEventListener('change',function(){setLS(b.dataset.k,b.checked?'1':'0');upd()})}); upd();
       setLS('wf-g-sel',c+'|'+sp+'|'+f);
     }
@@ -2346,6 +2413,29 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       gF.value=sel[2]||(getLS('wf-fac')==='h'?'horde':'alliance');
       gC.addEventListener('change',function(){specs();show()}); gS.addEventListener('change',show); gF.addEventListener('change',show); show();
     }).catch(function(){gO.innerHTML='<p>No se pudo cargar el equipo. Recarga la página.</p>'});
+  });
+  // Consumibles de banda (consumables.json): mismas reglas de cantidad que el planificador de la fuente
+  whenView('v-contenido',function(){
+    var cR=document.getElementById('ccRole'), cRa=document.getElementById('ccRaid'), cH=document.getElementById('ccHours'), cS=document.getElementById('ccSet'), cO=document.getElementById('ccOut'), C;
+    var L=/^en/.test(document.documentElement.lang)?1:0, CAT={flask:'Frasco',elixir:'Elixir',potion:'Poción',protection:'Protección',food:'Comida o bebida'};
+    function qty(t,raid,h){
+      var hy=raid==='hyjal-summit'?1:0; // Hyjal es más larga: uno más de cada
+      if(t.c==='flask')return Math.max(1,Math.ceil(h*60/t.d));
+      if(t.d>0)return Math.ceil(h*60/t.d)+(t.d<=15?2:1)+hy;
+      return Math.max(t.mq||1,Math.ceil((t.ph||1)*h)+hy);
+    }
+    window.wfConsQty=qty; // para las pruebas
+    function show(){
+      var r=cR.value, ra=cRa.value, h=+cH.value, eco=cS.value==='economy';
+      var rows=C.filter(function(t){return t.r.indexOf(r)>=0&&(!t.raids||t.raids.indexOf(ra)>=0)&&!(eco&&t.t==='push')});
+      cO.innerHTML='<div class="tbl" tabindex="0"><table><thead><tr><th>Consumible</th><th>Cantidad</th><th>Tipo</th><th>Efecto</th></tr></thead><tbody>'+rows.map(function(t){
+        return '<tr><td><b>'+escH(t.n)+'</b>'+(t.new?' <span class="chip c-new">Nuevo</span>':'')+'</td><td class="lv">'+qty(t,ra,h)+'</td><td>'+CAT[t.c]+' · '+(t.d?(t.d>=60?t.d/60+' h':t.d+' min'):'en combate')+'</td><td>'+escH(t.fx[L])+(t.nt?'<br><small>'+escH(t.nt[L])+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+      setLS('wf-cc',[r,ra,h,cS.value].join('|'));
+    }
+    fetch('consumables.json').then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+      C=d; var v=(getLS('wf-cc')||'').split('|');
+      [cR,cRa,cH,cS].forEach(function(e,i){if(v[i]&&e.querySelector('option[value="'+v[i]+'"]'))e.value=v[i]; e.addEventListener('change',show)}); show();
+    }).catch(function(){cO.innerHTML='<p>No se pudieron cargar los consumibles. Recarga la página.</p>'});
   });
   // Rutas de profesiones (professions.json)
   whenView('v-economia',function(){
@@ -2390,6 +2480,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       sel.addEventListener('change',upd); inp.addEventListener('input',upd); upd();
     });
   })();
+  if(/[?&]b=/.test(location.search)&&!location.hash)history.replaceState(null,'','#calculadora');
   route(true);
 })();
 </script>

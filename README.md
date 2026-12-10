@@ -15,7 +15,8 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 | `talents.en.json` | Los mismos datos con nombres y descripciones en inglés, para la página inglesa. Lo genera `update-talents.py`. |
 | `gear.json` | Equipo pre-banda de nivel 60 por clase, especialización y facción (hueco, objeto, calidad y cómo se consigue). Se descarga al abrir la vista de clases. |
 | `professions.json` | Ruta 1–300 de 6 profesiones de fabricación: tramos, receta, veces y materiales. Se descarga al abrir la vista de economía. |
-| `scripts/update-wowhandbook.py` | Regenera `gear.json` y `professions.json` desde wowhandbook.com (necesita acceso a ese dominio). |
+| `consumables.json` | Consumibles de banda del planificador de wowhandbook.com: rol, banda, duración, reglas de cantidad y efecto en español e inglés. Se descarga al abrir la vista de mazmorras y bandas. |
+| `scripts/update-wowhandbook.py` | Regenera `gear.json`, `professions.json` y `consumables.json` desde wowhandbook.com (necesita acceso a ese dominio). Si un consumible trae un efecto nuevo sin traducir, se para: añádelo a `scripts/consumables-es.json`. |
 | `scripts/build-en.py`, `scripts/en.json` | Generan `en.html` (página en inglés) desde `index.html` con un diccionario español → inglés. Lo ejecuta `build-pages.sh`; si falta una traducción, se para. |
 | `talent-icons.webp` | Iconos de los talentos en una sola imagen. |
 | `scripts/build-pages.sh` | Genera `_site/` para GitHub Pages (añade doctype, charset y viewport) con `index.html` y `en.html`. |
@@ -34,7 +35,7 @@ Guía en español de *World of Warcraft: Forever* para aprender a jugar: primero
 1. Edita `index.html`. Si cambias o añades texto, ejecuta `python3 scripts/build-en.py --missing` y añade a `scripts/en.json` la traducción de cada frase que salga.
 2. Prueba en local: `npm install`, `npx playwright install chromium` (solo la primera vez) y `npm test`. Para mirarla a mano: `./scripts/build-pages.sh` y sirve la carpeta (`cd _site && python3 -m http.server`); la calculadora necesita servidor.
 3. Haz push a `main`: GitHub ejecuta las pruebas y, si pasan, publica la web. Si alguna falla, la web no cambia; míralo en la pestaña Actions.
-4. Vuelve a publicar el artifact de Claude con `index.html`, y `talents.json`, `talent-icons.webp`, `gear.json`, `professions.json`, `en.html` y `talents.en.json` como archivos adjuntos (`en.html` sale de `_site/`).
+4. Vuelve a publicar el artifact de Claude con `index.html`, y `talents.json`, `talent-icons.webp`, `gear.json`, `professions.json`, `consumables.json`, `en.html` y `talents.en.json` como archivos adjuntos (`en.html` sale de `_site/`).
 
 Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `python3 scripts/build-icons.py data.json` (necesita acceso a wow.zamimg.com) y después `python3 scripts/update-talents.py data.json`. Si un talento o una descripción nuevos no tienen traducción, el script se para y dice cuál: añádelo a `scripts/talent-names-es.json` o `scripts/talent-desc-es.json`.
 
@@ -70,11 +71,15 @@ Actualizar talentos: descarga https://talentsforever.com/data.json, ejecuta `pyt
 | 26 | Ruta de profesiones 1–300 con materiales: pasos y materiales que faltan según tu habilidad actual | Profesiones | Hecho |
 | 27 | Seguimiento de reputación: rango y puntos de 7 facciones, con lo que falta para el siguiente rango y para Exaltado | Reputaciones | Hecho |
 | 28 | Versión en inglés (`en.html`) generada desde la española, con enlace «English» / «Español» en la barra superior | Toda la página | Hecho |
+| 29 | Ruta de mazmorras para tu equipo: las piezas que te faltan, agrupadas por mazmorra, zona o profesión, primero donde más hay | Equipo pre-banda | Hecho |
+| 30 | Enlace para compartir builds: abre la calculadora con la build cargada, sin pisar la build guardada de quien lo abre | Calculadora | Hecho |
+| 31 | Varios personajes: nombre, clase, facción, nivel y profesión de cada uno; la guía se adapta al que elijas | Portada («Mi personaje») | Hecho |
+| 32 | Consumibles de banda por rol, banda y duración (2–4 h), con lista completa o básica y las cantidades de la fuente | Mazmorras y bandas (`#consumibles`) | Hecho |
 
 ## Datos y fuentes
 
 - Talentos: [talentsforever.com](https://talentsforever.com) (CC BY 4.0; hay que citar la fuente, ya citada en la página). Iconos © Blizzard Entertainment, descargados de wow.zamimg.com.
-- Builds recomendadas, equipo pre-banda y rutas de profesiones: [wowhandbook.com](https://wowhandbook.com) (citado en la página).
+- Builds recomendadas, equipo pre-banda, rutas de profesiones y consumibles de banda: [wowhandbook.com](https://wowhandbook.com) (citado en la página).
 - Reputación de The Watchers: [bald.gg](https://bald.gg) (citado en la página).
 - Mascotas del cazador: [guiahunterbm.com](https://guiahunterbm.com) (citado en la página).
 - Resto: guías de la comunidad y noticias de Blizzard, enlazadas al pie de la página.

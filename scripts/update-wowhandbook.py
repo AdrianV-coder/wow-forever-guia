@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Genera gear.json (equipo pre-banda de nivel 60) y professions.json (rutas 1-300) desde wowhandbook.com.
+"""Genera gear.json (equipo pre-banda de nivel 60), professions.json (rutas 1-300) y consumables.json
+(consumibles de banda por rol) desde wowhandbook.com.
 
 Uso: python3 scripts/update-wowhandbook.py      (necesita acceso a wowhandbook.com)
 Datos: wowhandbook.com, citado en la página.
@@ -46,7 +47,31 @@ for p in PROFS:
     assert all(a[1] == b[0] for a, b in zip(steps, steps[1:])), p + ': la ruta tiene huecos'
     profs[p] = steps
 
-for name, data in [('gear.json', gear), ('professions.json', profs)]:
+def parse_items(js):
+    """Lista de consumibles del planificador (literal JS con claves sin comillas y cadenas `...`) a Python."""
+    a = js.index('t=[{') + 2
+    b = js.index('];function n(', a) + 1
+    src, out, i = js[a:b], [], 0
+    while i < len(src):
+        if src[i] == '`':
+            j = src.index('`', i + 1)
+            out.append(json.dumps(src[i + 1:j])); i = j + 1
+        else:
+            j = src.find('`', i); j = len(src) if j < 0 else j
+            out.append(re.sub(r'([{,])([A-Za-z_]\w*):', r'\1"\2":', src[i:j]).replace('!0', 'true').replace('!1', 'false')); i = j
+    return json.loads(''.join(out))
+# Consumibles: datos del planificador de bandas (su script lleva la lista y las reglas de cantidad)
+h = get('/raids/consumables/')
+names = {k: v['name'] for k, v in script_json(h, 'rcp-data')['items'].items()}
+js = get(re.search(r'src="(/_astro/RaidConsumablesPlanner[^"]+\.js)"', h).group(1))
+ES = json.load(open(os.path.join(root, 'scripts', 'consumables-es.json'), encoding='utf-8'))
+lack = [t[k] for t in parse_items(js) for k in ('effectEn', 'noteEn') if t.get(k) and t[k] not in ES]
+assert not lack, 'Faltan en scripts/consumables-es.json: %s' % lack
+cons = [{'n': names[str(t['id'])], 'c': t['category'], 'd': t['durationMin'], 'r': t['roles'], 't': t['tier'], 'raids': t.get('raids'),
+         'ph': t.get('perHour'), 'mq': t.get('minQty'), 'new': t['isNew'],
+         'fx': [ES[t['effectEn']], t['effectEn']], 'nt': [ES[t['noteEn']], t['noteEn']] if t.get('noteEn') else None} for t in parse_items(js)]
+
+for name, data in [('gear.json', gear), ('professions.json', profs), ('consumables.json', cons)]:
     json.dump(data, open(os.path.join(root, name), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('OK', sum(len(f) for c in gear.values() for s in c.values() for f in s.values()), 'piezas,',
-      sum(len(v) for v in profs.values()), 'pasos de profesión')
+      sum(len(v) for v in profs.values()), 'pasos de profesión,', len(cons), 'consumibles')
